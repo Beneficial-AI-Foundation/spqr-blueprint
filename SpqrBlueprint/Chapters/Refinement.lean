@@ -233,9 +233,9 @@ party has its own generator. Let $`d` and $`m` be the buffers that `fill_bytes` 
 is read as the zero array. Assume that
 
 * `fill_bytes`, `generate`, `encaps1` and `encaps2` succeed;
-* the K-PKE noise bound of FIPS 203 holds at the seed $`d` and the message $`m`: every
-  coefficient of the decryption noise has centred absolute value less than
-  $`\lfloor q/4 \rfloor = 832`.
+* the K-PKE noise bound of FIPS 203 holds at the K-PKE seed, the first 32 bytes of $`d`, and the
+  message $`m`: every coefficient of the decryption noise has centred absolute value less than
+  $`\lfloor q/4 \rfloor = 832`, where $`q = 3329` is the ML-KEM modulus.
 
 Then `decaps` on `keys.dk`, $`ct_1` and $`ct_2` returns $`ss`.
 :::
