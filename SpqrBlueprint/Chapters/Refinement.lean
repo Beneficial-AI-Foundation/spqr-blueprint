@@ -32,8 +32,9 @@ Adapted from ML-KEM Braid §1.2 and §2.2.
 
 A *primitive set* $`P` consists of
 
-* an erasure code, with `Encode`, `next_chunk`, `Decoder.new`, `add_chunk`, and the decoded
-  message of a decoder, if it has one;
+* the interface of an erasure code: `Encode`, `next_chunk`, `Decoder.new`, `add_chunk`, and
+  the decoded message of a decoder, if it has one. Nothing requires that a decoder
+  reconstructs the encoded message;
 * an incremental KEM, with `KeyGen`, `Encaps1`, `Encaps2`, `Decaps`, a check of `ek_vector`
   against the header, and the sizes of the header, `ek_vector`, `ct1` and `ct2`;
 * the functions `MAC`, `ToBytes`, `KDF_AUTH` and `KDF_OK`, the byte string `PROTOCOL_INFO`,
@@ -82,6 +83,8 @@ A primitive set $`P` *agrees with the code* if
   `KDF_AUTH` and `KDF_OK` at $`e` are the code's HKDF calls with a salt of 32 zero bytes,
   where the input key material of `KDF_AUTH` is `root_key ‖ update_key`. The agreement says
   nothing about epochs $`e \ge 2^{64}`;
+* `Encaps2`, which also takes the header, returns what the code's `encaps2` returns, for every
+  header;
 * `PROTOCOL_INFO` is `Signal_PQCKA_V1_MLKEM768`, and the check of `ek_vector` is
   `ek_matches_header`;
 * every output of the code's `generate` and `encaps1` is an output of `KeyGen` and `Encaps1`
@@ -242,6 +245,8 @@ $`ss`.
   and $`P` is not assumed to be a correct KEM. {bpref "kem_roundtrip"}[] is about the FIPS 203
   models of the libcrux functions, assumes the noise bound without bounding its probability, and
   is not connected to $`P` or to {bpref "main_theorem"}[].
+* The encoders and decoders are those of the code. No theorem shows that they compute the
+  erasure code of §2.2, or that a decoder completes after enough chunks.
 * `codeAgrees_exists` shows that some primitive set agrees with the code. No theorem shows that
   it, or `seededPrims`, is a correct KEM.
 * The sizes of `ct1` (960 bytes) and `ct2` (128 bytes) come from `Ciphertext1::len` and

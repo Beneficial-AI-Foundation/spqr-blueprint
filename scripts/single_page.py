@@ -385,8 +385,9 @@ example <code>future-epoch-error</code>. For each one, the project decided which
 properties follow. These decisions are provisional until Signal rules on them. This page shows
 <code>future-epoch-error</code>, <code>ct1ack-accepted</code> and <code>late-ek-chunk</code>,
 because the theorems here cover them.</p>
-<p>The first chapter introduces the state machine. Each later
-chapter starts with a picture of one property, then lists the Lean statements. Open "Lean" under
+<p>The first chapter introduces the state machine, and the second
+lists the departures. Chapters 3 to 6 each show a property in a picture and list the Lean
+statements. Open "Lean" under
 a statement to see it. The fifth chapter is about how a message is written as bytes and read
 back. The last chapter shows that every successful call of the code is a step of a Lean model of
 the state machine of §2.5. On the states that the code reaches, it also shows the other direction,
