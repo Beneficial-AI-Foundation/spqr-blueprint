@@ -1,24 +1,20 @@
 import VersoManual
 import VersoBlueprint.PreviewManifest
 import SpqrBlueprint.Overview
+import SpqrBlueprint.Style
 
 open Verso Doc
 open Verso.Genre Manual
 
-/-- Widens the text column from Verso's 47rem. Draws a green frame around the node
-`main_theorem` of chapter 6. -/
-def spqrCss : String := ":root { --verso-content-max-width: 60rem; }
-[id=\"--informal-preview-main_theorem--statement\"] {
-  border: 2px solid #1e6b3a !important; border-left-width: 8px !important;
-  background: #f1f8f2 !important; }"
-
+/-- The default configuration plus the CSS and JavaScript of `SpqrBlueprint.Style`. -/
 def spqrConfig : RenderConfig :=
   let cfg : RenderConfig := {}
   let htmlConfig := cfg.toHtmlConfig
   { cfg with
     toHtmlConfig :=
       { htmlConfig with
-        toHtmlAssets := htmlConfig.toHtmlAssets.combine { extraCss := [spqrCss] } } }
+        toHtmlAssets := htmlConfig.toHtmlAssets.combine
+          { extraCss := [SpqrBlueprint.styleCss], extraJs := [SpqrBlueprint.styleJs] } } }
 
 def main (args : List String) : IO UInt32 :=
   Informal.PreviewManifest.blueprintMainWithPreviewData
