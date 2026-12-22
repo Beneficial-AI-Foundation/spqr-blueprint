@@ -263,9 +263,38 @@ def styleJs : String := r#"
       });
     });
   }
+  // Aeneas gives each extracted Rust item a docstring with only its Rust path, source file and
+  // lines, name pattern and visibility. Remove these docstrings from the Lean panels and from
+  // the hovers. Verso builds a hover when it opens, so a MutationObserver handles those.
+  var AENEAS_META_LINE = new RegExp(
+    "^(?:(?:Trait declaration: )?\\[.*\\]:?|Source: '.*', lines [0-9:-]+|" +
+    "Name pattern: .*|Visibility: \\w+)$");
+  function isAeneasMeta(doc) {
+    var lines = doc.textContent.split("\n").map(function (l) { return l.trim(); })
+      .filter(function (l) { return l !== ""; });
+    return lines.length > 0 && lines.every(function (l) { return AENEAS_META_LINE.test(l); });
+  }
+  function stripAeneasDocs(root) {
+    var docs = root.matches && root.matches(".docstring") ? [root] :
+      Array.prototype.slice.call(root.querySelectorAll(".docstring"));
+    docs.forEach(function (doc) {
+      if (!isAeneasMeta(doc)) return;
+      var prev = doc.previousElementSibling;
+      if (prev && prev.classList.contains("sep")) prev.remove();
+      doc.remove();
+    });
+  }
   function init() {
     installTocToggle();
     installLeanPills();
+    stripAeneasDocs(document.body);
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) stripAeneasDocs(n);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
