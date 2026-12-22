@@ -87,8 +87,11 @@ A primitive set $`P` *agrees with the code* if
   header;
 * `PROTOCOL_INFO` is `Signal_PQCKA_V1_MLKEM768`, and the check of `ek_vector` is
   `ek_matches_header`;
-* every output of the code's `generate` and `encaps1` is an output of `KeyGen` and `Encaps1`
-  for some randomness.
+* if the code's `generate` returns the keys $`(\mathit{dk}, \mathit{hdr}, \mathit{ek})`, then
+  $`\mathit{KeyGen}(r) = (\mathit{dk}, \mathit{hdr}, \mathit{ek})` for some randomness $`r`;
+* if the code's `encaps1` on a header $`h` returns $`(\mathit{ct}_1, \mathit{es}, \mathit{ss})`,
+  then $`\mathit{Encaps1}(h, r) = (\mathit{es}, \mathit{ct}_1, \mathit{ss})` for some randomness
+  $`r`.
 :::
 
 :::definition "refines" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.Refines") (uses := "states, messages, abstract_braid")
@@ -116,7 +119,7 @@ The sizes are those that the code builds
 [`util::compare`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/util.rs#L25-L33) compares only
 as many bytes as the received MAC has, the decoder sizes are needed so that a MAC that the code
 accepts also passes the check of $`\mathit{AbstractBraid}_P`. The HMAC contract of libcrux gives a
-32-byte tag only for a key and data of at most `U32.max` bytes. The size of `ct1` bounds the
+32-byte tag only for a key and data of at most $`\mathit{U32.max} = 2^{32} - 1` bytes. The size of `ct1` bounds the
 data of the MAC of `ct2`, and the size of the MAC key in `NoHeaderReceived` bounds the key of
 the MAC of the header.
 :::
