@@ -146,7 +146,8 @@ work: the `.olean` file stays the same, and Lake does not rebuild the importers.
 
 1. It reads the chapter sources, in the order of `Overview.lean`.
 2. It converts the small Verso subset used here to HTML: paragraphs, `*` lists, `code`,
-   `` $`math` ``, `{uses}`, `{bpref}`, `{figRef}`, nodes and `svgDiagram`.
+   `` $`math` ``, `*bold*`, `{uses}`, `{bpref}` (with or without link text), `{figRef}`, nodes
+   and `svgDiagram`.
 3. It inlines the SVG files and copies each Lean statement from the SPQR sources.
 4. It draws the dependency graph with `dot`.
 

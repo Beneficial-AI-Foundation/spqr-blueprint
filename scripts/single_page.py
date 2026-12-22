@@ -127,24 +127,28 @@ def paragraphs(text, nodes):
 
 def inline(text, nodes):
     out, pos = [], 0
-    pattern = re.compile(r'\[([^\]]*)\]\((https?://[^)\s]*)\)|\$`([^`]*)`|`([^`]*)`'
-                         r'|\{(?:uses|bpref) "([^"]*)"\}\[\]|\{figRef "([^"]*)"\}\[\]')
+    pattern = re.compile(r'\[(?P<ltext>[^\]]*)\]\((?P<url>https?://[^)\s]*)\)|\$`(?P<math>[^`]*)`'
+                         r'|`(?P<code>[^`]*)`'
+                         r'|\{(?:uses|bpref) "(?P<node>[^"]*)"\}\[(?P<ntext>[^\]]*)\]'
+                         r'|\{figRef "(?P<fig>[^"]*)"\}\[\]|\*(?P<em>[^*`$\s][^*`$]*)\*')
     for m in pattern.finditer(text):
         out.append(html.escape(text[pos:m.start()]))
-        if m.group(1) is not None:
-            out.append(f'<a href="{html.escape(m.group(2))}">{inline(m.group(1), nodes)}</a>')
-        elif m.group(3) is not None:
-            out.append(math(m.group(3)))
-        elif m.group(4) is not None:
-            out.append(f"<code>{html.escape(m.group(4))}</code>")
-        elif m.group(6) is not None:
-            label = m.group(6)
-            out.append(f'<a href="#{label}">Figure {FIGURES[label]}</a>')
+        g = m.groupdict()
+        if g["url"] is not None:
+            out.append(f'<a href="{html.escape(g["url"])}">{inline(g["ltext"], nodes)}</a>')
+        elif g["math"] is not None:
+            out.append(math(g["math"]))
+        elif g["code"] is not None:
+            out.append(f"<code>{html.escape(g['code'])}</code>")
+        elif g["fig"] is not None:
+            out.append(f'<a href="#{g["fig"]}">Figure {FIGURES[g["fig"]]}</a>')
+        elif g["em"] is not None:
+            out.append(f"<strong>{inline(g['em'], nodes)}</strong>")
         else:
-            label = m.group(5)
+            label = g["node"]
             node = nodes.get(label)
-            ref = node["ref"] if node else label
-            out.append(f'<a href="#{label}">{html.escape(ref)}</a>')
+            ref = inline(g["ntext"], nodes) if g["ntext"] else html.escape(node["ref"] if node else label)
+            out.append(f'<a href="#{label}">{ref}</a>')
         pos = m.end()
     out.append(html.escape(text[pos:]))
     return "".join(out)
