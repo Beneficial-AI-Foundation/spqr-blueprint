@@ -63,7 +63,7 @@ The theorems have these limits:
   the decoder and the checks of the spec. The `hek` comparison is known to differ from the spec,
   by `hek-byte-order`.
 * Transitions (3), (5), (6), (9), (10) and (11), and `late-ek-chunk`, need a chunk that completes the
-  decoder. The theorems do not prove that the decoder completes after enough chunks. So
+  decoder. The theorems do not prove that the decoder completes after enough chunks. Therefore,
   `recv_of_eq_refines` also holds for a run in which the decoder never completes and none of
   these transitions occurs.
 

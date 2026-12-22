@@ -33,7 +33,7 @@ dashed line means that the two states are related by $`\mathit{Refines}`: they h
 control state and the same values, except for the header in two states (see the definition
 below). Assume that $`P` agrees with the code. Then the states that `init_a` and `init_b` return
 are related to the start states `InitAlice` and `InitBob` of §2.6. If the two states are related
-and a call of the code succeeds, then $`\mathit{AbstractBraid}_P` has a step to a related state, with the same key. So, step by
+and a call of the code succeeds, then $`\mathit{AbstractBraid}_P` has a step to a related state, with the same key. Therefore, step by
 step, every run of the code from `init_a` or `init_b` is a run of $`\mathit{AbstractBraid}_P`, and both runs
 emit the same keys. This is the main theorem. It does not
 state anything about the messages. The Lean proof goes one call at a time, and these theorems
@@ -289,7 +289,7 @@ succeed on $`k`. Their states have the expected shape, and they refine
 $`\mathit{InitAlice}_P(k)` and $`\mathit{InitBob}_P(k)` for every $`P` that agrees with the
 code. If a state has the expected shape, then every successful call of `States::send` on it,
 with a generator of any type, and every successful call of `States::recv` on it gives a state
-with the expected shape. So if $`s_0` is the state of
+with the expected shape. Therefore, if $`s_0` is the state of
 `init_a` or `init_b` on $`k` and $`s_0 \to^{*}_{ks} s`, then $`\mathit{ShapeInv}(s)`.
 :::
 
@@ -313,7 +313,7 @@ Let $`s` be a code state with $`\mathit{ShapeInv}(s)` and $`\mathit{Refines}(s, 
   and $`m` returns an error and does not panic, at any epoch.
 :::
 
-So on a reachable state whose epoch plus one fits in 64 bits, `States::recv` does not panic:
+Therefore, on a reachable state whose epoch plus one fits in 64 bits, `States::recv` does not panic:
 it succeeds where $`\mathit{AbstractBraid}_P` takes a step and returns an error where it rejects.
 A failed `VfyHdr` or `VfyCt`, that is a failed MAC check, is one such rejection. The theorem takes
 a parsed message, so it says nothing about the bytes that `spqr::recv` reads. The send part
@@ -321,7 +321,7 @@ covers only the constant generator.
 
 :::theorem "pb_roundtrip" (lean := "spqr.v1.chunked.states.ShapeInv.into_pb_from_pb, spqr.v1.chunked.states.run_from_init_into_pb_from_pb") (uses := "shape_inv, shape_invariant")
 If $`\mathit{ShapeInv}(s)`, then `States::into_pb` succeeds on $`s` with some message $`pb`,
-and `States::from_pb` on $`pb` returns $`s`. So, if $`|k| + 32 \le \mathit{Usize.max}`, every
+and `States::from_pb` on $`pb` returns $`s`. Therefore, if $`|k| + 32 \le \mathit{Usize.max}`, every
 state of a run from the state of `init_a` or `init_b` on $`k` comes back unchanged after
 `into_pb` and `from_pb`.
 :::

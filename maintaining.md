@@ -126,7 +126,8 @@ If $`m.\mathit{epoch} < \mathit{epochOf}(s)`, then `States::recv` ...
 :::
 ```
 
-`(uses := "a, b")` and `{uses "label"}[]` add edges to the dependency graph. The chapter must
+`(uses := "a, b")` and `{uses "label"}[]` add edges to the dependency graph. `{uses}` works only
+inside a node. To link to a node from other text, use `{bpref "label"}[]`, which adds no edge. The chapter must
 import the SPQR module that declares the theorem. Under the statement of each node, the site shows a "Lean" pill and the names of the Lean
 declarations, as the secure-messaging blueprint does. Each name links to its declaration on
 GitHub. The pill opens the Lean statement. VersoBlueprint renders this panel after the node,
@@ -145,7 +146,7 @@ work: the `.olean` file stays the same, and Lake does not rebuild the importers.
 
 1. It reads the chapter sources, in the order of `Overview.lean`.
 2. It converts the small Verso subset used here to HTML: paragraphs, `*` lists, `code`,
-   `` $`math` ``, `{uses}`, `{figRef}`, nodes and `svgDiagram`.
+   `` $`math` ``, `{uses}`, `{bpref}`, `{figRef}`, nodes and `svgDiagram`.
 3. It inlines the SVG files and copies each Lean statement from the SPQR sources.
 4. It draws the dependency graph with `dot`.
 
@@ -180,6 +181,7 @@ script shows it bigger. This script is the only JavaScript on the page.
   departures of the code from the spec. The Lean files of chapter 4 use the same names for
   `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`. Chapter 2
   defines all seven. The decisions on them are provisional until Signal rules on them.
+  `hek-byte-order` started on these pages, and the team has not adopted the name yet.
 * The pages are self-contained. Do not send readers to `docs/spqr-properties.md` or to other
   files that are not published. Links to the spec, to the code at a fixed commit and to the
   secure-messaging blueprint are allowed. Do not use PROP numbers on the pages.

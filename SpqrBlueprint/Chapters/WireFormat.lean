@@ -57,7 +57,7 @@ for each step:
 
 * `serialize` writes only the tag for a `Ct1Ack` payload, and
   [`MessageType::from_payload`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states/serialize.rs#L128)
-  gives both flags the tag `04`. So two messages have the same bytes. No party sends
+  gives both flags the tag `04`. Thus, two messages have the same bytes. No party sends
   `Ct1Ack(false)`, so this is not an ambiguity between two messages that are sent.
 * [`decode_varint`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/lib.rs#L524-L561)
   reads a varint for `msg_preamble`, and it accepts a varint that is longer than necessary.
@@ -71,7 +71,7 @@ for each step:
 
 The theorem `recv_eq_of_parse_eq` shows that these collisions do not change what `spqr::recv`
 returns. `spqr::recv` uses the bytes only through the version, the epoch, the index and the
-result of `Message::deserialize`. So it returns the same result on byte strings that agree on
+result of `Message::deserialize`. Therefore, it returns the same result on byte strings that agree on
 these, from any state. `recv_on_witnesses` applies this to the byte strings of
 {figRef "wire-collisions"}[].
 
@@ -120,7 +120,7 @@ preamble $`p` such that:
 
 :::theorem "not_injective" (lean := "spqr.v1.chunked.states.serialize.Message.serialize_parse_not_injective") (uses := "wire_calls")
 The three collisions of {figRef "wire-collisions"}[] hold, with $`b_1` = `01 01 00 00`,
-$`b_2` = `01 81 00 00 00` and $`b_3` = `01 01 00 00 00`. So $`\mathit{serialize}` is not
+$`b_2` = `01 81 00 00 00` and $`b_3` = `01 01 00 00 00`. Thus, $`\mathit{serialize}` is not
 injective, and $`\mathit{preamble}` is not injective on the byte strings that it parses.
 :::
 

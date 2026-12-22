@@ -128,7 +128,7 @@ def paragraphs(text, nodes):
 def inline(text, nodes):
     out, pos = [], 0
     pattern = re.compile(r'\[([^\]]*)\]\((https?://[^)\s]*)\)|\$`([^`]*)`|`([^`]*)`'
-                         r'|\{uses "([^"]*)"\}\[\]|\{figRef "([^"]*)"\}\[\]')
+                         r'|\{(?:uses|bpref) "([^"]*)"\}\[\]|\{figRef "([^"]*)"\}\[\]')
     for m in pattern.finditer(text):
         out.append(html.escape(text[pos:m.start()]))
         if m.group(1) is not None:
@@ -373,7 +373,7 @@ it for background definitions. No theorem here connects its Lean model to the co
 the Rust code. The Lean statements are about a Lean translation of the Rust code, which the
 tool Aeneas makes. Aeneas reads the code with small patches applied. Each patch claims the same
 behavior, and a review checks this claim, not a proof. The translation also checks each epoch
-addition for overflow. So the results carry over to the Rust code only if it is built with
+addition for overflow. Therefore, the results carry over to the Rust code only if it is built with
 overflow checks, or if no epoch overflows.</p>
 <p>The verification project names each place where the code departs from the spec, for
 example <code>future-epoch-error</code>. For each one, the project decided which side the

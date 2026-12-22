@@ -39,7 +39,7 @@ and back, but not from the encoding of that message as bytes.
 The theorems are also only about calls that succeed. They do not show that a step that emits a
 key can succeed. Some functions on these steps, such as encapsulation, decapsulation and the
 MAC check, are opaque: the proofs do not see what they compute, and nothing says that they
-succeed. So a party whose key steps always fail also satisfies the theorems. But if (5) or (7)
+succeed. Thus, a party whose key steps always fail also satisfies the theorems. But if (5) or (7)
 succeeds, it emits its key.
 
 :::definition "run" (lean := "spqr.v1.chunked.states.Step, spqr.v1.chunked.states.Run")
