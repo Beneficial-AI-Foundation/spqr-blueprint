@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h /
+
+      # .lake holds Mathlib, Aeneas, SPQR and Verso with their builds.
+      - name: Restore Lake cache
+        id: lake-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ./.lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('./lean-toolchain') }}-${{ hashFiles('./lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('./lean-toolchain') }}-${{ hashFiles('./lake-manifest.json') }}
+
+      - uses: leanprover/lean-action@v1
+        id: lean
+        with:
+          auto-config: "false"
+          use-github-cache: "false"
+          build: "true"
+          use-mathlib-cache: "true"
+
+      # scripts/single_page.py draws the dependency graph with `dot`. CI does not run
+      # diagrams/render.sh: the SVG files are committed.
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+
+      - name: Build site
+        run: |
+          lake exe vbp build
+          lake exe vbp check
+          scripts/single_page.py _out/site/html-multi/spqr-state-properties.html
+          test -f _out/site/html-multi/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _out/site/html-multi
+
+      - name: Save Lake cache
+        if: >-
+          ${{
+            !cancelled()
+            && steps.lean.outputs.build-status == 'SUCCESS'
+            && steps.lake-cache.outputs.cache-hit != 'true'
+            && (github.ref == 'refs/heads/main'
+                || steps.lake-cache.outputs.cache-matched-key == '')
+          }}
+        uses: actions/cache/save@v4
+        with:
+          path: ./.lake
+          key: ${{ steps.lake-cache.outputs.cache-primary-key }}
+
+  deploy:
+    name: Deploy Pages
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

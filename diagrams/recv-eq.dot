@@ -1,0 +1,75 @@
+// States::recv on a message from the state's own epoch, against ML-KEM Braid §2.5 Fig. 1.
+// Black: §2.5 receive transitions, covered by recv_of_eq_refines. Its conditions use the
+// code's decoder and check functions (see specRecvEq), not the spec's.
+// Red: ct1ack-accepted and late-ek-chunk, accepted by the code where §2.5 ignores the message.
+// Self-loops: a chunk goes into the decoder and does not complete it (the "stay" cases of
+// specRecvEq). A message that the state does not act on changes nothing and is not drawn.
+// Blue: transition (13), covered by recv_Ct2Sampled_next_epoch (message from epoch e + 1).
+digraph recv_eq {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.5, ranksep=0.45,
+         bgcolor="transparent", newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333",
+         fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=10, color="#222222", fontcolor="#222222"];
+
+  subgraph cluster_ek {
+    label="send_ek: sends the encapsulation key, waits for the ciphertext";
+    style="rounded,filled"; fillcolor="#f3f6fb"; color="#9fb3d1"; fontcolor="#40577a";
+    KeysUnsampled; KeysSampled; HeaderSent; Ct1Received; EkSentCt1Received;
+  }
+  subgraph cluster_ct {
+    label="send_ct: receives the key, sends the ciphertext";
+    style="rounded,filled"; fillcolor="#f8f5ee"; color="#cdb98f"; fontcolor="#6b5528";
+    NoHeaderReceived; HeaderReceived; Ct1Sampled; EkReceivedCt1Sampled; Ct1Acknowledged;
+    Ct2Sampled;
+  }
+  // Two columns, as in the overview: send_ek runs down, send_ct runs up.
+  { rank=same; KeysUnsampled; Ct2Sampled; }
+  { rank=same; EkSentCt1Received; NoHeaderReceived; }
+
+  // Send transitions (1) and (7), invisible: they only keep the layout of the overview.
+  KeysUnsampled -> KeysSampled [style=invis];
+  Ct1Sampled -> HeaderReceived [style=invis];
+
+  // §2.5 receive transitions. send_ct edges are written reversed with dir=back.
+  KeysSampled -> HeaderSent [label="(2) Ct1"];
+  HeaderSent -> Ct1Received [label="(3) Ct1 complete"];
+  Ct1Received -> EkSentCt1Received [label="(4) Ct2"];
+  EkSentCt1Received -> NoHeaderReceived [label="(5) Ct2 complete, VfyCt\nkey for e, moves to e + 1",
+                                         penwidth=1.6, constraint=false];
+  HeaderReceived -> NoHeaderReceived [label="(6) Hdr complete, VfyHdr", dir=back];
+  EkReceivedCt1Sampled -> Ct1Sampled [label="(10) Ek complete,\nhek matches", dir=back];
+  Ct1Acknowledged -> Ct1Sampled [label="(8) EkCt1Ack,\nnot complete", dir=back];
+  Ct2Sampled -> Ct1Sampled [label="(9) EkCt1Ack complete,\nhek matches", dir=back];
+  Ct2Sampled -> EkReceivedCt1Sampled [label="(12) EkCt1Ack", dir=back];
+  Ct2Sampled -> Ct1Acknowledged [label="(11) EkCt1Ack complete,\nhek matches", dir=back];
+
+  // Departures.
+  Ct2Sampled -> EkReceivedCt1Sampled [label="ct1ack-accepted:\nCt1Ack true", dir=back, color="#c0392b",
+                                      fontcolor="#c0392b", penwidth=1.6];
+  Ct2Sampled -> Ct1Acknowledged [label="late-ek-chunk:\nEk complete,\nhek matches", dir=back, color="#c0392b",
+                                 fontcolor="#c0392b", penwidth=1.6];
+
+  // Self-loops.
+  edge [fontsize=9];
+  HeaderSent:e -> HeaderSent:e [label="Ct1, not complete"];
+  EkSentCt1Received:s -> EkSentCt1Received:s [label="Ct2, not complete"];
+  NoHeaderReceived:s -> NoHeaderReceived:s [label="Hdr, not complete"];
+  Ct1Sampled:w -> Ct1Sampled:w [label="Ek, not complete"];
+  // One loop for both payloads, to keep it clear of (8). The red line is the late-ek-chunk part.
+  Ct1Acknowledged:e -> Ct1Acknowledged:e [label=<EkCt1Ack, not complete<br/><font color="#c0392b">late-ek-chunk: also Ek, not complete</font>>];
+  edge [fontsize=10];
+
+  // Next epoch.
+  Ct2Sampled -> KeysUnsampled [label="(13) message from epoch e + 1", color="#1f5fa8",
+                               fontcolor="#1f5fa8", penwidth=1.6, constraint=false];
+
+  // Invisible spacers inside the clusters. Graphviz leaves self-loops and their labels out of
+  // the cluster box, so these nodes reserve the room that the loops need.
+  node [style=invis, label="", width=0.3, height=0.02];
+  subgraph cluster_ek { padEkBottom; }
+  subgraph cluster_ct { padCtBottom; padCtRight [width=1.6]; }
+  EkSentCt1Received -> padEkBottom [style=invis];
+  NoHeaderReceived -> padCtBottom [style=invis];
+  { rank=same; Ct1Acknowledged -> padCtRight [style=invis]; }
+}

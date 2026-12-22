@@ -1,0 +1,290 @@
+<svg style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1349.00 508.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 504.44)">
+<title>overview</title>
+<g id="clust1" class="cluster">
+<title>cluster_ek</title>
+<path fill="#f3f6fb" stroke="#9fb3d1" d="M20,-8C20,-8 380,-8 380,-8 386,-8 392,-14 392,-20 392,-20 392,-480.44 392,-480.44 392,-486.44 386,-492.44 380,-492.44 380,-492.44 20,-492.44 20,-492.44 14,-492.44 8,-486.44 8,-480.44 8,-480.44 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="200" y="-477.04" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#40577a">send_ek: sends an encapsulation key, waits for the ciphertext</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_ct</title>
+<path fill="#f8f5ee" stroke="#cdb98f" d="M412,-8C412,-8 1321,-8 1321,-8 1327,-8 1333,-14 1333,-20 1333,-20 1333,-480.44 1333,-480.44 1333,-486.44 1327,-492.44 1321,-492.44 1321,-492.44 412,-492.44 412,-492.44 406,-492.44 400,-486.44 400,-480.44 400,-480.44 400,-20 400,-20 400,-14 406,-8 412,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="866.5" y="-477.04" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#6b5528">send_ct: receives the key, sends the ciphertext</text>
+</g>
+<!-- KeysUnsampled -->
+<g id="node1" class="node">
+<title>KeysUnsampled</title>
+<path fill="#ffffff" stroke="#333333" d="M284.62,-462.19C284.62,-462.19 197.38,-462.19 197.38,-462.19 191.38,-462.19 185.38,-456.19 185.38,-450.19 185.38,-450.19 185.38,-438.19 185.38,-438.19 185.38,-432.19 191.38,-426.19 197.38,-426.19 197.38,-426.19 284.62,-426.19 284.62,-426.19 290.62,-426.19 296.62,-432.19 296.62,-438.19 296.62,-438.19 296.62,-450.19 296.62,-450.19 296.62,-456.19 290.62,-462.19 284.62,-462.19"/>
+<text xml:space="preserve" text-anchor="middle" x="241" y="-439.92" font-family="Helvetica,sans-Serif" font-size="12.00">KeysUnsampled</text>
+</g>
+<!-- KeysSampled -->
+<g id="node2" class="node">
+<title>KeysSampled</title>
+<path fill="#ffffff" stroke="#333333" d="M277.12,-364.69C277.12,-364.69 204.88,-364.69 204.88,-364.69 198.88,-364.69 192.88,-358.69 192.88,-352.69 192.88,-352.69 192.88,-340.69 192.88,-340.69 192.88,-334.69 198.88,-328.69 204.88,-328.69 204.88,-328.69 277.12,-328.69 277.12,-328.69 283.12,-328.69 289.12,-334.69 289.12,-340.69 289.12,-340.69 289.12,-352.69 289.12,-352.69 289.12,-358.69 283.12,-364.69 277.12,-364.69"/>
+<text xml:space="preserve" text-anchor="middle" x="241" y="-342.42" font-family="Helvetica,sans-Serif" font-size="12.00">KeysSampled</text>
+</g>
+<!-- KeysUnsampled&#45;&gt;KeysSampled -->
+<g id="edge1" class="edge">
+<title>KeysUnsampled&#45;&gt;KeysSampled</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M241,-426.12C241,-412.22 241,-392.3 241,-376.01"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="244.5,-376.45 241,-366.45 237.5,-376.45 244.5,-376.45"/>
+<text xml:space="preserve" text-anchor="middle" x="275.88" y="-398.69" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1f5fa8">(1) send / Hdr</text>
+<text xml:space="preserve" text-anchor="middle" x="275.88" y="-385.94" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1f5fa8">(new key pair)</text>
+</g>
+<!-- KeysSampled&#45;&gt;KeysSampled -->
+<g id="edge14" class="edge">
+<title>KeysSampled:w&#45;&gt;KeysSampled:w</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M192.88,-346.69C178.54,-358.88 149.88,-358.88 149.88,-346.69 149.88,-336.88 168.44,-334.97 183.16,-340.94"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="181.18,-343.84 191.57,-345.92 184.75,-337.82 181.18,-343.84"/>
+<text xml:space="preserve" text-anchor="middle" x="126.25" y="-343.76" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1f5fa8">send / Hdr</text>
+</g>
+<!-- HeaderSent -->
+<g id="node3" class="node">
+<title>HeaderSent</title>
+<path fill="#ffffff" stroke="#333333" d="M272.62,-267.19C272.62,-267.19 209.38,-267.19 209.38,-267.19 203.38,-267.19 197.38,-261.19 197.38,-255.19 197.38,-255.19 197.38,-243.19 197.38,-243.19 197.38,-237.19 203.38,-231.19 209.38,-231.19 209.38,-231.19 272.62,-231.19 272.62,-231.19 278.62,-231.19 284.62,-237.19 284.62,-243.19 284.62,-243.19 284.62,-255.19 284.62,-255.19 284.62,-261.19 278.62,-267.19 272.62,-267.19"/>
+<text xml:space="preserve" text-anchor="middle" x="241" y="-244.91" font-family="Helvetica,sans-Serif" font-size="12.00">HeaderSent</text>
+</g>
+<!-- KeysSampled&#45;&gt;HeaderSent -->
+<g id="edge2" class="edge">
+<title>KeysSampled&#45;&gt;HeaderSent</title>
+<path fill="none" stroke="#222222" d="M241,-328.62C241,-314.72 241,-294.8 241,-278.51"/>
+<polygon fill="#222222" stroke="#222222" points="244.5,-278.95 241,-268.95 237.5,-278.95 244.5,-278.95"/>
+<text xml:space="preserve" text-anchor="middle" x="257.5" y="-294.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(2) Ct1</text>
+</g>
+<!-- HeaderSent&#45;&gt;HeaderSent -->
+<g id="edge15" class="edge">
+<title>HeaderSent:w&#45;&gt;HeaderSent:w</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M197.38,-249.19C183.04,-260.69 154.38,-260.69 154.38,-249.19 154.38,-239.94 172.94,-238.13 187.66,-243.77"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="185.62,-246.64 196.05,-248.45 189.03,-240.52 185.62,-246.64"/>
+<text xml:space="preserve" text-anchor="middle" x="133.38" y="-246.26" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1f5fa8">send / Ek</text>
+</g>
+<!-- HeaderSent&#45;&gt;HeaderSent -->
+<g id="edge23" class="edge">
+<title>HeaderSent:e&#45;&gt;HeaderSent:e</title>
+<path fill="none" stroke="#222222" d="M284.62,-249.19C298.96,-260.69 327.62,-260.69 327.62,-249.19 327.62,-239.94 309.06,-238.13 294.34,-243.77"/>
+<polygon fill="#222222" stroke="#222222" points="292.97,-240.52 285.95,-248.45 296.38,-246.64 292.97,-240.52"/>
+<text xml:space="preserve" text-anchor="middle" x="368.5" y="-246.26" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#222222">Ct1, not complete</text>
+</g>
+<!-- Ct1Received -->
+<g id="node4" class="node">
+<title>Ct1Received</title>
+<path fill="#ffffff" stroke="#333333" d="M274.12,-175.19C274.12,-175.19 207.88,-175.19 207.88,-175.19 201.88,-175.19 195.88,-169.19 195.88,-163.19 195.88,-163.19 195.88,-151.19 195.88,-151.19 195.88,-145.19 201.88,-139.19 207.88,-139.19 207.88,-139.19 274.12,-139.19 274.12,-139.19 280.12,-139.19 286.12,-145.19 286.12,-151.19 286.12,-151.19 286.12,-163.19 286.12,-163.19 286.12,-169.19 280.12,-175.19 274.12,-175.19"/>
+<text xml:space="preserve" text-anchor="middle" x="241" y="-152.91" font-family="Helvetica,sans-Serif" font-size="12.00">Ct1Received</text>
+</g>
+<!-- HeaderSent&#45;&gt;Ct1Received -->
+<g id="edge3" class="edge">
+<title>HeaderSent&#45;&gt;Ct1Received</title>
+<path fill="none" stroke="#222222" d="M241,-230.84C241,-218.39 241,-201.33 241,-186.87"/>
+<polygon fill="#222222" stroke="#222222" points="244.5,-187 241,-177 237.5,-187 244.5,-187"/>
+<text xml:space="preserve" text-anchor="middle" x="281.88" y="-200.06" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(3) Ct1 complete</text>
+</g>
+<!-- Ct1Received&#45;&gt;Ct1Received -->
+<g id="edge16" class="edge">
+<title>Ct1Received:w&#45;&gt;Ct1Received:w</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M195.88,-157.19C181.54,-167.78 152.88,-167.78 152.88,-157.19 152.88,-148.75 171.08,-147.03 185.73,-152.05"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="184.02,-155.11 194.53,-156.51 187.19,-148.86 184.02,-155.11"/>
+<text xml:space="preserve" text-anchor="middle" x="115.75" y="-154.26" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1f5fa8">send / EkCt1Ack</text>
+</g>
+<!-- EkSentCt1Received -->
+<g id="node5" class="node">
+<title>EkSentCt1Received</title>
+<path fill="#ffffff" stroke="#333333" d="M294.75,-90.44C294.75,-90.44 187.25,-90.44 187.25,-90.44 181.25,-90.44 175.25,-84.44 175.25,-78.44 175.25,-78.44 175.25,-66.44 175.25,-66.44 175.25,-60.44 181.25,-54.44 187.25,-54.44 187.25,-54.44 294.75,-54.44 294.75,-54.44 300.75,-54.44 306.75,-60.44 306.75,-66.44 306.75,-66.44 306.75,-78.44 306.75,-78.44 306.75,-84.44 300.75,-90.44 294.75,-90.44"/>
+<text xml:space="preserve" text-anchor="middle" x="241" y="-68.16" font-family="Helvetica,sans-Serif" font-size="12.00">EkSentCt1Received</text>
+</g>
+<!-- Ct1Received&#45;&gt;EkSentCt1Received -->
+<g id="edge4" class="edge">
+<title>Ct1Received&#45;&gt;EkSentCt1Received</title>
+<path fill="none" stroke="#222222" d="M241,-139.04C241,-128.35 241,-114.33 241,-101.99"/>
+<polygon fill="#222222" stroke="#222222" points="244.5,-102.36 241,-92.36 237.5,-102.36 244.5,-102.36"/>
+<text xml:space="preserve" text-anchor="middle" x="257.5" y="-111.69" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(4) Ct2</text>
+</g>
+<!-- EkSentCt1Received&#45;&gt;EkSentCt1Received -->
+<g id="edge17" class="edge">
+<title>EkSentCt1Received:w&#45;&gt;EkSentCt1Received:w</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="5,2" d="M175.25,-72.44C160.92,-81.56 132.25,-81.56 132.25,-72.44 132.25,-65.17 150.45,-63.69 165.1,-68.01"/>
+<polygon fill="#c0392b" stroke="#c0392b" points="163.3,-71.04 173.86,-71.83 166.1,-64.63 163.3,-71.04"/>
+<text xml:space="preserve" text-anchor="middle" x="100.75" y="-75.14" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#c0392b">send / Ct1Ack</text>
+<text xml:space="preserve" text-anchor="middle" x="100.75" y="-63.89" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#c0392b">(§2.5: None)</text>
+</g>
+<!-- EkSentCt1Received&#45;&gt;EkSentCt1Received -->
+<g id="edge24" class="edge">
+<title>EkSentCt1Received:s&#45;&gt;EkSentCt1Received:s</title>
+<path fill="none" stroke="#222222" d="M241,-54.44C262.5,-48.36 262.5,-36.19 241,-36.19 223.87,-36.19 220.39,-43.92 230.56,-50.13"/>
+<polygon fill="#222222" stroke="#222222" points="229.02,-53.28 239.6,-53.86 231.69,-46.81 229.02,-53.28"/>
+<text xml:space="preserve" text-anchor="middle" x="241" y="-27.64" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#222222">Ct2, not complete</text>
+</g>
+<!-- NoHeaderReceived -->
+<g id="node6" class="node">
+<title>NoHeaderReceived</title>
+<path fill="#ffffff" stroke="#333333" d="M740.38,-90.44C740.38,-90.44 633.62,-90.44 633.62,-90.44 627.62,-90.44 621.62,-84.44 621.62,-78.44 621.62,-78.44 621.62,-66.44 621.62,-66.44 621.62,-60.44 627.62,-54.44 633.62,-54.44 633.62,-54.44 740.38,-54.44 740.38,-54.44 746.38,-54.44 752.38,-60.44 752.38,-66.44 752.38,-66.44 752.38,-78.44 752.38,-78.44 752.38,-84.44 746.38,-90.44 740.38,-90.44"/>
+<text xml:space="preserve" text-anchor="middle" x="687" y="-68.16" font-family="Helvetica,sans-Serif" font-size="12.00">NoHeaderReceived</text>
+</g>
+<!-- EkSentCt1Received&#45;&gt;NoHeaderReceived -->
+<g id="edge5" class="edge">
+<title>EkSentCt1Received&#45;&gt;NoHeaderReceived</title>
+<path fill="none" stroke="#b7791f" stroke-width="2.2" d="M306.81,-72.44C386.97,-72.44 522.25,-72.44 607.97,-72.44"/>
+<polygon fill="#b7791f" stroke="#b7791f" stroke-width="2.2" points="607.96,-75.94 617.96,-72.44 607.95,-68.94 607.96,-75.94"/>
+<text xml:space="preserve" text-anchor="start" x="392.56" y="-86.94" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(5) Ct2 complete, VfyCt / </text>
+<text xml:space="preserve" text-anchor="start" x="515.56" y="-86.94" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#b7791f">key</text>
+<text xml:space="preserve" text-anchor="start" x="437.19" y="-76.94" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">next epoch</text>
+</g>
+<!-- padEkBottom -->
+<!-- EkSentCt1Received&#45;&gt;padEkBottom -->
+<!-- NoHeaderReceived&#45;&gt;NoHeaderReceived -->
+<g id="edge18" class="edge">
+<title>NoHeaderReceived:e&#45;&gt;NoHeaderReceived:e</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M752.38,-72.44C766.71,-81.56 795.38,-81.56 795.38,-72.44 795.38,-65.17 777.17,-63.69 762.52,-68.01"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="761.53,-64.63 753.76,-71.83 764.33,-71.04 761.53,-64.63"/>
+<text xml:space="preserve" text-anchor="middle" x="822.38" y="-69.52" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1f5fa8">send / None</text>
+</g>
+<!-- NoHeaderReceived&#45;&gt;NoHeaderReceived -->
+<g id="edge25" class="edge">
+<title>NoHeaderReceived:s&#45;&gt;NoHeaderReceived:s</title>
+<path fill="none" stroke="#222222" d="M687,-54.44C708.5,-48.36 708.5,-36.19 687,-36.19 669.87,-36.19 666.39,-43.92 676.56,-50.13"/>
+<polygon fill="#222222" stroke="#222222" points="675.02,-53.28 685.6,-53.86 677.69,-46.81 675.02,-53.28"/>
+<text xml:space="preserve" text-anchor="middle" x="687" y="-27.64" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#222222">Hdr, not complete</text>
+</g>
+<!-- padCtBottom -->
+<!-- NoHeaderReceived&#45;&gt;padCtBottom -->
+<!-- HeaderReceived -->
+<g id="node7" class="node">
+<title>HeaderReceived</title>
+<path fill="#ffffff" stroke="#333333" d="M732.12,-175.19C732.12,-175.19 641.88,-175.19 641.88,-175.19 635.88,-175.19 629.88,-169.19 629.88,-163.19 629.88,-163.19 629.88,-151.19 629.88,-151.19 629.88,-145.19 635.88,-139.19 641.88,-139.19 641.88,-139.19 732.12,-139.19 732.12,-139.19 738.12,-139.19 744.12,-145.19 744.12,-151.19 744.12,-151.19 744.12,-163.19 744.12,-163.19 744.12,-169.19 738.12,-175.19 732.12,-175.19"/>
+<text xml:space="preserve" text-anchor="middle" x="687" y="-152.91" font-family="Helvetica,sans-Serif" font-size="12.00">HeaderReceived</text>
+</g>
+<!-- HeaderReceived&#45;&gt;NoHeaderReceived -->
+<g id="edge6" class="edge">
+<title>HeaderReceived&#45;&gt;NoHeaderReceived</title>
+<path fill="none" stroke="#222222" d="M687,-127.56C687,-115.34 687,-101.48 687,-90.85"/>
+<polygon fill="#222222" stroke="#222222" points="683.5,-127.53 687,-137.53 690.5,-127.53 683.5,-127.53"/>
+<text xml:space="preserve" text-anchor="middle" x="747.75" y="-111.69" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(6) Hdr complete, VfyHdr</text>
+</g>
+<!-- Ct1Sampled -->
+<g id="node8" class="node">
+<title>Ct1Sampled</title>
+<path fill="#ffffff" stroke="#333333" d="M719.38,-267.19C719.38,-267.19 654.62,-267.19 654.62,-267.19 648.62,-267.19 642.62,-261.19 642.62,-255.19 642.62,-255.19 642.62,-243.19 642.62,-243.19 642.62,-237.19 648.62,-231.19 654.62,-231.19 654.62,-231.19 719.38,-231.19 719.38,-231.19 725.38,-231.19 731.38,-237.19 731.38,-243.19 731.38,-243.19 731.38,-255.19 731.38,-255.19 731.38,-261.19 725.38,-267.19 719.38,-267.19"/>
+<text xml:space="preserve" text-anchor="middle" x="687" y="-244.91" font-family="Helvetica,sans-Serif" font-size="12.00">Ct1Sampled</text>
+</g>
+<!-- Ct1Sampled&#45;&gt;HeaderReceived -->
+<g id="edge7" class="edge">
+<title>Ct1Sampled&#45;&gt;HeaderReceived</title>
+<path fill="none" stroke="#b7791f" stroke-width="2.2" stroke-dasharray="5,2" d="M687,-217.7C687,-203.63 687,-187.43 687,-175.49"/>
+<polygon fill="#b7791f" stroke="#b7791f" stroke-width="2.2" points="683.5,-217.51 687,-227.51 690.5,-217.51 683.5,-217.51"/>
+<text xml:space="preserve" text-anchor="start" x="687" y="-204.69" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1f5fa8">(7) send / Ct1, </text>
+<text xml:space="preserve" text-anchor="start" x="758.25" y="-204.69" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#b7791f">key</text>
+<text xml:space="preserve" text-anchor="start" x="699.38" y="-194.69" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1f5fa8">(encapsulate)</text>
+</g>
+<!-- Ct1Sampled&#45;&gt;Ct1Sampled -->
+<g id="edge19" class="edge">
+<title>Ct1Sampled:e&#45;&gt;Ct1Sampled:e</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M731.38,-249.19C745.71,-260.69 774.38,-260.69 774.38,-249.19 774.38,-239.94 755.81,-238.13 741.09,-243.77"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="739.72,-240.52 732.7,-248.45 743.13,-246.64 739.72,-240.52"/>
+<text xml:space="preserve" text-anchor="middle" x="797.62" y="-246.26" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1f5fa8">send / Ct1</text>
+</g>
+<!-- Ct1Sampled&#45;&gt;Ct1Sampled -->
+<g id="edge26" class="edge">
+<title>Ct1Sampled:w&#45;&gt;Ct1Sampled:w</title>
+<path fill="none" stroke="#222222" d="M642.62,-249.19C628.29,-260.69 599.62,-260.69 599.62,-249.19 599.62,-239.94 618.19,-238.13 632.91,-243.77"/>
+<polygon fill="#222222" stroke="#222222" points="630.87,-246.64 641.3,-248.45 634.28,-240.52 630.87,-246.64"/>
+<text xml:space="preserve" text-anchor="middle" x="561" y="-246.26" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#222222">Ek, not complete</text>
+</g>
+<!-- EkReceivedCt1Sampled -->
+<g id="node9" class="node">
+<title>EkReceivedCt1Sampled</title>
+<path fill="#ffffff" stroke="#333333" d="M753.5,-364.69C753.5,-364.69 620.5,-364.69 620.5,-364.69 614.5,-364.69 608.5,-358.69 608.5,-352.69 608.5,-352.69 608.5,-340.69 608.5,-340.69 608.5,-334.69 614.5,-328.69 620.5,-328.69 620.5,-328.69 753.5,-328.69 753.5,-328.69 759.5,-328.69 765.5,-334.69 765.5,-340.69 765.5,-340.69 765.5,-352.69 765.5,-352.69 765.5,-358.69 759.5,-364.69 753.5,-364.69"/>
+<text xml:space="preserve" text-anchor="middle" x="687" y="-342.42" font-family="Helvetica,sans-Serif" font-size="12.00">EkReceivedCt1Sampled</text>
+</g>
+<!-- EkReceivedCt1Sampled&#45;&gt;Ct1Sampled -->
+<g id="edge8" class="edge">
+<title>EkReceivedCt1Sampled&#45;&gt;Ct1Sampled</title>
+<path fill="none" stroke="#222222" d="M687,-317.57C687,-301.32 687,-281.39 687,-267.44"/>
+<polygon fill="#222222" stroke="#222222" points="683.5,-317.1 687,-327.1 690.5,-317.1 683.5,-317.1"/>
+<text xml:space="preserve" text-anchor="middle" x="730.12" y="-301.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(10) Ek complete,</text>
+<text xml:space="preserve" text-anchor="middle" x="730.12" y="-288.44" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">hek matches</text>
+</g>
+<!-- EkReceivedCt1Sampled&#45;&gt;EkReceivedCt1Sampled -->
+<g id="edge20" class="edge">
+<title>EkReceivedCt1Sampled:e&#45;&gt;EkReceivedCt1Sampled:e</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M765.5,-346.69C779.83,-358.88 808.5,-358.88 808.5,-346.69 808.5,-336.88 789.94,-334.97 775.22,-340.94"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="773.63,-337.82 766.8,-345.92 777.19,-343.84 773.63,-337.82"/>
+<text xml:space="preserve" text-anchor="middle" x="831.75" y="-343.76" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1f5fa8">send / Ct1</text>
+</g>
+<!-- Ct1Acknowledged -->
+<g id="node10" class="node">
+<title>Ct1Acknowledged</title>
+<path fill="#ffffff" stroke="#333333" d="M984.62,-364.69C984.62,-364.69 885.38,-364.69 885.38,-364.69 879.38,-364.69 873.38,-358.69 873.38,-352.69 873.38,-352.69 873.38,-340.69 873.38,-340.69 873.38,-334.69 879.38,-328.69 885.38,-328.69 885.38,-328.69 984.62,-328.69 984.62,-328.69 990.62,-328.69 996.62,-334.69 996.62,-340.69 996.62,-340.69 996.62,-352.69 996.62,-352.69 996.62,-358.69 990.62,-364.69 984.62,-364.69"/>
+<text xml:space="preserve" text-anchor="middle" x="935" y="-342.42" font-family="Helvetica,sans-Serif" font-size="12.00">Ct1Acknowledged</text>
+</g>
+<!-- Ct1Acknowledged&#45;&gt;Ct1Sampled -->
+<g id="edge9" class="edge">
+<title>Ct1Acknowledged&#45;&gt;Ct1Sampled</title>
+<path fill="none" stroke="#222222" d="M881.86,-324.1C852.74,-312.38 815.97,-297.76 783,-285.19 766.26,-278.81 747.78,-272.01 731.55,-266.13"/>
+<polygon fill="#222222" stroke="#222222" points="880.23,-327.21 890.81,-327.71 882.85,-320.72 880.23,-327.21"/>
+<text xml:space="preserve" text-anchor="middle" x="878.79" y="-301.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(8) EkCt1Ack,</text>
+<text xml:space="preserve" text-anchor="middle" x="878.79" y="-288.44" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">not complete</text>
+</g>
+<!-- Ct1Acknowledged&#45;&gt;Ct1Acknowledged -->
+<g id="edge21" class="edge">
+<title>Ct1Acknowledged:s&#45;&gt;Ct1Acknowledged:s</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M935,-328.69C956.5,-320.56 956.5,-304.31 935,-304.31 917.53,-304.31 914.26,-315.04 925.17,-323.42"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="923.2,-326.34 933.67,-327.97 926.51,-320.17 923.2,-326.34"/>
+<text xml:space="preserve" text-anchor="middle" x="935" y="-295.76" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1f5fa8">send / None</text>
+</g>
+<!-- Ct1Acknowledged&#45;&gt;Ct1Acknowledged -->
+<g id="edge27" class="edge">
+<title>Ct1Acknowledged:e&#45;&gt;Ct1Acknowledged:e</title>
+<path fill="none" stroke="#222222" d="M996.62,-346.69C1010.96,-358.88 1039.62,-358.88 1039.62,-346.69 1039.62,-336.88 1021.06,-334.97 1006.34,-340.94"/>
+<polygon fill="#222222" stroke="#222222" points="1004.75,-337.82 997.93,-345.92 1008.32,-343.84 1004.75,-337.82"/>
+<text xml:space="preserve" text-anchor="middle" x="1094.38" y="-343.76" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#222222">EkCt1Ack, not complete</text>
+</g>
+<!-- padCtRight -->
+<!-- Ct1Acknowledged&#45;&gt;padCtRight -->
+<!-- Ct2Sampled -->
+<g id="node11" class="node">
+<title>Ct2Sampled</title>
+<path fill="#ffffff" stroke="#333333" d="M719.38,-462.19C719.38,-462.19 654.62,-462.19 654.62,-462.19 648.62,-462.19 642.62,-456.19 642.62,-450.19 642.62,-450.19 642.62,-438.19 642.62,-438.19 642.62,-432.19 648.62,-426.19 654.62,-426.19 654.62,-426.19 719.38,-426.19 719.38,-426.19 725.38,-426.19 731.38,-432.19 731.38,-438.19 731.38,-438.19 731.38,-450.19 731.38,-450.19 731.38,-456.19 725.38,-462.19 719.38,-462.19"/>
+<text xml:space="preserve" text-anchor="middle" x="687" y="-439.92" font-family="Helvetica,sans-Serif" font-size="12.00">Ct2Sampled</text>
+</g>
+<!-- Ct2Sampled&#45;&gt;KeysUnsampled -->
+<g id="edge13" class="edge">
+<title>Ct2Sampled&#45;&gt;KeysUnsampled</title>
+<path fill="none" stroke="#222222" stroke-width="1.6" d="M642.27,-444.19C564,-444.19 401.74,-444.19 309.32,-444.19"/>
+<polygon fill="#222222" stroke="#222222" stroke-width="1.6" points="309.46,-440.69 299.46,-444.19 309.46,-447.69 309.46,-440.69"/>
+<text xml:space="preserve" text-anchor="middle" x="469.62" y="-463.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(13) message from</text>
+<text xml:space="preserve" text-anchor="middle" x="469.62" y="-450.44" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">the next epoch</text>
+</g>
+<!-- Ct2Sampled&#45;&gt;Ct1Sampled -->
+<g id="edge10" class="edge">
+<title>Ct2Sampled&#45;&gt;Ct1Sampled</title>
+<path fill="none" stroke="#222222" d="M631.18,-439.92C580.32,-433.64 507.88,-415.65 472.25,-364.69 426.25,-298.9 566.82,-267.69 642.37,-255.98"/>
+<polygon fill="#222222" stroke="#222222" points="630.49,-443.37 640.81,-440.99 631.26,-436.41 630.49,-443.37"/>
+<text xml:space="preserve" text-anchor="middle" x="529.62" y="-349.94" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(9) EkCt1Ack complete,</text>
+<text xml:space="preserve" text-anchor="middle" x="529.62" y="-337.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">hek matches</text>
+</g>
+<!-- Ct2Sampled&#45;&gt;EkReceivedCt1Sampled -->
+<g id="edge11" class="edge">
+<title>Ct2Sampled&#45;&gt;EkReceivedCt1Sampled</title>
+<path fill="none" stroke="#222222" d="M687,-415.07C687,-398.82 687,-378.89 687,-364.94"/>
+<polygon fill="#222222" stroke="#222222" points="683.5,-414.6 687,-424.6 690.5,-414.6 683.5,-414.6"/>
+<text xml:space="preserve" text-anchor="middle" x="721.5" y="-392.31" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(12) EkCt1Ack</text>
+</g>
+<!-- Ct2Sampled&#45;&gt;Ct1Acknowledged -->
+<g id="edge12" class="edge">
+<title>Ct2Sampled&#45;&gt;Ct1Acknowledged</title>
+<path fill="none" stroke="#222222" d="M742.25,-421.92C786.7,-404.8 848.39,-381.04 889.9,-365.06"/>
+<polygon fill="#222222" stroke="#222222" points="741.11,-418.6 733.04,-425.46 743.63,-425.13 741.11,-418.6"/>
+<text xml:space="preserve" text-anchor="middle" x="900.88" y="-398.69" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">(11) EkCt1Ack complete,</text>
+<text xml:space="preserve" text-anchor="middle" x="900.88" y="-385.94" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">hek matches</text>
+</g>
+<!-- Ct2Sampled&#45;&gt;Ct2Sampled -->
+<g id="edge22" class="edge">
+<title>Ct2Sampled:e&#45;&gt;Ct2Sampled:e</title>
+<path fill="none" stroke="#1f5fa8" stroke-dasharray="5,2" d="M731.38,-444.19C745.71,-456.38 774.38,-456.38 774.38,-444.19 774.38,-434.38 755.81,-432.47 741.09,-438.44"/>
+<polygon fill="#1f5fa8" stroke="#1f5fa8" points="739.5,-435.32 732.68,-443.42 743.07,-441.34 739.5,-435.32"/>
+<text xml:space="preserve" text-anchor="middle" x="797.62" y="-441.26" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1f5fa8">send / Ct2</text>
+</g>
+<!-- padEkLeft -->
+<!-- padEkLeft&#45;&gt;Ct1Received -->
+</g>
+</svg>

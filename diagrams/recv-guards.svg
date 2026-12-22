@@ -1,0 +1,77 @@
+<svg style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 637.00 315.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 310.88)">
+<title>recv_guards</title>
+<!-- msg -->
+<g id="node1" class="node">
+<title>msg</title>
+<path fill="#ffffff" stroke="#333333" d="M166.75,-174.75C166.75,-174.75 12,-174.75 12,-174.75 6,-174.75 0,-168.75 0,-162.75 0,-162.75 0,-150.25 0,-150.25 0,-144.25 6,-138.25 12,-138.25 12,-138.25 166.75,-138.25 166.75,-138.25 172.75,-138.25 178.75,-144.25 178.75,-150.25 178.75,-150.25 178.75,-162.75 178.75,-162.75 178.75,-168.75 172.75,-174.75 166.75,-174.75"/>
+<text xml:space="preserve" text-anchor="middle" x="89.38" y="-159.35" font-family="Helvetica,sans-Serif" font-size="12.00">recv(s, msg)</text>
+<text xml:space="preserve" text-anchor="middle" x="89.38" y="-145.1" font-family="Helvetica,sans-Serif" font-size="12.00">compare msg.epoch with e</text>
+</g>
+<!-- lt -->
+<g id="node2" class="node">
+<title>lt</title>
+<path fill="#e8f4ea" stroke="#333333" d="M560.88,-306.88C560.88,-306.88 421.12,-306.88 421.12,-306.88 415.12,-306.88 409.12,-300.88 409.12,-294.88 409.12,-294.88 409.12,-268.12 409.12,-268.12 409.12,-262.12 415.12,-256.12 421.12,-256.12 421.12,-256.12 560.88,-256.12 560.88,-256.12 566.88,-256.12 572.88,-262.12 572.88,-268.12 572.88,-268.12 572.88,-294.88 572.88,-294.88 572.88,-300.88 566.88,-306.88 560.88,-306.88"/>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-291.48" font-family="Helvetica,sans-Serif" font-size="12.00">state unchanged, no key</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-277.23" font-family="Helvetica,sans-Serif" font-size="12.00">recv_of_lt</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-262.98" font-family="Helvetica,sans-Serif" font-size="12.00">(same as §2.5)</text>
+</g>
+<!-- msg&#45;&gt;lt -->
+<g id="edge1" class="edge">
+<title>msg&#45;&gt;lt</title>
+<path fill="none" stroke="#222222" d="M131.56,-175.14C152.11,-184.06 177.48,-194.51 200.75,-202.5 265.74,-224.81 340.6,-245.12 397.89,-259.56"/>
+<polygon fill="#222222" stroke="#222222" points="396.72,-262.87 407.27,-261.9 398.42,-256.08 396.72,-262.87"/>
+<text xml:space="preserve" text-anchor="middle" x="266" y="-243.85" font-family="Helvetica,sans-Serif" font-size="11.00">msg.epoch &lt; e</text>
+</g>
+<!-- eq -->
+<g id="node3" class="node">
+<title>eq</title>
+<path fill="#eef2fa" stroke="#333333" d="M616.75,-231C616.75,-231 365.25,-231 365.25,-231 359.25,-231 353.25,-225 353.25,-219 353.25,-219 353.25,-178 353.25,-178 353.25,-172 359.25,-166 365.25,-166 365.25,-166 616.75,-166 616.75,-166 622.75,-166 628.75,-172 628.75,-178 628.75,-178 628.75,-219 628.75,-219 628.75,-225 622.75,-231 616.75,-231"/>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-215.6" font-family="Helvetica,sans-Serif" font-size="12.00">act on the payload type</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-201.35" font-family="Helvetica,sans-Serif" font-size="12.00">recv_of_eq_unexpected, recv_of_eq_refines</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-187.1" font-family="Helvetica,sans-Serif" font-size="12.00">(§2.5 plus ct1ack&#45;accepted,</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-172.85" font-family="Helvetica,sans-Serif" font-size="12.00">late&#45;ek&#45;chunk)</text>
+</g>
+<!-- msg&#45;&gt;eq -->
+<g id="edge2" class="edge">
+<title>msg&#45;&gt;eq</title>
+<path fill="none" stroke="#222222" d="M179.22,-167.1C186.5,-167.93 193.75,-168.74 200.75,-169.5 246.54,-174.49 296.44,-179.61 341.71,-184.13"/>
+<polygon fill="#222222" stroke="#222222" points="341.31,-187.61 351.6,-185.12 342,-180.64 341.31,-187.61"/>
+<text xml:space="preserve" text-anchor="middle" x="266" y="-185.77" font-family="Helvetica,sans-Serif" font-size="11.00">msg.epoch = e</text>
+</g>
+<!-- nxt -->
+<g id="node4" class="node">
+<title>nxt</title>
+<path fill="#e8f4ea" stroke="#333333" d="M584.12,-140.88C584.12,-140.88 397.88,-140.88 397.88,-140.88 391.88,-140.88 385.88,-134.88 385.88,-128.88 385.88,-128.88 385.88,-102.12 385.88,-102.12 385.88,-96.12 391.88,-90.12 397.88,-90.12 397.88,-90.12 584.12,-90.12 584.12,-90.12 590.12,-90.12 596.12,-96.12 596.12,-102.12 596.12,-102.12 596.12,-128.88 596.12,-128.88 596.12,-134.88 590.12,-140.88 584.12,-140.88"/>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-125.47" font-family="Helvetica,sans-Serif" font-size="12.00">KeysUnsampled at e + 1, no key</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-111.22" font-family="Helvetica,sans-Serif" font-size="12.00">recv_Ct2Sampled_next_epoch</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-96.97" font-family="Helvetica,sans-Serif" font-size="12.00">(transition (13) of §2.5)</text>
+</g>
+<!-- msg&#45;&gt;nxt -->
+<g id="edge3" class="edge">
+<title>msg&#45;&gt;nxt</title>
+<path fill="none" stroke="#222222" d="M179.17,-143.17C186.47,-142.22 193.73,-141.31 200.75,-140.5 257.66,-133.92 321.05,-128.26 373.96,-123.99"/>
+<polygon fill="#222222" stroke="#222222" points="374.23,-127.48 383.92,-123.19 373.67,-120.5 374.23,-127.48"/>
+<text xml:space="preserve" text-anchor="middle" x="266" y="-157.05" font-family="Helvetica,sans-Serif" font-size="11.00">s is Ct2Sampled</text>
+<text xml:space="preserve" text-anchor="middle" x="266" y="-143.55" font-family="Helvetica,sans-Serif" font-size="11.00">and msg.epoch = e + 1</text>
+</g>
+<!-- gt -->
+<g id="node5" class="node">
+<title>gt</title>
+<path fill="#fbeaea" stroke="#c0392b" d="M565.75,-65C565.75,-65 416.25,-65 416.25,-65 410.25,-65 404.25,-59 404.25,-53 404.25,-53 404.25,-12 404.25,-12 404.25,-6 410.25,0 416.25,0 416.25,0 565.75,0 565.75,0 571.75,0 577.75,-6 577.75,-12 577.75,-12 577.75,-53 577.75,-53 577.75,-59 571.75,-65 565.75,-65"/>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-49.6" font-family="Helvetica,sans-Serif" font-size="12.00">Err(EpochOutOfRange)</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-35.35" font-family="Helvetica,sans-Serif" font-size="12.00">recv_of_gt</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">(future&#45;epoch&#45;error:</text>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">§2.5 ignores the message)</text>
+</g>
+<!-- msg&#45;&gt;gt -->
+<g id="edge4" class="edge">
+<title>msg&#45;&gt;gt</title>
+<path fill="none" stroke="#c0392b" d="M117.82,-138C139.49,-124.16 170.94,-105.77 200.75,-94.5 262.67,-71.09 335.58,-55.53 392.7,-45.86"/>
+<polygon fill="#c0392b" stroke="#c0392b" points="393.12,-49.34 402.41,-44.25 391.97,-42.43 393.12,-49.34"/>
+<text xml:space="preserve" text-anchor="middle" x="266" y="-111.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">otherwise,</text>
+<text xml:space="preserve" text-anchor="middle" x="266" y="-97.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">msg.epoch &gt; e</text>
+</g>
+</g>
+</svg>

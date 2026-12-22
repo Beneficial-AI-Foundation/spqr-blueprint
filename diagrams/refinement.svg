@@ -1,0 +1,146 @@
+<svg style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 916.00 197.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 193.25)">
+<title>refinement</title>
+<!-- ci -->
+<g id="node1" class="node">
+<title>ci</title>
+<path fill="#ffffff" stroke="#333333" d="M87.25,-180.5C87.25,-180.5 17.25,-180.5 17.25,-180.5 11.25,-180.5 5.25,-174.5 5.25,-168.5 5.25,-168.5 5.25,-156 5.25,-156 5.25,-150 11.25,-144 17.25,-144 17.25,-144 87.25,-144 87.25,-144 93.25,-144 99.25,-150 99.25,-156 99.25,-156 99.25,-168.5 99.25,-168.5 99.25,-174.5 93.25,-180.5 87.25,-180.5"/>
+<text xml:space="preserve" text-anchor="middle" x="52.25" y="-165.1" font-family="Helvetica,sans-Serif" font-size="12.00">init_a(key)</text>
+<text xml:space="preserve" text-anchor="middle" x="52.25" y="-150.85" font-family="Helvetica,sans-Serif" font-size="12.00">or init_b(key)</text>
+</g>
+<!-- s0 -->
+<g id="node2" class="node">
+<title>s0</title>
+<path fill="#eef2fa" stroke="#333333" d="M238.5,-180.25C238.5,-180.25 208.5,-180.25 208.5,-180.25 202.5,-180.25 196.5,-174.25 196.5,-168.25 196.5,-168.25 196.5,-156.25 196.5,-156.25 196.5,-150.25 202.5,-144.25 208.5,-144.25 208.5,-144.25 238.5,-144.25 238.5,-144.25 244.5,-144.25 250.5,-150.25 250.5,-156.25 250.5,-156.25 250.5,-168.25 250.5,-168.25 250.5,-174.25 244.5,-180.25 238.5,-180.25"/>
+<text xml:space="preserve" text-anchor="middle" x="223.5" y="-157.97" font-family="Helvetica,sans-Serif" font-size="12.00">s₀</text>
+</g>
+<!-- ci&#45;&gt;s0 -->
+<g id="edge1" class="edge">
+<title>ci&#45;&gt;s0</title>
+<path fill="none" stroke="#222222" d="M99.5,-162.25C126.37,-162.25 159.78,-162.25 185,-162.25"/>
+<polygon fill="#222222" stroke="#222222" points="184.8,-165.75 194.8,-162.25 184.8,-158.75 184.8,-165.75"/>
+<text xml:space="preserve" text-anchor="middle" x="145" y="-165.3" font-family="Helvetica,sans-Serif" font-size="11.00">Ok</text>
+</g>
+<!-- s1 -->
+<g id="node3" class="node">
+<title>s1</title>
+<path fill="#eef2fa" stroke="#333333" d="M607.75,-180.25C607.75,-180.25 577.75,-180.25 577.75,-180.25 571.75,-180.25 565.75,-174.25 565.75,-168.25 565.75,-168.25 565.75,-156.25 565.75,-156.25 565.75,-150.25 571.75,-144.25 577.75,-144.25 577.75,-144.25 607.75,-144.25 607.75,-144.25 613.75,-144.25 619.75,-150.25 619.75,-156.25 619.75,-156.25 619.75,-168.25 619.75,-168.25 619.75,-174.25 613.75,-180.25 607.75,-180.25"/>
+<text xml:space="preserve" text-anchor="middle" x="592.75" y="-157.97" font-family="Helvetica,sans-Serif" font-size="12.00">s₁</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#222222" d="M250.91,-162.25C315.23,-162.25 480.15,-162.25 554.46,-162.25"/>
+<polygon fill="#222222" stroke="#222222" points="554.06,-165.75 564.06,-162.25 554.06,-158.75 554.06,-165.75"/>
+<text xml:space="preserve" text-anchor="middle" x="408.12" y="-178.8" font-family="Helvetica,sans-Serif" font-size="11.00">States::send</text>
+<text xml:space="preserve" text-anchor="middle" x="408.12" y="-165.3" font-family="Helvetica,sans-Serif" font-size="11.00">Ok(m, s₁, k)</text>
+</g>
+<!-- r0 -->
+<g id="node9" class="node">
+<title>r0</title>
+<text xml:space="preserve" text-anchor="middle" x="223.5" y="-86.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2e7d32">refinement</text>
+</g>
+<!-- s0&#45;&gt;r0 -->
+<g id="edge7" class="edge">
+<title>s0&#45;&gt;r0</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M223.5,-144.11C223.5,-132.16 223.5,-120.2 223.5,-108.25"/>
+</g>
+<!-- s2 -->
+<g id="node4" class="node">
+<title>s2</title>
+<path fill="#eef2fa" stroke="#333333" d="M884.75,-180.25C884.75,-180.25 854.75,-180.25 854.75,-180.25 848.75,-180.25 842.75,-174.25 842.75,-168.25 842.75,-168.25 842.75,-156.25 842.75,-156.25 842.75,-150.25 848.75,-144.25 854.75,-144.25 854.75,-144.25 884.75,-144.25 884.75,-144.25 890.75,-144.25 896.75,-150.25 896.75,-156.25 896.75,-156.25 896.75,-168.25 896.75,-168.25 896.75,-174.25 890.75,-180.25 884.75,-180.25"/>
+<text xml:space="preserve" text-anchor="middle" x="869.75" y="-157.97" font-family="Helvetica,sans-Serif" font-size="12.00">s₂</text>
+</g>
+<!-- s1&#45;&gt;s2 -->
+<g id="edge3" class="edge">
+<title>s1&#45;&gt;s2</title>
+<path fill="none" stroke="#222222" d="M620.12,-162.25C669.19,-162.25 774.67,-162.25 831.18,-162.25"/>
+<polygon fill="#222222" stroke="#222222" points="830.95,-165.75 840.95,-162.25 830.95,-158.75 830.95,-165.75"/>
+<text xml:space="preserve" text-anchor="middle" x="731.25" y="-178.8" font-family="Helvetica,sans-Serif" font-size="11.00">States::recv(m′)</text>
+<text xml:space="preserve" text-anchor="middle" x="731.25" y="-165.3" font-family="Helvetica,sans-Serif" font-size="11.00">Ok(s₂, k′)</text>
+</g>
+<!-- r1 -->
+<g id="node10" class="node">
+<title>r1</title>
+<text xml:space="preserve" text-anchor="middle" x="592.75" y="-86.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2e7d32">refinement</text>
+</g>
+<!-- s1&#45;&gt;r1 -->
+<g id="edge9" class="edge">
+<title>s1&#45;&gt;r1</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M592.75,-144.11C592.75,-132.16 592.75,-120.2 592.75,-108.25"/>
+</g>
+<!-- r2 -->
+<g id="node11" class="node">
+<title>r2</title>
+<text xml:space="preserve" text-anchor="middle" x="869.75" y="-86.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2e7d32">refinement</text>
+</g>
+<!-- s2&#45;&gt;r2 -->
+<g id="edge11" class="edge">
+<title>s2&#45;&gt;r2</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M869.75,-144.11C869.75,-132.16 869.75,-120.2 869.75,-108.25"/>
+</g>
+<!-- mi -->
+<g id="node5" class="node">
+<title>mi</title>
+<path fill="#ffffff" stroke="#333333" d="M92.5,-36.5C92.5,-36.5 12,-36.5 12,-36.5 6,-36.5 0,-30.5 0,-24.5 0,-24.5 0,-12 0,-12 0,-6 6,0 12,0 12,0 92.5,0 92.5,0 98.5,0 104.5,-6 104.5,-12 104.5,-12 104.5,-24.5 104.5,-24.5 104.5,-30.5 98.5,-36.5 92.5,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="52.25" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">InitAlice(key)</text>
+<text xml:space="preserve" text-anchor="middle" x="52.25" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">or InitBob(key)</text>
+</g>
+<!-- m0 -->
+<g id="node6" class="node">
+<title>m0</title>
+<path fill="#e8f4ea" stroke="#333333" d="M238.5,-36.25C238.5,-36.25 208.5,-36.25 208.5,-36.25 202.5,-36.25 196.5,-30.25 196.5,-24.25 196.5,-24.25 196.5,-12.25 196.5,-12.25 196.5,-6.25 202.5,-0.25 208.5,-0.25 208.5,-0.25 238.5,-0.25 238.5,-0.25 244.5,-0.25 250.5,-6.25 250.5,-12.25 250.5,-12.25 250.5,-24.25 250.5,-24.25 250.5,-30.25 244.5,-36.25 238.5,-36.25"/>
+<text xml:space="preserve" text-anchor="middle" x="223.5" y="-13.97" font-family="Helvetica,sans-Serif" font-size="12.00">σ₀</text>
+</g>
+<!-- mi&#45;&gt;m0 -->
+<g id="edge4" class="edge">
+<title>mi&#45;&gt;m0</title>
+<path fill="none" stroke="#222222" d="M104.95,-18.25C130.73,-18.25 161.34,-18.25 184.86,-18.25"/>
+<polygon fill="#222222" stroke="#222222" points="184.61,-21.75 194.61,-18.25 184.61,-14.75 184.61,-21.75"/>
+</g>
+<!-- m1 -->
+<g id="node7" class="node">
+<title>m1</title>
+<path fill="#e8f4ea" stroke="#333333" d="M607.75,-36.25C607.75,-36.25 577.75,-36.25 577.75,-36.25 571.75,-36.25 565.75,-30.25 565.75,-24.25 565.75,-24.25 565.75,-12.25 565.75,-12.25 565.75,-6.25 571.75,-0.25 577.75,-0.25 577.75,-0.25 607.75,-0.25 607.75,-0.25 613.75,-0.25 619.75,-6.25 619.75,-12.25 619.75,-12.25 619.75,-24.25 619.75,-24.25 619.75,-30.25 613.75,-36.25 607.75,-36.25"/>
+<text xml:space="preserve" text-anchor="middle" x="592.75" y="-13.97" font-family="Helvetica,sans-Serif" font-size="12.00">σ₁</text>
+</g>
+<!-- m0&#45;&gt;m1 -->
+<g id="edge5" class="edge">
+<title>m0&#45;&gt;m1</title>
+<path fill="none" stroke="#222222" d="M250.91,-18.25C315.23,-18.25 480.15,-18.25 554.46,-18.25"/>
+<polygon fill="#222222" stroke="#222222" points="554.06,-21.75 564.06,-18.25 554.06,-14.75 554.06,-21.75"/>
+<text xml:space="preserve" text-anchor="middle" x="408.12" y="-34.8" font-family="Helvetica,sans-Serif" font-size="11.00">Send(σ₀, r) = (σ₁, absMsg(m), absKey(k))</text>
+<text xml:space="preserve" text-anchor="middle" x="408.12" y="-21.3" font-family="Helvetica,sans-Serif" font-size="11.00">for some r</text>
+</g>
+<!-- m2 -->
+<g id="node8" class="node">
+<title>m2</title>
+<path fill="#e8f4ea" stroke="#333333" d="M884.75,-36.25C884.75,-36.25 854.75,-36.25 854.75,-36.25 848.75,-36.25 842.75,-30.25 842.75,-24.25 842.75,-24.25 842.75,-12.25 842.75,-12.25 842.75,-6.25 848.75,-0.25 854.75,-0.25 854.75,-0.25 884.75,-0.25 884.75,-0.25 890.75,-0.25 896.75,-6.25 896.75,-12.25 896.75,-12.25 896.75,-24.25 896.75,-24.25 896.75,-30.25 890.75,-36.25 884.75,-36.25"/>
+<text xml:space="preserve" text-anchor="middle" x="869.75" y="-13.97" font-family="Helvetica,sans-Serif" font-size="12.00">σ₂</text>
+</g>
+<!-- m1&#45;&gt;m2 -->
+<g id="edge6" class="edge">
+<title>m1&#45;&gt;m2</title>
+<path fill="none" stroke="#222222" d="M620.12,-18.25C669.19,-18.25 774.67,-18.25 831.18,-18.25"/>
+<polygon fill="#222222" stroke="#222222" points="830.95,-21.75 840.95,-18.25 830.95,-14.75 830.95,-21.75"/>
+<text xml:space="preserve" text-anchor="middle" x="731.25" y="-34.8" font-family="Helvetica,sans-Serif" font-size="11.00">Receive(σ₁, absMsg(m′))</text>
+<text xml:space="preserve" text-anchor="middle" x="731.25" y="-21.3" font-family="Helvetica,sans-Serif" font-size="11.00">= some(σ₂, absKey(k′))</text>
+</g>
+<!-- r0&#45;&gt;m0 -->
+<g id="edge8" class="edge">
+<title>r0&#45;&gt;m0</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M223.5,-72.62C223.5,-60.59 223.5,-48.56 223.5,-36.53"/>
+</g>
+<!-- r1&#45;&gt;m1 -->
+<g id="edge10" class="edge">
+<title>r1&#45;&gt;m1</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M592.75,-72.62C592.75,-60.59 592.75,-48.56 592.75,-36.53"/>
+</g>
+<!-- r2&#45;&gt;m2 -->
+<g id="edge12" class="edge">
+<title>r2&#45;&gt;m2</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M869.75,-72.62C869.75,-60.59 869.75,-48.56 869.75,-36.53"/>
+</g>
+</g>
+</svg>

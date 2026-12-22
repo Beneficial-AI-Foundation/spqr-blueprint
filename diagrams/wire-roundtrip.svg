@@ -1,0 +1,79 @@
+<svg style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 996.00 135.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 130.6)">
+<title>wire_roundtrip</title>
+<g id="clust1" class="cluster">
+<title>cluster_recv</title>
+<path fill="#f3f6fb" stroke="#9fb3d1" d="M630.25,-25.6C630.25,-25.6 968.25,-25.6 968.25,-25.6 974.25,-25.6 980.25,-31.6 980.25,-37.6 980.25,-37.6 980.25,-106.6 980.25,-106.6 980.25,-112.6 974.25,-118.6 968.25,-118.6 968.25,-118.6 630.25,-118.6 630.25,-118.6 624.25,-118.6 618.25,-112.6 618.25,-106.6 618.25,-106.6 618.25,-37.6 618.25,-37.6 618.25,-31.6 624.25,-25.6 630.25,-25.6"/>
+<text xml:space="preserve" text-anchor="middle" x="799.25" y="-103.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#40577a">what spqr::recv reads from b</text>
+</g>
+<!-- msg -->
+<g id="node1" class="node">
+<title>msg</title>
+<path fill="#ffffff" stroke="#333333" d="M118,-80.85C118,-80.85 12,-80.85 12,-80.85 6,-80.85 0,-74.85 0,-68.85 0,-68.85 0,-56.35 0,-56.35 0,-50.35 6,-44.35 12,-44.35 12,-44.35 118,-44.35 118,-44.35 124,-44.35 130,-50.35 130,-56.35 130,-56.35 130,-68.85 130,-68.85 130,-74.85 124,-80.85 118,-80.85"/>
+<text xml:space="preserve" text-anchor="middle" x="65" y="-65.45" font-family="Helvetica,sans-Serif" font-size="12.00">message m</text>
+<text xml:space="preserve" text-anchor="middle" x="65" y="-51.2" font-family="Helvetica,sans-Serif" font-size="12.00">epoch e, payload p</text>
+</g>
+<!-- bytes -->
+<g id="node2" class="node">
+<title>bytes</title>
+<polygon fill="none" stroke="#333333" points="247.75,-70.48 247.75,-93.23 523.5,-93.23 523.5,-70.48 247.75,-70.48"/>
+<text xml:space="preserve" text-anchor="start" x="367.62" y="-78.73" font-family="Helvetica,sans-Serif" font-size="10.00">bytes b</text>
+<polygon fill="none" stroke="#333333" points="247.75,-31.98 247.75,-70.48 272.75,-70.48 272.75,-31.98 247.75,-31.98"/>
+<text xml:space="preserve" text-anchor="start" x="252.75" y="-46.95" font-family="Helvetica,sans-Serif" font-size="12.00">01</text>
+<polygon fill="none" stroke="#333333" points="272.75,-31.98 272.75,-70.48 333.75,-70.48 333.75,-31.98 272.75,-31.98"/>
+<text xml:space="preserve" text-anchor="start" x="277.75" y="-46.95" font-family="Helvetica,sans-Serif" font-size="12.00">varint(e)</text>
+<polygon fill="none" stroke="#333333" points="333.75,-31.98 333.75,-70.48 390.25,-70.48 390.25,-31.98 333.75,-31.98"/>
+<text xml:space="preserve" text-anchor="start" x="338.75" y="-46.95" font-family="Helvetica,sans-Serif" font-size="12.00">varint(i)</text>
+<polygon fill="none" stroke="#333333" points="390.25,-31.98 390.25,-70.48 446.75,-70.48 446.75,-31.98 390.25,-31.98"/>
+<text xml:space="preserve" text-anchor="start" x="395.25" y="-46.95" font-family="Helvetica,sans-Serif" font-size="12.00">tag of p</text>
+<polygon fill="none" stroke="#333333" points="446.75,-31.98 446.75,-70.48 523.5,-70.48 523.5,-31.98 446.75,-31.98"/>
+<text xml:space="preserve" text-anchor="start" x="451.75" y="-54.08" font-family="Helvetica,sans-Serif" font-size="12.00">chunk of p,</text>
+<text xml:space="preserve" text-anchor="start" x="468.62" y="-39.83" font-family="Helvetica,sans-Serif" font-size="12.00">if any</text>
+<polygon fill="none" stroke="#333333" points="246.75,-30.98 246.75,-94.23 524.5,-94.23 524.5,-30.98 246.75,-30.98"/>
+</g>
+<!-- msg&#45;&gt;bytes -->
+<g id="edge1" class="edge">
+<title>msg&#45;&gt;bytes</title>
+<path fill="none" stroke="#222222" d="M130.48,-62.6C160.88,-62.6 198.53,-62.6 235.45,-62.6"/>
+<polygon fill="#222222" stroke="#222222" points="235.37,-66.11 245.37,-62.6 235.37,-59.11 235.37,-66.11"/>
+<text xml:space="preserve" text-anchor="middle" x="188.38" y="-78.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">Message::serialize</text>
+<text xml:space="preserve" text-anchor="middle" x="188.38" y="-65.85" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">with index i</text>
+</g>
+<!-- pre -->
+<g id="node3" class="node">
+<title>pre</title>
+<path fill="#ffffff" stroke="#333333" d="M761.5,-80.85C761.5,-80.85 638.25,-80.85 638.25,-80.85 632.25,-80.85 626.25,-74.85 626.25,-68.85 626.25,-68.85 626.25,-56.35 626.25,-56.35 626.25,-50.35 632.25,-44.35 638.25,-44.35 638.25,-44.35 761.5,-44.35 761.5,-44.35 767.5,-44.35 773.5,-50.35 773.5,-56.35 773.5,-56.35 773.5,-68.85 773.5,-68.85 773.5,-74.85 767.5,-80.85 761.5,-80.85"/>
+<text xml:space="preserve" text-anchor="middle" x="699.88" y="-65.45" font-family="Helvetica,sans-Serif" font-size="12.00">version, epoch, index,</text>
+<text xml:space="preserve" text-anchor="middle" x="699.88" y="-51.2" font-family="Helvetica,sans-Serif" font-size="12.00">remaining bytes</text>
+</g>
+<!-- bytes&#45;&gt;pre -->
+<g id="edge2" class="edge">
+<title>bytes&#45;&gt;pre</title>
+<path fill="none" stroke="#222222" d="M524.49,-62.6C555.22,-62.6 586.9,-62.6 614.7,-62.6"/>
+<polygon fill="#222222" stroke="#222222" points="614.44,-66.11 624.44,-62.6 614.44,-59.11 614.44,-66.11"/>
+<text xml:space="preserve" text-anchor="middle" x="573.88" y="-65.85" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">msg_preamble</text>
+</g>
+<!-- out -->
+<g id="node4" class="node">
+<title>out</title>
+<path fill="#ffffff" stroke="#333333" d="M960.25,-80.6C960.25,-80.6 914.25,-80.6 914.25,-80.6 908.25,-80.6 902.25,-74.6 902.25,-68.6 902.25,-68.6 902.25,-56.6 902.25,-56.6 902.25,-50.6 908.25,-44.6 914.25,-44.6 914.25,-44.6 960.25,-44.6 960.25,-44.6 966.25,-44.6 972.25,-50.6 972.25,-56.6 972.25,-56.6 972.25,-68.6 972.25,-68.6 972.25,-74.6 966.25,-80.6 960.25,-80.6"/>
+<text xml:space="preserve" text-anchor="middle" x="937.25" y="-58.33" font-family="Helvetica,sans-Serif" font-size="12.00">message</text>
+</g>
+<!-- pre&#45;&gt;out -->
+<g id="edge3" class="edge">
+<title>pre&#45;&gt;out</title>
+<path fill="none" stroke="#222222" d="M773.74,-62.6C811.9,-62.6 857.46,-62.6 890.62,-62.6"/>
+<polygon fill="#222222" stroke="#222222" points="890.28,-66.11 900.28,-62.6 890.28,-59.11 890.28,-66.11"/>
+<text xml:space="preserve" text-anchor="middle" x="837.88" y="-78.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">Message::deserialize</text>
+<text xml:space="preserve" text-anchor="middle" x="837.88" y="-65.85" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#222222">on epoch, remaining</text>
+</g>
+<!-- out&#45;&gt;msg -->
+<g id="edge4" class="edge">
+<title>out&#45;&gt;msg</title>
+<path fill="none" stroke="#2e7d32" stroke-width="1.6" stroke-dasharray="5,2" d="M901.89,-54.1C869.12,-46.35 818.26,-35.28 773.5,-29.6 541.18,-0.15 479.12,12.5 246.75,-16.6 209.55,-21.26 169.03,-31.12 135.8,-40.52"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="1.6" points="134.87,-37.14 126.23,-43.27 136.81,-43.87 134.87,-37.14"/>
+<text xml:space="preserve" text-anchor="middle" x="573.88" y="-12.36" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#2e7d32">round trip</text>
+</g>
+</g>
+</svg>

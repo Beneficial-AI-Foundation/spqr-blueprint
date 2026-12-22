@@ -1,0 +1,45 @@
+// The refinement of the code's States machine by AbstractBraid_P, the abstract machine of §2.5 and §2.6.
+// Top row: a run of the code. Bottom row: the run of the machine that the proof of run_refines builds.
+// Dashed: Refines. Messages and keys of the machine are absMsg and absKey of the code's.
+digraph refinement {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.25, ranksep=0.9,
+         bgcolor="transparent"];
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", color="#333333"];
+  edge  [fontname="Helvetica", fontsize=11, color="#222222"];
+
+  ci [fillcolor="#ffffff", label="init_a(key)\nor init_b(key)"];
+  s0 [fillcolor="#eef2fa", label="s₀"];
+  s1 [fillcolor="#eef2fa", label="s₁"];
+  s2 [fillcolor="#eef2fa", label="s₂"];
+
+  mi [fillcolor="#ffffff", label="InitAlice(key)\nor InitBob(key)"];
+  m0 [fillcolor="#e8f4ea", label="σ₀"];
+  m1 [fillcolor="#e8f4ea", label="σ₁"];
+  m2 [fillcolor="#e8f4ea", label="σ₂"];
+
+  { rank=same; ci; mi; }
+  { rank=same; s0; m0; }
+  { rank=same; s1; m1; }
+  { rank=same; s2; m2; }
+
+  ci -> s0 [label="Ok"];
+  s0 -> s1 [label="States::send\nOk(m, s₁, k)"];
+  s1 -> s2 [label="States::recv(m′)\nOk(s₂, k′)"];
+
+  mi -> m0;
+  m0 -> m1 [label="Send(σ₀, r) = (σ₁, absMsg(m), absKey(k))\nfor some r"];
+  m1 -> m2 [label="Receive(σ₁, absMsg(m′))\n= some(σ₂, absKey(k′))"];
+
+  node [shape=plaintext, style="", fontsize=11, fontcolor="#2e7d32"];
+  r0 [label="refinement"];
+  r1 [label="refinement"];
+  r2 [label="refinement"];
+  { rank=same; s0; r0; m0; }
+  { rank=same; s1; r1; m1; }
+  { rank=same; s2; r2; m2; }
+
+  edge [style=dashed, color="#2e7d32", arrowhead=none];
+  s0 -> r0 -> m0;
+  s1 -> r1 -> m1;
+  s2 -> r2 -> m2;
+}

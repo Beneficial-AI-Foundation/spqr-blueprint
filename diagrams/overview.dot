@@ -1,0 +1,81 @@
+// The ML-KEM Braid state machine of one party, after Fig. 1 of §2.5 (p. 10).
+// Boxes are control states. Arrows are calls that succeed, labeled "input / output".
+// Transitions are numbered as in the spec's pseudocode (`# Transition (n)`).
+// Self-loops change only the data, or only send a message. They have no spec number.
+// Blue dashed: send. Black: receive. Amber: emits a key. Red: the code differs from §2.5.
+// (5) and (13) move to the next epoch.
+digraph overview {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.6, ranksep=0.5,
+         bgcolor="transparent", newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333",
+         fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=10, color="#222222", fontcolor="#222222"];
+
+  subgraph cluster_ek {
+    label="send_ek: sends an encapsulation key, waits for the ciphertext";
+    style="rounded,filled"; fillcolor="#f3f6fb"; color="#9fb3d1"; fontcolor="#40577a";
+    KeysUnsampled; KeysSampled; HeaderSent; Ct1Received; EkSentCt1Received;
+  }
+  subgraph cluster_ct {
+    label="send_ct: receives the key, sends the ciphertext";
+    style="rounded,filled"; fillcolor="#f8f5ee"; color="#cdb98f"; fontcolor="#6b5528";
+    NoHeaderReceived; HeaderReceived; Ct1Sampled; EkReceivedCt1Sampled; Ct1Acknowledged;
+    Ct2Sampled;
+  }
+  // Two columns: send_ek runs down on the left, send_ct runs up on the right.
+  { rank=same; KeysUnsampled; Ct2Sampled; }
+  { rank=same; EkSentCt1Received; NoHeaderReceived; }
+
+  // Numbered transitions of §2.5.
+  KeysUnsampled -> KeysSampled [label="(1) send / Hdr\n(new key pair)", style=dashed,
+                                color="#1f5fa8", fontcolor="#1f5fa8"];
+  KeysSampled -> HeaderSent [label="(2) Ct1"];
+  HeaderSent -> Ct1Received [label="(3) Ct1 complete"];
+  Ct1Received -> EkSentCt1Received [label="(4) Ct2"];
+  EkSentCt1Received -> NoHeaderReceived [label=<(5) Ct2 complete, VfyCt / <font color="#b7791f"><b>key</b></font><br/>next epoch>,
+                                         color="#b7791f", penwidth=2.2, constraint=false];
+  // send_ct runs bottom to top, so each edge is written reversed with dir=back.
+  HeaderReceived -> NoHeaderReceived [label="(6) Hdr complete, VfyHdr", dir=back];
+  Ct1Sampled -> HeaderReceived [label=<(7) send / Ct1, <font color="#b7791f"><b>key</b></font><br/>(encapsulate)>,
+                                style=dashed, color="#b7791f", fontcolor="#1f5fa8",
+                                penwidth=2.2, dir=back];
+  EkReceivedCt1Sampled -> Ct1Sampled [label="(10) Ek complete,\nhek matches", dir=back];
+  Ct1Acknowledged -> Ct1Sampled [label="(8) EkCt1Ack,\nnot complete", dir=back];
+  Ct2Sampled -> Ct1Sampled [label="(9) EkCt1Ack complete,\nhek matches", dir=back];
+  Ct2Sampled -> EkReceivedCt1Sampled [label="(12) EkCt1Ack", dir=back];
+  Ct2Sampled -> Ct1Acknowledged [label="(11) EkCt1Ack complete,\nhek matches", dir=back];
+  Ct2Sampled -> KeysUnsampled [label="(13) message from\nthe next epoch", constraint=false,
+                               penwidth=1.6];
+
+  // Send self-loops: the control state stays, the message goes out.
+  edge [style=dashed, color="#1f5fa8", fontcolor="#1f5fa8", fontsize=9];
+  KeysSampled:w -> KeysSampled:w [label="send / Hdr"];
+  HeaderSent:w -> HeaderSent:w [label="send / Ek"];
+  Ct1Received:w -> Ct1Received:w [label="send / EkCt1Ack"];
+  EkSentCt1Received:w -> EkSentCt1Received:w [label="send / Ct1Ack\n(§2.5: None)", color="#c0392b",
+                                          fontcolor="#c0392b"];
+  NoHeaderReceived:e -> NoHeaderReceived:e [label="send / None"];
+  Ct1Sampled:e -> Ct1Sampled:e [label="send / Ct1"];
+  EkReceivedCt1Sampled:e -> EkReceivedCt1Sampled:e [label="send / Ct1"];
+  Ct1Acknowledged:s -> Ct1Acknowledged:s [label="send / None"];
+  Ct2Sampled:e -> Ct2Sampled:e [label="send / Ct2"];
+
+  // Receive self-loops: a chunk goes into the decoder and does not complete it.
+  edge [style=solid, color="#222222", fontcolor="#222222", fontsize=9];
+  HeaderSent:e -> HeaderSent:e [label="Ct1, not complete"];
+  EkSentCt1Received:s -> EkSentCt1Received:s [label="Ct2, not complete"];
+  NoHeaderReceived:s -> NoHeaderReceived:s [label="Hdr, not complete"];
+  Ct1Sampled:w -> Ct1Sampled:w [label="Ek, not complete"];
+  Ct1Acknowledged:e -> Ct1Acknowledged:e [label="EkCt1Ack, not complete"];
+
+  // Invisible spacers inside the clusters. Graphviz leaves self-loops and their labels out of
+  // the cluster box, so these nodes reserve the room that the loops need.
+  node [style=invis, label="", width=0.3, height=0.02];
+  subgraph cluster_ek { padEkBottom; }
+  subgraph cluster_ct { padCtBottom; padCtRight [width=1.6]; }
+  EkSentCt1Received -> padEkBottom [style=invis];
+  NoHeaderReceived -> padCtBottom [style=invis];
+  { rank=same; Ct1Acknowledged -> padCtRight [style=invis]; }
+  subgraph cluster_ek { padEkLeft [width=1.3]; }
+  { rank=same; padEkLeft -> Ct1Received [style=invis]; }
+}

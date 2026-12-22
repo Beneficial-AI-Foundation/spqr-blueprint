@@ -1,0 +1,41 @@
+// The three collisions of Message.serialize_parse_not_injective. Each row: two different inputs
+// on the left, one result on the right. Bytes are hex.
+// Row 1: Message::serialize at epoch 1 and any index i. MessageType::from_payload maps both flags
+//   to tag 04 (serialize.rs:178), and no chunk follows.
+// Row 2: msg_preamble. decode_varint accepts the non-minimal block 81 00 for 1 (lib.rs:524-561).
+// Row 3: Message::deserialize ignores bytes after the message (serialize.rs:215-218). The
+//   preambles differ in remaining ([00] and [00 00]), the messages are the same.
+digraph wire_collisions {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.25, ranksep=0.6,
+         bgcolor="transparent", newrank=true];
+  node  [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333",
+         fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=10, color="#c0392b", fontcolor="#c0392b"];
+
+  subgraph cluster_3 {
+    label="3. Message::deserialize: two byte strings, one message";
+    style="rounded,filled"; fillcolor="#fbf1f0"; color="#d9a19b"; fontcolor="#7a2e26";
+    c1 [label="01 01 00 00", fontname="Courier"];
+    c2 [label="01 01 00 00 00", fontname="Courier"];
+    c3 [label="message: epoch 1, None"];
+    c1 -> c3; c2 -> c3 [label="last 00 ignored"];
+  }
+  subgraph cluster_2 {
+    label="2. msg_preamble: two byte strings, one preamble";
+    style="rounded,filled"; fillcolor="#fbf1f0"; color="#d9a19b"; fontcolor="#7a2e26";
+    b1 [label="01 01 00 00", fontname="Courier"];
+    b2 [label="01 81 00 00 00", fontname="Courier"];
+    b3 [label="version 1, epoch 1, index 0,\nremaining 00, which deserializes\nto epoch 1, None"];
+    b1 -> b3; b2 -> b3 [label="81 00 is 1"];
+  }
+  subgraph cluster_1 {
+    label="1. Message::serialize: two messages, one byte string";
+    style="rounded,filled"; fillcolor="#fbf1f0"; color="#d9a19b"; fontcolor="#7a2e26";
+    a1 [label="epoch 1, Ct1Ack(false)"];
+    a2 [label="epoch 1, Ct1Ack(true)"];
+    a3 [label="01 01 varint(i) 04"];
+    a1 -> a3; a2 -> a3;
+  }
+  // Keep the rows aligned. The order of the clusters in this file sets the order of the rows.
+  { rank=same; c2; c1; b2; b1; a2; a1; }
+}

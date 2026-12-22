@@ -1,0 +1,50 @@
+// One possible run of each party from its initial state, with the keys it emits.
+// Each state shows its epoch e and keyFloor, the epoch the next key would carry.
+// epochs_consecutive: the keys of a run carry epochs keyFloor(start), keyFloor(start) + 1, ...
+digraph epochs_run {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.3, ranksep=0.28,
+         bgcolor="transparent"];
+  node  [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333",
+         fontname="Helvetica", fontsize=11, width=2.3];
+  edge  [fontname="Helvetica", fontsize=10, color="#222222"];
+
+  subgraph cluster_a {
+    label="Alice, from init_a"; style="rounded,filled"; fillcolor="#f3f6fb"; color="#9fb3d1";
+    fontcolor="#40577a";
+    a0 [label="KeysUnsampled\ne = 1, keyFloor 1"];
+    a1 [label="EkSentCt1Received\ne = 1, keyFloor 1"];
+    a2 [label="NoHeaderReceived\ne = 2, keyFloor 2"];
+    a3 [label="HeaderReceived\ne = 2, keyFloor 2"];
+    a4 [label="Ct1Sampled\ne = 2, keyFloor 3"];
+    a5 [label="Ct2Sampled\ne = 2, keyFloor 3"];
+    a6 [label="KeysUnsampled\ne = 3, keyFloor 3"];
+    a0 -> a1 [label=" (1) … (4)", style=dashed];
+    a1 -> a2 [label=<  (5) recv<br/><font color="#b7791f"><b>key, epoch 1</b></font>>,
+              color="#b7791f", penwidth=2];
+    a2 -> a3 [label="  (6) recv"];
+    a3 -> a4 [label=<  (7) send<br/><font color="#b7791f"><b>key, epoch 2</b></font>>,
+              color="#b7791f", penwidth=2];
+    a4 -> a5 [label=" sends, receives", style=dashed];
+    a5 -> a6 [label="  (13) recv"];
+  }
+
+  subgraph cluster_b {
+    label="Bob, from init_b"; style="rounded,filled"; fillcolor="#f8f5ee"; color="#cdb98f";
+    fontcolor="#6b5528";
+    b0 [label="NoHeaderReceived\ne = 1, keyFloor 1"];
+    b1 [label="HeaderReceived\ne = 1, keyFloor 1"];
+    b2 [label="Ct1Sampled\ne = 1, keyFloor 2"];
+    b3 [label="Ct2Sampled\ne = 1, keyFloor 2"];
+    b4 [label="KeysUnsampled\ne = 2, keyFloor 2"];
+    b5 [label="EkSentCt1Received\ne = 2, keyFloor 2"];
+    b6 [label="NoHeaderReceived\ne = 3, keyFloor 3"];
+    b0 -> b1 [label="  (6) recv"];
+    b1 -> b2 [label=<  (7) send<br/><font color="#b7791f"><b>key, epoch 1</b></font>>,
+              color="#b7791f", penwidth=2];
+    b2 -> b3 [label=" sends, receives", style=dashed];
+    b3 -> b4 [label="  (13) recv"];
+    b4 -> b5 [label=" (1) … (4)", style=dashed];
+    b5 -> b6 [label=<  (5) recv<br/><font color="#b7791f"><b>key, epoch 2</b></font>>,
+              color="#b7791f", penwidth=2];
+  }
+}

@@ -1,0 +1,115 @@
+<svg style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 518.00 424.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 420)">
+<title>wire_collisions</title>
+<g id="clust1" class="cluster">
+<title>cluster_3</title>
+<path fill="#fbf1f0" stroke="#d9a19b" d="M35,-8C35,-8 467.12,-8 467.12,-8 473.12,-8 479.12,-14 479.12,-20 479.12,-20 479.12,-124 479.12,-124 479.12,-130 473.12,-136 467.12,-136 467.12,-136 35,-136 35,-136 29,-136 23,-130 23,-124 23,-124 23,-20 23,-20 23,-14 29,-8 35,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="251.06" y="-120.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#7a2e26">3. Message::deserialize: two byte strings, one message</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_2</title>
+<path fill="#fbf1f0" stroke="#d9a19b" d="M35,-144C35,-144 490,-144 490,-144 496,-144 502,-150 502,-156 502,-156 502,-260 502,-260 502,-266 496,-272 490,-272 490,-272 35,-272 35,-272 29,-272 23,-266 23,-260 23,-260 23,-156 23,-156 23,-150 29,-144 35,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="262.5" y="-256.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#7a2e26">2. msg_preamble: two byte strings, one preamble</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_1</title>
+<path fill="#fbf1f0" stroke="#d9a19b" d="M20,-280C20,-280 444.25,-280 444.25,-280 450.25,-280 456.25,-286 456.25,-292 456.25,-292 456.25,-396 456.25,-396 456.25,-402 450.25,-408 444.25,-408 444.25,-408 20,-408 20,-408 14,-408 8,-402 8,-396 8,-396 8,-292 8,-292 8,-286 14,-280 20,-280"/>
+<text xml:space="preserve" text-anchor="middle" x="232.12" y="-392.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#7a2e26">1. Message::serialize: two messages, one byte string</text>
+</g>
+<!-- c1 -->
+<g id="node1" class="node">
+<title>c1</title>
+<path fill="#ffffff" stroke="#333333" d="M128.75,-52C128.75,-52 54.25,-52 54.25,-52 48.25,-52 42.25,-46 42.25,-40 42.25,-40 42.25,-28 42.25,-28 42.25,-22 48.25,-16 54.25,-16 54.25,-16 128.75,-16 128.75,-16 134.75,-16 140.75,-22 140.75,-28 140.75,-28 140.75,-40 140.75,-40 140.75,-46 134.75,-52 128.75,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="91.5" y="-29.73" font-family="Courier,monospace" font-size="12.00">01 01 00 00</text>
+</g>
+<!-- c3 -->
+<g id="node3" class="node">
+<title>c3</title>
+<path fill="#ffffff" stroke="#333333" d="M459.12,-71C459.12,-71 318.62,-71 318.62,-71 312.62,-71 306.62,-65 306.62,-59 306.62,-59 306.62,-47 306.62,-47 306.62,-41 312.62,-35 318.62,-35 318.62,-35 459.12,-35 459.12,-35 465.12,-35 471.12,-41 471.12,-47 471.12,-47 471.12,-59 471.12,-59 471.12,-65 465.12,-71 459.12,-71"/>
+<text xml:space="preserve" text-anchor="middle" x="388.88" y="-48.73" font-family="Helvetica,sans-Serif" font-size="12.00">message: epoch 1, None</text>
+</g>
+<!-- c1&#45;&gt;c3 -->
+<g id="edge1" class="edge">
+<title>c1&#45;&gt;c3</title>
+<path fill="none" stroke="#c0392b" d="M140.94,-37.12C182.56,-39.79 243.74,-43.73 294.79,-47.01"/>
+<polygon fill="#c0392b" stroke="#c0392b" points="294.47,-50.5 304.68,-47.65 294.92,-43.51 294.47,-50.5"/>
+</g>
+<!-- c2 -->
+<g id="node2" class="node">
+<title>c2</title>
+<path fill="#ffffff" stroke="#333333" d="M140,-106C140,-106 43,-106 43,-106 37,-106 31,-100 31,-94 31,-94 31,-82 31,-82 31,-76 37,-70 43,-70 43,-70 140,-70 140,-70 146,-70 152,-76 152,-82 152,-82 152,-94 152,-94 152,-100 146,-106 140,-106"/>
+<text xml:space="preserve" text-anchor="middle" x="91.5" y="-83.72" font-family="Courier,monospace" font-size="12.00">01 01 00 00 00</text>
+</g>
+<!-- c2&#45;&gt;c3 -->
+<g id="edge2" class="edge">
+<title>c2&#45;&gt;c3</title>
+<path fill="none" stroke="#c0392b" d="M152.27,-80.92C193.23,-76.06 248.37,-69.53 295.01,-64"/>
+<polygon fill="#c0392b" stroke="#c0392b" points="295.34,-67.49 304.86,-62.84 294.52,-60.54 295.34,-67.49"/>
+<text xml:space="preserve" text-anchor="middle" x="225.38" y="-78.93" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#c0392b">last 00 ignored</text>
+</g>
+<!-- b1 -->
+<g id="node4" class="node">
+<title>b1</title>
+<path fill="#ffffff" stroke="#333333" d="M128.75,-188C128.75,-188 54.25,-188 54.25,-188 48.25,-188 42.25,-182 42.25,-176 42.25,-176 42.25,-164 42.25,-164 42.25,-158 48.25,-152 54.25,-152 54.25,-152 128.75,-152 128.75,-152 134.75,-152 140.75,-158 140.75,-164 140.75,-164 140.75,-176 140.75,-176 140.75,-182 134.75,-188 128.75,-188"/>
+<text xml:space="preserve" text-anchor="middle" x="91.5" y="-165.72" font-family="Courier,monospace" font-size="12.00">01 01 00 00</text>
+</g>
+<!-- b3 -->
+<g id="node6" class="node">
+<title>b3</title>
+<path fill="#ffffff" stroke="#333333" d="M482,-225.38C482,-225.38 295.75,-225.38 295.75,-225.38 289.75,-225.38 283.75,-219.38 283.75,-213.38 283.75,-213.38 283.75,-186.62 283.75,-186.62 283.75,-180.62 289.75,-174.62 295.75,-174.62 295.75,-174.62 482,-174.62 482,-174.62 488,-174.62 494,-180.62 494,-186.62 494,-186.62 494,-213.38 494,-213.38 494,-219.38 488,-225.38 482,-225.38"/>
+<text xml:space="preserve" text-anchor="middle" x="388.88" y="-209.97" font-family="Helvetica,sans-Serif" font-size="12.00">version 1, epoch 1, index 0,</text>
+<text xml:space="preserve" text-anchor="middle" x="388.88" y="-195.72" font-family="Helvetica,sans-Serif" font-size="12.00">remaining 00, which deserializes</text>
+<text xml:space="preserve" text-anchor="middle" x="388.88" y="-181.47" font-family="Helvetica,sans-Serif" font-size="12.00">to epoch 1, None</text>
+</g>
+<!-- b1&#45;&gt;b3 -->
+<g id="edge3" class="edge">
+<title>b1&#45;&gt;b3</title>
+<path fill="none" stroke="#c0392b" d="M140.94,-174.92C176.55,-178.54 226.48,-183.61 272.14,-188.25"/>
+<polygon fill="#c0392b" stroke="#c0392b" points="271.53,-191.7 281.83,-189.23 272.23,-184.74 271.53,-191.7"/>
+</g>
+<!-- b2 -->
+<g id="node5" class="node">
+<title>b2</title>
+<path fill="#ffffff" stroke="#333333" d="M140,-242C140,-242 43,-242 43,-242 37,-242 31,-236 31,-230 31,-230 31,-218 31,-218 31,-212 37,-206 43,-206 43,-206 140,-206 140,-206 146,-206 152,-212 152,-218 152,-218 152,-230 152,-230 152,-236 146,-242 140,-242"/>
+<text xml:space="preserve" text-anchor="middle" x="91.5" y="-219.72" font-family="Courier,monospace" font-size="12.00">01 81 00 00 00</text>
+</g>
+<!-- b2&#45;&gt;b3 -->
+<g id="edge4" class="edge">
+<title>b2&#45;&gt;b3</title>
+<path fill="none" stroke="#c0392b" d="M152.27,-219.14C186.63,-216.35 230.98,-212.75 271.91,-209.42"/>
+<polygon fill="#c0392b" stroke="#c0392b" points="272.16,-212.91 281.85,-208.62 271.59,-205.94 272.16,-212.91"/>
+<text xml:space="preserve" text-anchor="middle" x="225.38" y="-218.8" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#c0392b">81 00 is 1</text>
+</g>
+<!-- a1 -->
+<g id="node7" class="node">
+<title>a1</title>
+<path fill="#ffffff" stroke="#333333" d="M155,-324C155,-324 28,-324 28,-324 22,-324 16,-318 16,-312 16,-312 16,-300 16,-300 16,-294 22,-288 28,-288 28,-288 155,-288 155,-288 161,-288 167,-294 167,-300 167,-300 167,-312 167,-312 167,-318 161,-324 155,-324"/>
+<text xml:space="preserve" text-anchor="middle" x="91.5" y="-301.73" font-family="Helvetica,sans-Serif" font-size="12.00">epoch 1, Ct1Ack(false)</text>
+</g>
+<!-- a3 -->
+<g id="node9" class="node">
+<title>a3</title>
+<path fill="#ffffff" stroke="#333333" d="M436.25,-351C436.25,-351 341.5,-351 341.5,-351 335.5,-351 329.5,-345 329.5,-339 329.5,-339 329.5,-327 329.5,-327 329.5,-321 335.5,-315 341.5,-315 341.5,-315 436.25,-315 436.25,-315 442.25,-315 448.25,-321 448.25,-327 448.25,-327 448.25,-339 448.25,-339 448.25,-345 442.25,-351 436.25,-351"/>
+<text xml:space="preserve" text-anchor="middle" x="388.88" y="-328.73" font-family="Helvetica,sans-Serif" font-size="12.00">01 01 varint(i) 04</text>
+</g>
+<!-- a1&#45;&gt;a3 -->
+<g id="edge5" class="edge">
+<title>a1&#45;&gt;a3</title>
+<path fill="none" stroke="#c0392b" d="M167.42,-312.85C213.74,-317.08 272.8,-322.48 318.13,-326.62"/>
+<polygon fill="#c0392b" stroke="#c0392b" points="317.55,-330.09 327.83,-327.51 318.19,-323.12 317.55,-330.09"/>
+</g>
+<!-- a2 -->
+<g id="node8" class="node">
+<title>a2</title>
+<path fill="#ffffff" stroke="#333333" d="M153.12,-378C153.12,-378 29.88,-378 29.88,-378 23.88,-378 17.88,-372 17.88,-366 17.88,-366 17.88,-354 17.88,-354 17.88,-348 23.88,-342 29.88,-342 29.88,-342 153.12,-342 153.12,-342 159.12,-342 165.12,-348 165.12,-354 165.12,-354 165.12,-366 165.12,-366 165.12,-372 159.12,-378 153.12,-378"/>
+<text xml:space="preserve" text-anchor="middle" x="91.5" y="-355.73" font-family="Helvetica,sans-Serif" font-size="12.00">epoch 1, Ct1Ack(true)</text>
+</g>
+<!-- a2&#45;&gt;a3 -->
+<g id="edge6" class="edge">
+<title>a2&#45;&gt;a3</title>
+<path fill="none" stroke="#c0392b" d="M165.51,-353.33C211.97,-349.08 271.81,-343.61 317.71,-339.41"/>
+<polygon fill="#c0392b" stroke="#c0392b" points="317.92,-342.91 327.56,-338.51 317.28,-335.94 317.92,-342.91"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+// The epoch guards of States::recv: what happens before the payload is read.
+// e is the epoch of the state (States.epochOf).
+digraph recv_guards {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.6,
+         bgcolor="transparent"];
+  node  [fontname="Helvetica", fontsize=12, style="rounded,filled", color="#333333"];
+  edge  [fontname="Helvetica", fontsize=11, color="#222222"];
+
+  msg [shape=box, fillcolor="#ffffff", label="recv(s, msg)\ncompare msg.epoch with e"];
+
+  lt  [shape=box, fillcolor="#e8f4ea",
+       label="state unchanged, no key\nrecv_of_lt\n(same as §2.5)"];
+  eq  [shape=box, fillcolor="#eef2fa",
+       label="act on the payload type\nrecv_of_eq_unexpected, recv_of_eq_refines\n(§2.5 plus ct1ack-accepted,\nlate-ek-chunk)"];
+  nxt [shape=box, fillcolor="#e8f4ea",
+       label="KeysUnsampled at e + 1, no key\nrecv_Ct2Sampled_next_epoch\n(transition (13) of §2.5)"];
+  gt  [shape=box, fillcolor="#fbeaea", color="#c0392b",
+       label="Err(EpochOutOfRange)\nrecv_of_gt\n(future-epoch-error:\n§2.5 ignores the message)"];
+
+  msg -> lt  [label="msg.epoch < e"];
+  msg -> eq  [label="msg.epoch = e"];
+  msg -> nxt [label="s is Ct2Sampled\nand msg.epoch = e + 1"];
+  msg -> gt  [label="otherwise,\nmsg.epoch > e", color="#c0392b", fontcolor="#c0392b"];
+}

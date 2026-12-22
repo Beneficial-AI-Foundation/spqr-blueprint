@@ -1,0 +1,56 @@
+import Verso
+import VersoManual
+import VersoBlueprint
+import VersoBlueprint.Commands.Graph
+import VersoBlueprint.Commands.Summary
+import SpqrBlueprint.Chapters.StateMachine
+import SpqrBlueprint.Chapters.Departures
+import SpqrBlueprint.Chapters.EpochUniqueness
+import SpqrBlueprint.Chapters.EpochDispatch
+import SpqrBlueprint.Chapters.WireFormat
+import SpqrBlueprint.Chapters.Refinement
+
+open Verso.Genre
+open Verso.Genre.Manual
+open Informal
+
+#doc (Manual) "SPQR state properties" =>
+
+SPQR, the Sparse Post-Quantum Ratchet, is Signal's Rust implementation of
+[ML-KEM Braid](https://signal.org/docs/specifications/mlkembraid/mlkembraid.pdf) (R. Schmidt,
+Rev. 1, last updated 2025-09-26). ML-KEM Braid gives two parties a sequence of
+shared keys, built on ML-KEM, a post-quantum key encapsulation mechanism. A higher-level
+protocol, such as the Double Ratchet of secure messaging, can use these keys (§1). Section
+numbers on these pages refer to the ML-KEM Braid spec.
+
+The [secure-messaging blueprint](https://beneficial-ai-foundation.github.io/secure-messaging/) formalizes the spec and the primitives that it uses
+in Lean. These pages link to it for background definitions. No theorem here connects its Lean
+model to the code.
+
+This Blueprint illustrates properties of the SPQR state machine that are proved in Lean
+against the code at `dd8e6b9`. This commit of the verification project carries SPQR v1.6.0.
+The Lean statements are about a Lean translation of the Rust code, which the tool Aeneas makes.
+Aeneas reads the code with small patches applied. Each patch claims the same behavior, and a
+review checks this claim, not a proof. The translation also checks each epoch addition for
+overflow. So the results carry over to the Rust code only if it is built with overflow checks,
+or if no epoch overflows.
+
+The first chapter introduces the state machine. The second lists the seven places where the
+code departs from the spec, each with a name. Each later chapter starts with a picture of one property,
+then lists the Lean statements, each linked to its Lean definition or theorem. The fifth
+chapter is about how a message is written as bytes and read back. The last chapter shows that
+every successful call of the code is a step of a Lean model of the state machine of §2.5. On the
+states that the code reaches, it also shows the other direction, under conditions that it states: where the model takes a step,
+the code succeeds, and where the model rejects a message, the code returns an error.
+
+{include 0 SpqrBlueprint.Chapters.StateMachine}
+{include 0 SpqrBlueprint.Chapters.Departures}
+{include 0 SpqrBlueprint.Chapters.EpochUniqueness}
+{include 0 SpqrBlueprint.Chapters.EpochDispatch}
+{include 0 SpqrBlueprint.Chapters.WireFormat}
+{include 0 SpqrBlueprint.Chapters.Refinement}
+
+
+{blueprint_graph}
+{blueprint_summary}
+

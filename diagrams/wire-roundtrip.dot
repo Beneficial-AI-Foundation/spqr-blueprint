@@ -1,0 +1,33 @@
+// How a message goes to bytes and back. src/v1/chunked/states/serialize.rs and src/lib.rs at
+// dd8e6b9.
+// Black: the calls of the code. spqr::recv makes the two parse calls (lib.rs:356 and 458).
+// Green: Message.serialize_parse_roundtrip. The caption in WireFormat.lean gives its two hypotheses.
+// Grey box: recv_eq_of_parse_eq. spqr::recv reads the bytes only through these two outputs.
+digraph wire_roundtrip {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.4, ranksep=0.35,
+         bgcolor="transparent"];
+  node  [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#333333",
+         fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=10, color="#222222", fontcolor="#222222"];
+
+  msg [label="message m\nepoch e, payload p"];
+  bytes [shape=plain, style="", label=<
+    <table border="1" cellborder="1" cellspacing="0" cellpadding="4" color="#333333">
+      <tr><td colspan="5"><font point-size="10">bytes b</font></td></tr>
+      <tr><td>01</td><td>varint(e)</td><td>varint(i)</td><td>tag of p</td><td>chunk of p,<br/>if any</td></tr>
+    </table>>];
+
+  subgraph cluster_recv {
+    label="what spqr::recv reads from b";
+    style="rounded,filled"; fillcolor="#f3f6fb"; color="#9fb3d1"; fontcolor="#40577a";
+    pre [label="version, epoch, index,\nremaining bytes"];
+    out [label="message"];
+  }
+
+  msg -> bytes [label="Message::serialize\nwith index i"];
+  bytes -> pre [label="msg_preamble"];
+  pre -> out [label="Message::deserialize\non epoch, remaining"];
+
+  out -> msg [label="round trip",
+              color="#2e7d32", fontcolor="#2e7d32", penwidth=1.6, style=dashed, constraint=false];
+}

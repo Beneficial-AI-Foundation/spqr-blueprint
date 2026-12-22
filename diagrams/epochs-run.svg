@@ -1,0 +1,202 @@
+<svg style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 396.00 533.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 528.5)">
+<title>epochs_run</title>
+<g id="clust1" class="cluster">
+<title>cluster_a</title>
+<path fill="#f3f6fb" stroke="#9fb3d1" d="M20,-8C20,-8 178,-8 178,-8 184,-8 190,-14 190,-20 190,-20 190,-504.5 190,-504.5 190,-510.5 184,-516.5 178,-516.5 178,-516.5 20,-516.5 20,-516.5 14,-516.5 8,-510.5 8,-504.5 8,-504.5 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-501.1" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#40577a">Alice, from init_a</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_b</title>
+<path fill="#f8f5ee" stroke="#cdb98f" d="M210,-8C210,-8 368,-8 368,-8 374,-8 380,-14 380,-20 380,-20 380,-504.5 380,-504.5 380,-510.5 374,-516.5 368,-516.5 368,-516.5 210,-516.5 210,-516.5 204,-516.5 198,-510.5 198,-504.5 198,-504.5 198,-20 198,-20 198,-14 204,-8 210,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-501.1" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#6b5528">Bob, from init_b</text>
+</g>
+<!-- a0 -->
+<g id="node1" class="node">
+<title>a0</title>
+<path fill="#ffffff" stroke="#333333" d="M169.8,-486.25C169.8,-486.25 28.2,-486.25 28.2,-486.25 22.2,-486.25 16.2,-480.25 16.2,-474.25 16.2,-474.25 16.2,-462.25 16.2,-462.25 16.2,-456.25 22.2,-450.25 28.2,-450.25 28.2,-450.25 169.8,-450.25 169.8,-450.25 175.8,-450.25 181.8,-456.25 181.8,-462.25 181.8,-462.25 181.8,-474.25 181.8,-474.25 181.8,-480.25 175.8,-486.25 169.8,-486.25"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-471.3" font-family="Helvetica,sans-Serif" font-size="11.00">KeysUnsampled</text>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-457.8" font-family="Helvetica,sans-Serif" font-size="11.00">e = 1, keyFloor 1</text>
+</g>
+<!-- a1 -->
+<g id="node2" class="node">
+<title>a1</title>
+<path fill="#ffffff" stroke="#333333" d="M169.8,-417.5C169.8,-417.5 28.2,-417.5 28.2,-417.5 22.2,-417.5 16.2,-411.5 16.2,-405.5 16.2,-405.5 16.2,-393.5 16.2,-393.5 16.2,-387.5 22.2,-381.5 28.2,-381.5 28.2,-381.5 169.8,-381.5 169.8,-381.5 175.8,-381.5 181.8,-387.5 181.8,-393.5 181.8,-393.5 181.8,-405.5 181.8,-405.5 181.8,-411.5 175.8,-417.5 169.8,-417.5"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-402.55" font-family="Helvetica,sans-Serif" font-size="11.00">EkSentCt1Received</text>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-389.05" font-family="Helvetica,sans-Serif" font-size="11.00">e = 1, keyFloor 1</text>
+</g>
+<!-- a0&#45;&gt;a1 -->
+<g id="edge1" class="edge">
+<title>a0&#45;&gt;a1</title>
+<path fill="none" stroke="#222222" stroke-dasharray="5,2" d="M99,-450.06C99,-443.73 99,-436.36 99,-429.28"/>
+<polygon fill="#222222" stroke="#222222" points="102.5,-429.38 99,-419.38 95.5,-429.38 102.5,-429.38"/>
+<text xml:space="preserve" text-anchor="middle" x="121.88" y="-430.75" font-family="Helvetica,sans-Serif" font-size="10.00"> (1) … (4)</text>
+</g>
+<!-- a2 -->
+<g id="node3" class="node">
+<title>a2</title>
+<path fill="#ffffff" stroke="#333333" d="M169.8,-341.5C169.8,-341.5 28.2,-341.5 28.2,-341.5 22.2,-341.5 16.2,-335.5 16.2,-329.5 16.2,-329.5 16.2,-317.5 16.2,-317.5 16.2,-311.5 22.2,-305.5 28.2,-305.5 28.2,-305.5 169.8,-305.5 169.8,-305.5 175.8,-305.5 181.8,-311.5 181.8,-317.5 181.8,-317.5 181.8,-329.5 181.8,-329.5 181.8,-335.5 175.8,-341.5 169.8,-341.5"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-326.55" font-family="Helvetica,sans-Serif" font-size="11.00">NoHeaderReceived</text>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-313.05" font-family="Helvetica,sans-Serif" font-size="11.00">e = 2, keyFloor 2</text>
+</g>
+<!-- a1&#45;&gt;a2 -->
+<g id="edge2" class="edge">
+<title>a1&#45;&gt;a2</title>
+<path fill="none" stroke="#b7791f" stroke-width="2" d="M99,-381.34C99,-373.45 99,-363.87 99,-354.83"/>
+<polygon fill="#b7791f" stroke="#b7791f" stroke-width="2" points="102.5,-354.85 99,-344.85 95.5,-354.85 102.5,-354.85"/>
+<text xml:space="preserve" text-anchor="start" x="112.88" y="-363" font-family="Helvetica,sans-Serif" font-size="10.00"> &#160;(5) recv</text>
+<text xml:space="preserve" text-anchor="start" x="99" y="-353" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#b7791f">key, epoch 1</text>
+</g>
+<!-- a3 -->
+<g id="node4" class="node">
+<title>a3</title>
+<path fill="#ffffff" stroke="#333333" d="M169.8,-272.75C169.8,-272.75 28.2,-272.75 28.2,-272.75 22.2,-272.75 16.2,-266.75 16.2,-260.75 16.2,-260.75 16.2,-248.75 16.2,-248.75 16.2,-242.75 22.2,-236.75 28.2,-236.75 28.2,-236.75 169.8,-236.75 169.8,-236.75 175.8,-236.75 181.8,-242.75 181.8,-248.75 181.8,-248.75 181.8,-260.75 181.8,-260.75 181.8,-266.75 175.8,-272.75 169.8,-272.75"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-257.8" font-family="Helvetica,sans-Serif" font-size="11.00">HeaderReceived</text>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-244.3" font-family="Helvetica,sans-Serif" font-size="11.00">e = 2, keyFloor 2</text>
+</g>
+<!-- a2&#45;&gt;a3 -->
+<g id="edge3" class="edge">
+<title>a2&#45;&gt;a3</title>
+<path fill="none" stroke="#222222" d="M99,-305.31C99,-298.98 99,-291.61 99,-284.53"/>
+<polygon fill="#222222" stroke="#222222" points="102.5,-284.63 99,-274.63 95.5,-284.63 102.5,-284.63"/>
+<text xml:space="preserve" text-anchor="middle" x="120.75" y="-286" font-family="Helvetica,sans-Serif" font-size="10.00"> &#160;(6) recv</text>
+</g>
+<!-- a4 -->
+<g id="node5" class="node">
+<title>a4</title>
+<path fill="#ffffff" stroke="#333333" d="M169.8,-196.75C169.8,-196.75 28.2,-196.75 28.2,-196.75 22.2,-196.75 16.2,-190.75 16.2,-184.75 16.2,-184.75 16.2,-172.75 16.2,-172.75 16.2,-166.75 22.2,-160.75 28.2,-160.75 28.2,-160.75 169.8,-160.75 169.8,-160.75 175.8,-160.75 181.8,-166.75 181.8,-172.75 181.8,-172.75 181.8,-184.75 181.8,-184.75 181.8,-190.75 175.8,-196.75 169.8,-196.75"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-181.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ct1Sampled</text>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-168.3" font-family="Helvetica,sans-Serif" font-size="11.00">e = 2, keyFloor 3</text>
+</g>
+<!-- a3&#45;&gt;a4 -->
+<g id="edge4" class="edge">
+<title>a3&#45;&gt;a4</title>
+<path fill="none" stroke="#b7791f" stroke-width="2" d="M99,-236.59C99,-228.7 99,-219.12 99,-210.08"/>
+<polygon fill="#b7791f" stroke="#b7791f" stroke-width="2" points="102.5,-210.1 99,-200.1 95.5,-210.1 102.5,-210.1"/>
+<text xml:space="preserve" text-anchor="start" x="111.75" y="-218.25" font-family="Helvetica,sans-Serif" font-size="10.00"> &#160;(7) send</text>
+<text xml:space="preserve" text-anchor="start" x="99" y="-208.25" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#b7791f">key, epoch 2</text>
+</g>
+<!-- a5 -->
+<g id="node6" class="node">
+<title>a5</title>
+<path fill="#ffffff" stroke="#333333" d="M169.8,-128C169.8,-128 28.2,-128 28.2,-128 22.2,-128 16.2,-122 16.2,-116 16.2,-116 16.2,-104 16.2,-104 16.2,-98 22.2,-92 28.2,-92 28.2,-92 169.8,-92 169.8,-92 175.8,-92 181.8,-98 181.8,-104 181.8,-104 181.8,-116 181.8,-116 181.8,-122 175.8,-128 169.8,-128"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-113.05" font-family="Helvetica,sans-Serif" font-size="11.00">Ct2Sampled</text>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-99.55" font-family="Helvetica,sans-Serif" font-size="11.00">e = 2, keyFloor 3</text>
+</g>
+<!-- a4&#45;&gt;a5 -->
+<g id="edge5" class="edge">
+<title>a4&#45;&gt;a5</title>
+<path fill="none" stroke="#222222" stroke-dasharray="5,2" d="M99,-160.56C99,-154.23 99,-146.86 99,-139.78"/>
+<polygon fill="#222222" stroke="#222222" points="102.5,-139.88 99,-129.88 95.5,-139.88 102.5,-139.88"/>
+<text xml:space="preserve" text-anchor="middle" x="138.38" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00"> sends, receives</text>
+</g>
+<!-- a6 -->
+<g id="node7" class="node">
+<title>a6</title>
+<path fill="#ffffff" stroke="#333333" d="M169.8,-52C169.8,-52 28.2,-52 28.2,-52 22.2,-52 16.2,-46 16.2,-40 16.2,-40 16.2,-28 16.2,-28 16.2,-22 22.2,-16 28.2,-16 28.2,-16 169.8,-16 169.8,-16 175.8,-16 181.8,-22 181.8,-28 181.8,-28 181.8,-40 181.8,-40 181.8,-46 175.8,-52 169.8,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-37.05" font-family="Helvetica,sans-Serif" font-size="11.00">KeysUnsampled</text>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-23.55" font-family="Helvetica,sans-Serif" font-size="11.00">e = 3, keyFloor 3</text>
+</g>
+<!-- a5&#45;&gt;a6 -->
+<g id="edge6" class="edge">
+<title>a5&#45;&gt;a6</title>
+<path fill="none" stroke="#222222" d="M99,-91.84C99,-83.49 99,-73.23 99,-63.74"/>
+<polygon fill="#222222" stroke="#222222" points="102.5,-63.84 99,-53.84 95.5,-63.84 102.5,-63.84"/>
+<text xml:space="preserve" text-anchor="middle" x="123.75" y="-68.88" font-family="Helvetica,sans-Serif" font-size="10.00"> &#160;(13) recv</text>
+</g>
+<!-- b0 -->
+<g id="node8" class="node">
+<title>b0</title>
+<path fill="#ffffff" stroke="#333333" d="M359.8,-486.25C359.8,-486.25 218.2,-486.25 218.2,-486.25 212.2,-486.25 206.2,-480.25 206.2,-474.25 206.2,-474.25 206.2,-462.25 206.2,-462.25 206.2,-456.25 212.2,-450.25 218.2,-450.25 218.2,-450.25 359.8,-450.25 359.8,-450.25 365.8,-450.25 371.8,-456.25 371.8,-462.25 371.8,-462.25 371.8,-474.25 371.8,-474.25 371.8,-480.25 365.8,-486.25 359.8,-486.25"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-471.3" font-family="Helvetica,sans-Serif" font-size="11.00">NoHeaderReceived</text>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-457.8" font-family="Helvetica,sans-Serif" font-size="11.00">e = 1, keyFloor 1</text>
+</g>
+<!-- b1 -->
+<g id="node9" class="node">
+<title>b1</title>
+<path fill="#ffffff" stroke="#333333" d="M359.8,-417.5C359.8,-417.5 218.2,-417.5 218.2,-417.5 212.2,-417.5 206.2,-411.5 206.2,-405.5 206.2,-405.5 206.2,-393.5 206.2,-393.5 206.2,-387.5 212.2,-381.5 218.2,-381.5 218.2,-381.5 359.8,-381.5 359.8,-381.5 365.8,-381.5 371.8,-387.5 371.8,-393.5 371.8,-393.5 371.8,-405.5 371.8,-405.5 371.8,-411.5 365.8,-417.5 359.8,-417.5"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-402.55" font-family="Helvetica,sans-Serif" font-size="11.00">HeaderReceived</text>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-389.05" font-family="Helvetica,sans-Serif" font-size="11.00">e = 1, keyFloor 1</text>
+</g>
+<!-- b0&#45;&gt;b1 -->
+<g id="edge7" class="edge">
+<title>b0&#45;&gt;b1</title>
+<path fill="none" stroke="#222222" d="M289,-450.06C289,-443.73 289,-436.36 289,-429.28"/>
+<polygon fill="#222222" stroke="#222222" points="292.5,-429.38 289,-419.38 285.5,-429.38 292.5,-429.38"/>
+<text xml:space="preserve" text-anchor="middle" x="310.75" y="-430.75" font-family="Helvetica,sans-Serif" font-size="10.00"> &#160;(6) recv</text>
+</g>
+<!-- b2 -->
+<g id="node10" class="node">
+<title>b2</title>
+<path fill="#ffffff" stroke="#333333" d="M359.8,-341.5C359.8,-341.5 218.2,-341.5 218.2,-341.5 212.2,-341.5 206.2,-335.5 206.2,-329.5 206.2,-329.5 206.2,-317.5 206.2,-317.5 206.2,-311.5 212.2,-305.5 218.2,-305.5 218.2,-305.5 359.8,-305.5 359.8,-305.5 365.8,-305.5 371.8,-311.5 371.8,-317.5 371.8,-317.5 371.8,-329.5 371.8,-329.5 371.8,-335.5 365.8,-341.5 359.8,-341.5"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-326.55" font-family="Helvetica,sans-Serif" font-size="11.00">Ct1Sampled</text>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-313.05" font-family="Helvetica,sans-Serif" font-size="11.00">e = 1, keyFloor 2</text>
+</g>
+<!-- b1&#45;&gt;b2 -->
+<g id="edge8" class="edge">
+<title>b1&#45;&gt;b2</title>
+<path fill="none" stroke="#b7791f" stroke-width="2" d="M289,-381.34C289,-373.45 289,-363.87 289,-354.83"/>
+<polygon fill="#b7791f" stroke="#b7791f" stroke-width="2" points="292.5,-354.85 289,-344.85 285.5,-354.85 292.5,-354.85"/>
+<text xml:space="preserve" text-anchor="start" x="301.75" y="-363" font-family="Helvetica,sans-Serif" font-size="10.00"> &#160;(7) send</text>
+<text xml:space="preserve" text-anchor="start" x="289" y="-353" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#b7791f">key, epoch 1</text>
+</g>
+<!-- b3 -->
+<g id="node11" class="node">
+<title>b3</title>
+<path fill="#ffffff" stroke="#333333" d="M359.8,-272.75C359.8,-272.75 218.2,-272.75 218.2,-272.75 212.2,-272.75 206.2,-266.75 206.2,-260.75 206.2,-260.75 206.2,-248.75 206.2,-248.75 206.2,-242.75 212.2,-236.75 218.2,-236.75 218.2,-236.75 359.8,-236.75 359.8,-236.75 365.8,-236.75 371.8,-242.75 371.8,-248.75 371.8,-248.75 371.8,-260.75 371.8,-260.75 371.8,-266.75 365.8,-272.75 359.8,-272.75"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-257.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ct2Sampled</text>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-244.3" font-family="Helvetica,sans-Serif" font-size="11.00">e = 1, keyFloor 2</text>
+</g>
+<!-- b2&#45;&gt;b3 -->
+<g id="edge9" class="edge">
+<title>b2&#45;&gt;b3</title>
+<path fill="none" stroke="#222222" stroke-dasharray="5,2" d="M289,-305.31C289,-298.98 289,-291.61 289,-284.53"/>
+<polygon fill="#222222" stroke="#222222" points="292.5,-284.63 289,-274.63 285.5,-284.63 292.5,-284.63"/>
+<text xml:space="preserve" text-anchor="middle" x="328.38" y="-286" font-family="Helvetica,sans-Serif" font-size="10.00"> sends, receives</text>
+</g>
+<!-- b4 -->
+<g id="node12" class="node">
+<title>b4</title>
+<path fill="#ffffff" stroke="#333333" d="M359.8,-196.75C359.8,-196.75 218.2,-196.75 218.2,-196.75 212.2,-196.75 206.2,-190.75 206.2,-184.75 206.2,-184.75 206.2,-172.75 206.2,-172.75 206.2,-166.75 212.2,-160.75 218.2,-160.75 218.2,-160.75 359.8,-160.75 359.8,-160.75 365.8,-160.75 371.8,-166.75 371.8,-172.75 371.8,-172.75 371.8,-184.75 371.8,-184.75 371.8,-190.75 365.8,-196.75 359.8,-196.75"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-181.8" font-family="Helvetica,sans-Serif" font-size="11.00">KeysUnsampled</text>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-168.3" font-family="Helvetica,sans-Serif" font-size="11.00">e = 2, keyFloor 2</text>
+</g>
+<!-- b3&#45;&gt;b4 -->
+<g id="edge10" class="edge">
+<title>b3&#45;&gt;b4</title>
+<path fill="none" stroke="#222222" d="M289,-236.59C289,-228.24 289,-217.98 289,-208.49"/>
+<polygon fill="#222222" stroke="#222222" points="292.5,-208.59 289,-198.59 285.5,-208.59 292.5,-208.59"/>
+<text xml:space="preserve" text-anchor="middle" x="313.75" y="-213.62" font-family="Helvetica,sans-Serif" font-size="10.00"> &#160;(13) recv</text>
+</g>
+<!-- b5 -->
+<g id="node13" class="node">
+<title>b5</title>
+<path fill="#ffffff" stroke="#333333" d="M359.8,-128C359.8,-128 218.2,-128 218.2,-128 212.2,-128 206.2,-122 206.2,-116 206.2,-116 206.2,-104 206.2,-104 206.2,-98 212.2,-92 218.2,-92 218.2,-92 359.8,-92 359.8,-92 365.8,-92 371.8,-98 371.8,-104 371.8,-104 371.8,-116 371.8,-116 371.8,-122 365.8,-128 359.8,-128"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-113.05" font-family="Helvetica,sans-Serif" font-size="11.00">EkSentCt1Received</text>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-99.55" font-family="Helvetica,sans-Serif" font-size="11.00">e = 2, keyFloor 2</text>
+</g>
+<!-- b4&#45;&gt;b5 -->
+<g id="edge11" class="edge">
+<title>b4&#45;&gt;b5</title>
+<path fill="none" stroke="#222222" stroke-dasharray="5,2" d="M289,-160.56C289,-154.23 289,-146.86 289,-139.78"/>
+<polygon fill="#222222" stroke="#222222" points="292.5,-139.88 289,-129.88 285.5,-139.88 292.5,-139.88"/>
+<text xml:space="preserve" text-anchor="middle" x="311.88" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00"> (1) … (4)</text>
+</g>
+<!-- b6 -->
+<g id="node14" class="node">
+<title>b6</title>
+<path fill="#ffffff" stroke="#333333" d="M359.8,-52C359.8,-52 218.2,-52 218.2,-52 212.2,-52 206.2,-46 206.2,-40 206.2,-40 206.2,-28 206.2,-28 206.2,-22 212.2,-16 218.2,-16 218.2,-16 359.8,-16 359.8,-16 365.8,-16 371.8,-22 371.8,-28 371.8,-28 371.8,-40 371.8,-40 371.8,-46 365.8,-52 359.8,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-37.05" font-family="Helvetica,sans-Serif" font-size="11.00">NoHeaderReceived</text>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-23.55" font-family="Helvetica,sans-Serif" font-size="11.00">e = 3, keyFloor 3</text>
+</g>
+<!-- b5&#45;&gt;b6 -->
+<g id="edge12" class="edge">
+<title>b5&#45;&gt;b6</title>
+<path fill="none" stroke="#b7791f" stroke-width="2" d="M289,-91.84C289,-83.95 289,-74.37 289,-65.33"/>
+<polygon fill="#b7791f" stroke="#b7791f" stroke-width="2" points="292.5,-65.35 289,-55.35 285.5,-65.35 292.5,-65.35"/>
+<text xml:space="preserve" text-anchor="start" x="302.88" y="-73.5" font-family="Helvetica,sans-Serif" font-size="10.00"> &#160;(5) recv</text>
+<text xml:space="preserve" text-anchor="start" x="289" y="-63.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00" fill="#b7791f">key, epoch 2</text>
+</g>
+</g>
+</svg>
