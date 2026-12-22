@@ -10,8 +10,8 @@ open SpqrBlueprint
 
 #doc (Manual) "Departures from the spec" =>
 
-The SPQR code departs from ML-KEM Braid in seven places. Each departure has a name, and the
-other chapters refer to it by this name. For each one, the verification project decided that
+The SPQR code departs from ML-KEM Braid in seven places. Each departure has a name, and
+chapters 4 and 6 refer to some of them by name. For each one, the verification project decided that
 the properties follow the code. These decisions are provisional until Signal rules on them.
 
 * `kdf-auth-salt`. `KDF_AUTH` in §2.2 (p. 7) uses the salt `root_key` and the input key

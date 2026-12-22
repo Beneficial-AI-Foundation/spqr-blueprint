@@ -189,7 +189,8 @@ The values of keys, secrets, epochs and chunks are not constrained.
 :::
 
 :::theorem "shape_invariant" (lean := "spqr.v1.chunked.states.init_a_ok, spqr.v1.chunked.states.init_b_ok, spqr.v1.chunked.states.shapeInv_step, spqr.v1.chunked.states.reachable_shapeInv") (uses := "shape_inv, refines, abstract_braid")
-Let $`k` be a byte string with $`|k| + 32 \le \mathit{Usize.max}`.
+Let $`k` be a byte string with $`|k| + 32 \le \mathit{Usize.max}`, where
+$`\mathit{Usize.max} = 2^{w} - 1` is the largest value of `usize` on a $`w`-bit platform.
 
 * `init_a` and `init_b` succeed on $`k`, their states have the expected shape, and they refine
   $`\mathit{InitAlice}_P(k)` and $`\mathit{InitBob}_P(k)` for every $`P` that agrees with the

@@ -22,9 +22,9 @@ agree with ML-KEM Braid §2.5. The red box is the departure `future-epoch-error`
 The first case means that a message from an earlier epoch, for example a late or repeated
 one, cannot change the state.
 
-The caller also gets a receiving epoch for each message. `States::recv` does not compute it,
-and the theorems here do not cover it. The chapter "Departures from the spec" compares the
-receiving epoch of the code with §2.5.
+`spqr::recv` also chooses the epoch of the message key, which §1.1 calls the receiving epoch.
+`States::recv` does not compute it, and the theorems here do not cover it. The chapter
+"Departures from the spec" compares this epoch with §2.5.
 
 {figRef "recv-eq"}[] shows what a message from the state's own epoch does, plus the move (13) to
 the next epoch. It is {figRef "state-machine"}[] with the send transitions removed and `ct1ack-accepted` and
