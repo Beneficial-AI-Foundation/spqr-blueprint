@@ -60,6 +60,8 @@ no flag.
 
 *Initial states.* $`\mathit{InitAlice}_P(k)` is `KeysUnsampled` and $`\mathit{InitBob}_P(k)` is
 `NoHeaderReceived`, both at epoch 1, with the authenticator initialized from the shared key $`k`.
+$`\mathit{InitBob}_P(k)` also holds the decoder `Decoder.new` of the size of the header plus
+`MAC_SIZE`.
 
 *Steps.* A step from $`\sigma` to $`\sigma'` with an optional key $`k` is either
 $`\mathit{Send}_P(\sigma, r) = (\sigma', m, k)` for some randomness $`r` and message $`m`, or
