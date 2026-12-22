@@ -16,8 +16,8 @@ open SpqrBlueprint
 
 #doc (Manual) "Every step of the code is a step of the spec" =>
 
-{bpref "recv_of_eq_refines"}[] compares `States::recv` with §2.5 on control states and key
-presence only. This chapter compares `States::send` and `States::recv` with §2.5 and §2.6 on the
+{bpref "recv_of_eq_refines"}[] compares `States::recv` with §2.5 only on the name of the next
+state, the presence of a key, and failure. This chapter compares `States::send` and `States::recv` with §2.5 and §2.6 on the
 whole party state. For a {bpref "primitives"}[primitive set] $`P`, $`\mathit{AbstractBraid}_P`
 is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The main
 result, {bpref "main_theorem"}[], states that if $`P` {bpref "code_agrees"}[agrees with the code],
@@ -228,11 +228,16 @@ on $`k` comes back unchanged.
 :::theorem "kem_roundtrip" (lean := "spqr.incremental_mlkem768.decaps_encaps_roundTrip")
 Let one party run `generate`, with result `keys`, and another run `encaps1` on `keys.hdr`, with
 result $`(ct_1, es, ss)`, and then `encaps2` on `keys.ek` and $`es`, with result $`ct_2`. Each
-party has its own generator. Assume that `fill_bytes`,
-`generate`, `encaps1` and `encaps2` succeed, and that the K-PKE noise bound of FIPS 203 holds
-for the buffers that `fill_bytes` returned to `generate` and `encaps1`, read as arrays of 64 and
-32 bytes. A buffer of another length is read as the zero array. Then `decaps` on `keys.dk`, $`ct_1` and $`ct_2` returns
-$`ss`.
+party has its own generator. Let $`d` and $`m` be the buffers that `fill_bytes` returned to
+`generate` and `encaps1`, read as arrays of 64 and 32 bytes, where a buffer of another length
+is read as the zero array. Assume that
+
+* `fill_bytes`, `generate`, `encaps1` and `encaps2` succeed;
+* the K-PKE noise bound of FIPS 203 holds at the seed $`d` and the message $`m`: every
+  coefficient of the decryption noise has centred absolute value less than
+  $`\lfloor q/4 \rfloor = 832`.
+
+Then `decaps` on `keys.dk`, $`ct_1` and $`ct_2` returns $`ss`.
 :::
 
 *Limitations.*
