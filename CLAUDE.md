@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Read `README.md` first. It has the build commands, the layout, the content rules and the
+Read `maintaining.md` first. It has the build commands, the layout, the content rules and the
 pitfalls.
 
 ## Rules for agents
@@ -12,8 +12,8 @@ pitfalls.
   SPQR commit) or against the spec (ML-KEM Braid Rev. 1). Do not describe a theorem as
   stronger than it is.
 * Do not change SPQR from this repository. Move to a newer SPQR commit only as "The SPQR
-  commit" in `README.md` describes.
+  commit" in `maintaining.md` describes.
 * The site is public: every push to `main` deploys it. Open pull requests as drafts and merge
   only after the user agrees.
 * If `lake build` stops printing and uses no CPU for minutes, or `lean` runs at 100% CPU for
-  minutes, see "Pitfalls" in `README.md` before you change the lakefile.
+  minutes, see "Pitfalls" in `maintaining.md` before you change the lakefile.
