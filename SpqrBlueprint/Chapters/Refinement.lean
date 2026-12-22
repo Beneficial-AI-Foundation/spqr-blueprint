@@ -36,8 +36,8 @@ A *primitive set* $`P` consists of
   message of a decoder, if it has one;
 * an incremental KEM, with `KeyGen`, `Encaps1`, `Encaps2`, `Decaps`, a check of `ek_vector`
   against the header, and the sizes of the header, `ek_vector`, `ct1` and `ct2`;
-* the functions `MAC`, `PROTOCOL_INFO`, `ToBytes`, `KDF_AUTH` and `KDF_OK`, and the size
-  `MAC_SIZE`.
+* the functions `MAC`, `ToBytes`, `KDF_AUTH` and `KDF_OK`, the byte string `PROTOCOL_INFO`,
+  and the size `MAC_SIZE`.
 
 The authenticator of §2.4 is built from these.
 :::
@@ -49,12 +49,12 @@ Let $`P` be a primitive set. The *abstract Braid machine* $`\mathit{AbstractBrai
 machine of §2.5 and §2.6 over $`P`, changed at `future-epoch-error`, `ct1ack-accepted` and
 `late-ek-chunk` to follow the code.
 
-*States.* A state $`\sigma` is one of the eleven control states of §2.5 with the values that
-§2.5 stores in it. Where §2.5 stores `ek_seed` and `hek`, or only `ek_seed` as in
+*States.* A state $`\sigma` is one of the eleven control states of §2.5 with an epoch in
+$`\mathbb{N}` and the other values that §2.5 stores in it. Where §2.5 stores `ek_seed` and `hek`, or only `ek_seed` as in
 `EkReceivedCt1Sampled`, $`\sigma` stores the header `ek_seed ‖ hek`. `Encaps2` takes the header,
 as in §1.2.
 
-*Messages.* A message is an epoch and a payload of one of the types of §2.3. `Ct1Ack` carries
+*Messages.* A message is an epoch in $`\mathbb{N}` and a payload of one of the types of §2.3. `Ct1Ack` carries
 no flag.
 
 *Initial states.* $`\mathit{InitAlice}_P(k)` is `KeysUnsampled` and $`\mathit{InitBob}_P(k)` is
@@ -78,8 +78,10 @@ A primitive set $`P` *agrees with the code* if
 
 * each primitive returns what the code's function returns, wherever that function succeeds;
 * the encoders, decoders and chunks are those of the code;
-* `KDF_AUTH` and `KDF_OK` are the code's HKDF calls with a salt of 32 zero bytes, and the input
-  key material of `KDF_AUTH` is `root_key ‖ update_key`;
+* for every epoch $`e < 2^{64}`, $`\mathit{ToBytes}(e)` is the 8-byte big-endian encoding of $`e`, and
+  `KDF_AUTH` and `KDF_OK` at $`e` are the code's HKDF calls with a salt of 32 zero bytes,
+  where the input key material of `KDF_AUTH` is `root_key ‖ update_key`. The agreement says
+  nothing about epochs $`e \ge 2^{64}`;
 * `PROTOCOL_INFO` is `Signal_PQCKA_V1_MLKEM768`, and the check of `ek_vector` is
   `ek_matches_header`;
 * every output of the code's `generate` and `encaps1` is an output of `KeyGen` and `Encaps1`
@@ -89,8 +91,10 @@ A primitive set $`P` *agrees with the code* if
 :::definition "refines" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.Refines") (uses := "states, messages, abstract_braid")
 The map $`\mathit{absMsg}` sends a code message to the message of $`\mathit{AbstractBraid}_P`
 with the same epoch and payload, where `Ct1Ack(true)` goes to `Ct1Ack` and `Ct1Ack(false)` to
-`None`. The map $`\mathit{absKey}` sends a code key to the pair of its epoch and its secret. For
-a list $`ks` of code keys, $`\overline{ks}` is its image under $`\mathit{absKey}`.
+`None`. The map $`\mathit{absKey}` sends a code key to the pair of its epoch and its secret, and
+extends to optional keys with $`\mathit{none} \mapsto \mathit{none}`. Code epochs, which are
+64-bit unsigned integers, map to their values in $`\mathbb{N}`. For a list $`ks` of code keys,
+$`\overline{ks}` is its image under $`\mathit{absKey}`.
 
 A code state $`s` *refines* a state $`\sigma` of $`\mathit{AbstractBraid}_P`, written
 $`\mathit{Refines}(s, \sigma)`, if
@@ -219,11 +223,13 @@ on $`k` comes back unchanged.
 :::
 
 :::theorem "kem_roundtrip" (lean := "spqr.incremental_mlkem768.decaps_encaps_roundTrip")
-Let one party run `generate`, and another run `encaps1` on the header of its keys and then
-`encaps2` on its encapsulation key, each with its own generator. Assume that `fill_bytes`,
+Let one party run `generate`, with result `keys`, and another run `encaps1` on `keys.hdr`, with
+result $`(ct_1, es, ss)`, and then `encaps2` on `keys.ek` and $`es`, with result $`ct_2`. Each
+party has its own generator. Assume that `fill_bytes`,
 `generate`, `encaps1` and `encaps2` succeed, and that the K-PKE noise bound of FIPS 203 holds
-for the seed and the message that `fill_bytes` returned. Then `decaps` on the decapsulation key
-and the two ciphertexts returns the shared secret of `encaps1`.
+for the buffers that `fill_bytes` returned to `generate` and `encaps1`, read as arrays of 64 and
+32 bytes. A buffer of another length is read as the zero array. Then `decaps` on `keys.dk`, $`ct_1` and $`ct_2` returns
+$`ss`.
 :::
 
 *Limitations.*
@@ -232,7 +238,7 @@ and the two ciphertexts returns the shared secret of `encaps1`.
   {bpref "step_totality"}[] covers failures of `States::recv`, only on states with the expected
   shape. No theorem covers what the caller does after an error, so `mac-failure-no-abort`
   remains a departure.
-* The theorems are about one party. They do not show that the two parties derive the same keys,
+* The state-machine theorems of this chapter are about one party. They do not show that the two parties derive the same keys,
   and $`P` is not assumed to be a correct KEM. {bpref "kem_roundtrip"}[] is about the FIPS 203
   models of the libcrux functions, assumes the noise bound without bounding its probability, and
   is not connected to $`P` or to {bpref "main_theorem"}[].

@@ -25,7 +25,7 @@ the properties follow the code. These decisions are provisional until Signal rul
 * `ct1ack-accepted`. In `EkSentCt1Received`, §2.5 sends `None` (p. 15), but the code
   [sends `Ct1Ack`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L175-L186), the red loop in
   {figRef "state-machine"}[]. In `EkReceivedCt1Sampled`, the code
-  [accepts `Ct1Ack`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L465-L468) and moves to `Ct2Sampled`, as on
+  [accepts `Ct1Ack(true)`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L465-L468) and moves to `Ct2Sampled`, as on
   (12). §2.3 defines the type `Ct1Ack`, but no transition of §2.5 sends or reads it.
   The project reads in the code, without a proof, that a normal run never reaches this arm. In
   a normal run, both parties start from `init_a` and `init_b`, each call gets the state of the
@@ -34,7 +34,7 @@ the properties follow the code. These decisions are provisional until Signal rul
 * `late-ek-chunk`. In `Ct1Acknowledged`, the code
   [also accepts `Ek` chunks](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L485-L493), not only `EkCt1Ack` chunks.
   A [comment in the code](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L486-L489) gives the reason: messages can
-  arrive out of order. When the key is complete and `hek` matches, the party moves to
+  arrive out of order. When the key is complete and passes `ek_matches_header`, the party moves to
   `Ct2Sampled`, as in (11).
   In a normal run, such a chunk is late. If it has an index that the decoder lacks, the code
   can complete the key with fewer `EkCt1Ack` chunks than §2.5 needs. This is also read from the
@@ -60,10 +60,10 @@ the properties follow the code. These decisions are provisional until Signal rul
 The theorems on these pages are about the code as written. At each departure they use the
 code's behavior, and no theorem shows that a departure is harmless.
 
-The receiving epoch is not a departure. The caller gets
+The receiving epoch is not a departure. `spqr::recv` takes the message key of epoch
 [`msg.epoch - 1`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/lib.rs#L462),
-the sending epoch of the other party, as §1.1 requires. The pseudocode of §2.5 returns
-`state.epoch - 1`, which differs only for a message from an earlier epoch. No theorem covers the
+the sending epoch of the other party, which §1.1 requires as the receiving epoch. The
+pseudocode of §2.5 returns `state.epoch - 1` as the receiving epoch, which differs only for a message from an earlier epoch. No theorem covers the
 receiving epoch.
 
 The secure-messaging blueprint found `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`
