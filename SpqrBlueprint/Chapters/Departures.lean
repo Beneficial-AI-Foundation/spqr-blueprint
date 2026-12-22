@@ -60,13 +60,13 @@ the properties follow the code. These decisions are provisional until Signal rul
 The theorems on these pages are about the code as written. At each departure they use the
 code's behavior, and no theorem shows that a departure is harmless.
 
-The receiving epoch is not a departure. `spqr::recv` uses the epoch
-[`msg.epoch - 1`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/lib.rs#L462)
-for the message key. This is the sending epoch of the other party, as §1.1 requires of the
-receiving epoch. The pseudocode of §2.5 returns `state.epoch - 1` as the receiving epoch, which
-differs only for a message from an earlier epoch. SPQR proves that `spqr::recv` uses
-`msg.epoch - 1` (`recv_spec_equal_v1_no_negotiation`), but no theorem on these pages covers the
-receiving epoch.
+The receiving epoch is not a departure. On a version 1 message and a version 1 state,
+`spqr::recv` uses the epoch [`msg.epoch - 1`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/lib.rs#L462) for the message key. This is the sending
+epoch of the other party, as §1.1 requires of the receiving epoch. The pseudocode of §2.5
+returns `state.epoch - 1` as the receiving epoch, which differs only for a message from an
+earlier epoch. SPQR proves the use of `msg.epoch - 1` for a state that does not negotiate a
+version, under readiness conditions on the state, the chain and the message (`recv_spec_equal_v1_no_negotiation`). No theorem
+on these pages covers the receiving epoch.
 
 The secure-messaging blueprint found `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`
 independently. Its file [`Correspondence.lean`](https://github.com/beneficial-ai-foundation/secure-messaging/blob/4831a16a92bf37f472c71c900cdeadc811e50c66/SecureMessaging/SCKA/SPQR/Correspondence.lean) compares its Lean model of §2.5 with a hand-written Lean model of

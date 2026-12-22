@@ -246,9 +246,10 @@ $`ss`.
   models of the libcrux functions, assumes the noise bound without bounding its probability, and
   is not connected to $`P` or to {bpref "main_theorem"}[].
 * The encoders and decoders are those of the code. The theorems of this chapter do not show
-  that they compute the erasure code of §2.2. SPQR proves separately that a decoder returns the
-  message after enough honest chunks (`decoded_message_of_enough_indices`), but no theorem on
-  these pages uses this result.
+  that they compute the erasure code of §2.2. SPQR proves separately that a new decoder returns the
+  message $`m` after honest chunks with at least $`|m| / 32` distinct indices, if $`m` has one of the
+  four message lengths of SPQR (`decoded_message_of_enough_indices`). No theorem on these pages uses
+  this result.
 * `codeAgrees_exists` shows that some primitive set agrees with the code. No theorem shows that
   it, or `seededPrims`, is a correct KEM.
 * The sizes of `ct1` (960 bytes) and `ct2` (128 bytes) come from `Ciphertext1::len` and
