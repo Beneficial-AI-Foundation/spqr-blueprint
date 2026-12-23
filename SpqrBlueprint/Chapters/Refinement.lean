@@ -18,7 +18,7 @@ open SpqrBlueprint
 
 {bpref "recv_of_eq_refines"}[] compares `States::recv` with §2.5 only on the name of the next
 state, the presence of a key, and failure. This chapter compares `States::send` and `States::recv` with §2.5 and §2.6 on the
-whole party state. For a {bpref "primitives"}[primitive set] $`P`, $`\mathit{AbstractBraid}_P`
+whole party state. For a primitive set $`P`, $`\mathit{AbstractBraid}_P`
 is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The main
 result, {bpref "main_theorem"}[], states that if $`P` {bpref "code_agrees"}[agrees with the code],
 then every run of the code from `init_a` or `init_b` is a run of $`\mathit{AbstractBraid}_P` that
@@ -27,8 +27,8 @@ emits the same keys.
 :::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A run of the code (top) and the run of AbstractBraid_P that the proof of the main theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P. The main theorem states only the keys.")
 :::
 
-:::definition "primitives" (lean := "BraidModel.Prims")
-Adapted from ML-KEM Braid §1.2 and §2.2.
+:::definition "abstract_braid" (lean := "BraidModel.Prims, BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "messages")
+Adapted from ML-KEM Braid §1.2, §2.2, §2.3, §2.5 and §2.6.
 
 A *primitive set* $`P` consists of
 
@@ -41,10 +41,6 @@ A *primitive set* $`P` consists of
   and the size `MAC_SIZE`.
 
 The authenticator of §2.4 is built from these.
-:::
-
-:::definition "abstract_braid" (lean := "BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "primitives, messages")
-Adapted from ML-KEM Braid §2.3, §2.5 and §2.6.
 
 Let $`P` be a primitive set. The *abstract Braid machine* $`\mathit{AbstractBraid}_P` is the state
 machine of §2.5 and §2.6 over $`P`, changed at `future-epoch-error`, `ct1ack-accepted` and
@@ -76,7 +72,7 @@ to $`\sigma'` whose keys, in order, are $`ks`. A run records the keys, not the m
 runs of the code, $`s \to^{*}_{ks} s'` denotes $`\mathit{Run}(s, s', ks)` ({uses "run"}[]).
 :::
 
-:::definition "code_agrees" (lean := "spqr.v1.chunked.states.CodePrims, spqr.v1.chunked.states.CodeAgrees") (uses := "primitives")
+:::definition "code_agrees" (lean := "spqr.v1.chunked.states.CodePrims, spqr.v1.chunked.states.CodeAgrees") (uses := "abstract_braid")
 A primitive set $`P` *agrees with the code* if
 
 * each primitive returns what the code's function returns, wherever that function succeeds;
@@ -135,48 +131,34 @@ $`\mathit{Refines}(s, \sigma)`.
 :::
 
 In Lean, `init_refines` relates the initial states, and `run_refines` extends
-$`\mathit{Refines}` along a run from any related pair. Its one-step lemmas `send_refines` and
-`recv_refines` also relate the messages through $`\mathit{absMsg}`.
+$`\mathit{Refines}` along a run from any related pair.
 
-:::definition "seeded_agrees" (lean := "spqr.v1.chunked.states.SeededAgrees") (uses := "code_agrees")
+:::theorem "seeded_theorem" (lean := "spqr.v1.chunked.states.SeededAgrees, spqr.v1.chunked.states.sendLen, spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn, spqr.v1.chunked.states.run_refines_seeded, spqr.v1.chunked.states.seededPrims, spqr.v1.chunked.states.seededAgrees") (uses := "code_agrees, refines, abstract_braid, main_theorem")
 A primitive set $`P` *agrees with the code on the buffer* if it agrees with the code and
 
 * if `generate` succeeds and its `fill_bytes` call returned 64 bytes, then `KeyGen` on these
   bytes gives the keys of `generate`;
 * if `encaps1` succeeds on a header and its `fill_bytes` call returned 32 bytes, then `Encaps1`
   on the header and these bytes gives the outputs `es`, `ct1` and `ss` of `encaps1`.
-:::
 
-:::lemma_ "seeded_prims" (lean := "spqr.v1.chunked.states.seededPrims, spqr.v1.chunked.states.seededAgrees") (uses := "seeded_agrees")
-Let `seededPrims` be the primitive set of `codeAgrees_exists` with `KeyGen` replaced by libcrux
-`from_seed` and `Encaps1` by libcrux `encapsulate1`, both through the FIPS 203 models. `KeyGen`
-reads the first 64 bytes of its randomness and `Encaps1` the first 32, padded with zeros, and
-`Encaps1` gives three empty strings on a header of fewer than 64 bytes. Then `seededPrims`
-agrees with the code on the buffer.
-:::
-
-:::definition "seeded_run" (lean := "spqr.v1.chunked.states.sendLen, spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn") (uses := "abstract_braid, refines")
 `States::send` asks `fill_bytes` for 64 bytes in `KeysUnsampled`, 32 bytes in `HeaderReceived`,
 and no bytes otherwise. The *constant generator* for a buffer returns the buffer on every call of
-`fill_bytes`.
-
-A *seeded run* $`s \to^{*}_{ins, ks} s'` of the code is a run in which each `States::send` uses
-the constant generator for a buffer of the length that it asks for. Its inputs $`ins` are the
-buffers of the sends and the messages of the receives, in order. A run
+`fill_bytes`. A *seeded run* $`s \to^{*}_{ins, ks} s'` of the code is a run in which each
+`States::send` uses the constant generator for a buffer of the length that it asks for. Its
+inputs $`ins` are the buffers of the sends and the messages of the receives, in order. A run
 $`\sigma \Rightarrow^{*}_{ins, ks} \sigma'` of $`\mathit{AbstractBraid}_P` on inputs $`ins` uses
 the randomness of each input in `Send` and its message in `Receive`. For code inputs $`ins`,
 $`\overline{ins}` maps each buffer to its bytes and each message by $`\mathit{absMsg}`.
-:::
 
-:::theorem "seeded_theorem" (lean := "spqr.v1.chunked.states.send_refines_fill, spqr.v1.chunked.states.run_refines_seeded") (uses := "seeded_agrees, seeded_run, refines, abstract_braid, main_theorem")
-Let $`P` agree with the code on the buffer, and let $`\mathit{Refines}(s, \sigma)`.
+Let $`P` agree with the code on the buffer, and let $`\mathit{Refines}(s, \sigma)`. If
+$`s \to^{*}_{ins, ks} s'`, then $`\sigma \Rightarrow^{*}_{\overline{ins}, \overline{ks}} \sigma'`
+for some $`\sigma'` with $`\mathit{Refines}(s', \sigma')`.
 
-* If $`s \to^{*}_{ins, ks} s'`, then $`\sigma \Rightarrow^{*}_{\overline{ins}, \overline{ks}} \sigma'`
-  for some $`\sigma'` with $`\mathit{Refines}(s', \sigma')`.
-* If `States::send` on $`s` succeeds with a generator of any type, and the buffer $`b` that
-  `fill_bytes` returned has the length that `States::send` asks for, or is empty if it does not
-  call `fill_bytes`, then $`\mathit{Send}_P(\sigma, b)` gives a related state, the code's
-  message under $`\mathit{absMsg}`, and the code's key under $`\mathit{absKey}`.
+Some primitive set agrees with the code on the buffer: let `seededPrims` be the primitive set of
+`codeAgrees_exists` with `KeyGen` replaced by libcrux `from_seed` and `Encaps1` by libcrux
+`encapsulate1`, both through the FIPS 203 models. `KeyGen` reads the first 64 bytes of its
+randomness and `Encaps1` the first 32, padded with zeros, and `Encaps1` gives three empty strings
+on a header of fewer than 64 bytes. Then `seededPrims` agrees with the code on the buffer.
 :::
 
 :::definition "shape_inv" (lean := "spqr.v1.chunked.states.AuthInv, spqr.v1.chunked.states.EncoderInv, spqr.v1.chunked.states.DecoderInv, spqr.v1.chunked.states.ShapeInv") (uses := "states")
@@ -193,21 +175,15 @@ A code state $`s` has the *expected shape*, written $`\mathit{ShapeInv}(s)`, if
 The values of keys, secrets, epochs and chunks are not constrained.
 :::
 
-:::theorem "shape_invariant" (lean := "spqr.v1.chunked.states.init_a_ok, spqr.v1.chunked.states.init_b_ok, spqr.v1.chunked.states.shapeInv_step, spqr.v1.chunked.states.reachable_shapeInv") (uses := "shape_inv, refines, abstract_braid")
-Let $`k` be a byte string with $`|k| + 32 \le \mathit{Usize.max}`, where
-$`\mathit{Usize.max} = 2^{w} - 1` is the largest value of `usize` on a $`w`-bit platform.
+:::theorem "step_totality" (lean := "spqr.v1.chunked.states.init_a_ok, spqr.v1.chunked.states.init_b_ok, spqr.v1.chunked.states.shapeInv_step, spqr.v1.chunked.states.reachable_shapeInv, spqr.v1.chunked.states.send_ok, spqr.v1.chunked.states.recv_ok, spqr.v1.chunked.states.recv_err") (uses := "shape_inv, refines, abstract_braid, code_agrees, seeded_theorem")
+*Shape.* Let $`k` be a byte string with $`|k| + 32 \le \mathit{Usize.max}`, where
+$`\mathit{Usize.max} = 2^{w} - 1` is the largest value of `usize` on a $`w`-bit platform. Then
+`init_a` and `init_b` succeed on $`k`, and their states have the expected shape. If
+$`\mathit{ShapeInv}(s)`, then every successful call of `States::send` on $`s`, with a generator
+of any type, and every successful call of `States::recv` on $`s` gives a state with the expected
+shape. Hence, if $`s_0` is the state of `init_a` or `init_b` on $`k` and $`s_0 \to^{*}_{ks} s`,
+then $`\mathit{ShapeInv}(s)`.
 
-* `init_a` and `init_b` succeed on $`k`, their states have the expected shape, and they refine
-  $`\mathit{InitAlice}_P(k)` and $`\mathit{InitBob}_P(k)` for every $`P` that agrees with the
-  code.
-* If $`\mathit{ShapeInv}(s)`, then every successful call of `States::send` on $`s`, with a
-  generator of any type, and every successful call of `States::recv` on $`s` gives a state with
-  the expected shape.
-* If $`s_0` is the state of `init_a` or `init_b` on $`k` and $`s_0 \to^{*}_{ks} s`, then
-  $`\mathit{ShapeInv}(s)`.
-:::
-
-:::theorem "step_totality" (lean := "spqr.v1.chunked.states.send_ok, spqr.v1.chunked.states.recv_ok, spqr.v1.chunked.states.recv_err") (uses := "shape_inv, refines, abstract_braid, code_agrees, seeded_agrees, seeded_run")
 Let $`s` be a code state with $`\mathit{ShapeInv}(s)` and $`\mathit{Refines}(s, \sigma)`.
 
 * *Send.* Let $`P` agree with the code on the buffer, and let $`b` be a buffer of the length
@@ -224,7 +200,7 @@ Let $`s` be a code state with $`\mathit{ShapeInv}(s)` and $`\mathit{Refines}(s, 
   and $`m` returns an error and does not panic, at any epoch.
 :::
 
-:::theorem "pb_roundtrip" (lean := "spqr.v1.chunked.states.ShapeInv.into_pb_from_pb, spqr.v1.chunked.states.run_from_init_into_pb_from_pb") (uses := "shape_inv, shape_invariant")
+:::theorem "pb_roundtrip" (lean := "spqr.v1.chunked.states.ShapeInv.into_pb_from_pb, spqr.v1.chunked.states.run_from_init_into_pb_from_pb") (uses := "shape_inv, step_totality")
 If $`\mathit{ShapeInv}(s)`, then `States::into_pb` succeeds on $`s` with some protobuf message
 `V1State` $`pb`, and `States::from_pb` on $`pb` returns $`s`. In particular, if
 $`|k| + 32 \le \mathit{Usize.max}`, every state of a run from the state of `init_a` or `init_b`
