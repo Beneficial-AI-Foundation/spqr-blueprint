@@ -98,12 +98,16 @@ A primitive set $`P` *agrees with the code* if
 :::
 
 :::definition "refines" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.Refines") (uses := "states, messages, abstract_braid")
-The map $`\mathit{absMsg}` sends a code message to the message of $`\mathit{AbstractBraid}_P`
-with the same epoch and payload, where `Ct1Ack(true)` goes to `Ct1Ack` and `Ct1Ack(false)` to
-`None`. The map $`\mathit{absKey}` sends a code key to the pair of its epoch and its secret, and
-extends to optional keys with $`\mathit{none} \mapsto \mathit{none}`. Code epochs, which are
-64-bit unsigned integers, map to their values in $`\mathbb{N}`. For a list $`ks` of code keys,
-$`\overline{ks}` is its image under $`\mathit{absKey}`.
+A code epoch, a 64-bit unsigned integer, is read as its value in $`\mathbb{N}`. Let $`(e, p)` be a
+code message, and let $`k = (e, x)` be a code key with epoch $`e` and secret $`x`. Then
+
+* $`\mathit{absMsg}(e, p) = (e, p')`, where $`p' = \mathtt{Ct1Ack}` if
+  $`p = \mathtt{Ct1Ack}(\mathit{true})`, $`p' = \mathtt{None}` if
+  $`p = \mathtt{Ct1Ack}(\mathit{false})`, and $`p' = p` otherwise;
+* $`\mathit{absKey}(k) = (e, x)`, $`\mathit{absKey}(\mathit{none}) = \mathit{none}` and
+  $`\mathit{absKey}(\mathit{some}(k)) = \mathit{some}(\mathit{absKey}(k))`;
+* $`\overline{[k_1, \dots, k_n]} = [\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]` for a
+  list of code keys.
 
 A code state $`s` *refines* a state $`\sigma` of $`\mathit{AbstractBraid}_P`, written
 $`\mathit{Refines}(s, \sigma)`, if
