@@ -110,7 +110,7 @@
 <title>m0&#45;&gt;m1</title>
 <path fill="none" stroke="#222222" d="M250.92,-18.25C312.78,-18.25 467.16,-18.25 538.62,-18.25"/>
 <polygon fill="#222222" stroke="#222222" points="538.24,-21.75 548.24,-18.25 538.24,-14.75 538.24,-21.75"/>
-<text xml:space="preserve" text-anchor="middle" x="400.25" y="-34.8" font-family="Helvetica,sans-Serif" font-size="11.00">Send(σ₀, b)</text>
+<text xml:space="preserve" text-anchor="middle" x="400.25" y="-34.8" font-family="Helvetica,sans-Serif" font-size="11.00">Send(σ₀, bytes(b))</text>
 <text xml:space="preserve" text-anchor="middle" x="400.25" y="-21.3" font-family="Helvetica,sans-Serif" font-size="11.00">state σ₁, key absKey(k)</text>
 </g>
 <!-- m2 -->

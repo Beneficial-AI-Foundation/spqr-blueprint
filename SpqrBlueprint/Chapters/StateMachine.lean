@@ -150,8 +150,8 @@ This is the type [`Message`](https://github.com/Beneficial-AI-Foundation/SparseP
 * `Ek(c)`: $`c` is a chunk of the encapsulation key `ek_vector`.
 * `EkCt1Ack(c)`: $`c` is a chunk of `ek_vector`. The message also says that its sender has all
   of `ct1`.
-* `Ct1Ack(b)`: $`b` is a flag. The message says that its sender has all of `ct1`. The code
-  always sends it with $`b` equal to `true`.
+* `Ct1Ack(b)`: $`b` is a flag. If $`b` is `true`, the message says that its sender has all of
+  `ct1`. The code always sends it with $`b` equal to `true`.
 * `Ct1(c)`: $`c` is a chunk of `ct1`, the first part of the ciphertext.
 * `Ct2(c)`: $`c` is a chunk of `ct2`, the second part of the ciphertext, with its MAC.
 :::
