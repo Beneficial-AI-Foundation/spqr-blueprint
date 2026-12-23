@@ -21,10 +21,14 @@ state, the presence of a key, and failure. This chapter compares `States::send` 
 whole party state. For a primitive set $`P`, $`\mathit{AbstractBraid}_P`
 is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The main
 result, {bpref "main_theorem"}[], states that if $`P` {bpref "code_agrees"}[agrees with the code],
-then every finite sequence of successful calls of the code from `init_a` or `init_b` is a run
-of $`\mathit{AbstractBraid}_P` that emits the same keys.
+then every run of the code from `init_a` or `init_b` is a run of $`\mathit{AbstractBraid}_P` that
+emits the same keys. Each `Send` of that run uses some randomness, which the theorem does not
+relate to the bytes of the code's generator. {bpref "seeded_theorem"}[] relates them, under a
+stronger assumption on $`P`. In a seeded run, each send of the code gets a buffer $`b` from a
+constant generator, and `Send` uses the same $`b` as its randomness. The two runs then have the
+same inputs and the same keys. {figRef "refinement"}[] shows a seeded run.
 
-:::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of AbstractBraid_P that the proof of the seeded theorem builds (bottom). Each send of the code uses the constant generator for a buffer b, and Send uses the same b as its randomness. A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P. The seeded theorem states that the two runs have the same inputs, which are the buffer b of each send and the message of each receive, and the same keys. It does not state that the message m that a send outputs maps to the message of Send. The lemma send_refines_seeded of its proof states this for one step. The main theorem allows any generator, and its run uses some randomness in each Send that it does not relate to the code's.")
+:::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of AbstractBraid_P that the proof of the seeded theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P. The seeded theorem relates the inputs and the keys. Only its lemma send_refines_seeded relates the message m that a send outputs.")
 :::
 
 :::definition "abstract_braid" (lean := "BraidModel.Prims, BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "messages")
