@@ -101,11 +101,11 @@ A primitive set $`P` *agrees with the code* if
 A code epoch, a 64-bit unsigned integer, is read as its value in $`\mathbb{N}`. A code message is a
 pair $`(e, p)` of an epoch and a payload, and a code key is a pair $`(e, x)` of an epoch and a
 secret. We define
-
-* $$`\mathit{absMsg}(e, p) = \begin{cases} (e, \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (e, \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (e, p) & \text{otherwise;} \end{cases}`
-* $$`\mathit{absKey}(k) = \begin{cases} (e, x) & \text{if } k = (e, x) \text{ is a code key,} \\ \mathit{none} & \text{if } k = \mathit{none}, \\ \mathit{some}(\mathit{absKey}(k')) & \text{if } k = \mathit{some}(k'); \end{cases}`
-* $`\overline{[k_1, \dots, k_n]} = [\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]` for a
-  list of code keys.
+$$`\mathit{absMsg}(e, p) = \begin{cases} (e, \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (e, \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (e, p) & \text{otherwise,} \end{cases}`
+and
+$$`\mathit{absKey}(k) = \begin{cases} (e, x) & \text{if } k = (e, x) \text{ is a code key,} \\ \mathit{none} & \text{if } k = \mathit{none}, \\ \mathit{some}(\mathit{absKey}(k')) & \text{if } k = \mathit{some}(k'). \end{cases}`
+For a list $`ks = [k_1, \dots, k_n]` of code keys, $`\overline{ks}` denotes
+$`[\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]`.
 
 For a code state $`s`, $`s.f` denotes the field $`f` of its data, including the fields of its
 unchunked state and its authenticator. $`\mathit{pts}(D)` is the number of points that a decoder
