@@ -55,7 +55,8 @@ The theorems have these limits:
   [transition (2)](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/send_ek.rs#L91-L92) and
   [transition (12)](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/incremental_mlkem768.rs#L75-L76).
   The chapter "Every step of the code is a step of the spec" shows that a state reached from
-  `init_a` or `init_b` has the expected sizes, and that on such a state `States::recv` does not
+  `init_a` or `init_b` on a key $`k` with $`|k| + 32 \le 2^{w} - 1`, where $`w` is the number
+  of bits of `usize`, has the expected sizes, and that on such a state `States::recv` does not
   panic if the epoch plus one fits in 64 bits.
 * `recv_of_eq_refines` compares control states and whether a key is emitted. It does not compare
   the data of the states or the value of the key.

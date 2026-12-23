@@ -52,8 +52,9 @@ The arrows show the following:
 * Blue dashed arrows are send calls. The label gives the type of the message sent (definition
   "messages" below).
 * A party makes an encoder for each value that it sends, and keeps the encoder in its data
-  (§1.3, p. 7). Each send call takes the next chunk from this encoder. The encoder counts the
-  chunks that it gave out, so it gives chunk 0, then chunk 1, and so on.
+  (§2.2, p. 7). Each send call that sends a chunk of the value takes the next chunk from this
+  encoder. The encoder counts the chunks that it gave out, so it gives chunk 0, then chunk 1,
+  and so on. The index of a chunk is this count modulo $`2^{16}`.
 * The send call (1) also makes the ML-KEM key pair of the epoch, with `KEM.KeyGen` (p. 11).
   The party keeps the decapsulation key `dk` in its data, to decapsulate the ciphertext later.
   It sends the encapsulation key as two values: first the header, which is `ek_seed` and the
@@ -61,8 +62,9 @@ The arrows show the following:
 * The send call (7) also does the first step of the encapsulation, `KEM.Encaps1` (§1.2, p. 4
   and p. 17). This step needs only the header, not `ek_vector`. It gives `ct1`, the shared
   secret and an encapsulation secret. The shared secret, after a key derivation, is the key of
-  the epoch, so (7) outputs a key. The party keeps the encapsulation secret, and computes `ct2`
-  with `KEM.Encaps2` when it has all of `ek_vector`.
+  the epoch, so (7) outputs a key. The party keeps the encapsulation secret. It computes `ct2`
+  with `KEM.Encaps2` when it has all of `ek_vector` and the other party has acknowledged all of
+  `ct1`.
 * The SPQR code, `src/v1/chunked/states.rs` at `dd8e6b9`, sends the same types as §2.5, with
   one exception, in red. In `EkSentCt1Received` the code
   [sends `Ct1Ack`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L175-L186),
@@ -129,8 +131,9 @@ encoder `sending_`$`v` and a decoder `receiving_`$`v` for the chunks of $`v`. In
 $`s.\mathtt{uc}.\mathtt{epoch}` is `States.epochOf s`.
 For a decoder $`\mathit{dec}`, $`\mathit{pts}(\mathit{dec})` is its field `pts_needed`: the
 length of the value that $`\mathit{dec}` decodes, in 2-byte points of the erasure code. This
-value has $`2 \cdot \mathit{pts}(\mathit{dec})` bytes. For a byte vector $`x`, $`|x|` is its
-length.
+value has $`2 \cdot \mathit{pts}(\mathit{dec})` bytes. For a byte vector, byte slice or list $`x`, $`|x|` is its
+length. For a byte vector or byte slice $`x` (`Vec<u8>` or `&[u8]`), $`\mathit{bytes}(x)` is the
+list of its bytes.
 ::::
 
 :::defTitle "messages" "Messages"
@@ -148,8 +151,8 @@ This is the type [`Message`](https://github.com/Beneficial-AI-Foundation/SparseP
 * `Ek(c)`: $`c` is a chunk of the encapsulation key `ek_vector`.
 * `EkCt1Ack(c)`: $`c` is a chunk of `ek_vector`. The message also says that its sender has all
   of `ct1`.
-* `Ct1Ack(b)`: $`b` is a flag. The message says that its sender has all of `ct1`. The code
-  always sends it with $`b` equal to `true`.
+* `Ct1Ack(b)`: $`b` is a flag. If $`b` is `true`, the message says that its sender has all of
+  `ct1`. The code always sends it with $`b` equal to `true`.
 * `Ct1(c)`: $`c` is a chunk of `ct1`, the first part of the ciphertext.
 * `Ct2(c)`: $`c` is a chunk of `ct2`, the second part of the ciphertext, with its MAC.
 :::
