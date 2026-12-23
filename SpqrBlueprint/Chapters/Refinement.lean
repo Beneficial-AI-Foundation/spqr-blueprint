@@ -117,7 +117,9 @@ The next step of the party starts from $`\sigma'`.
 The pseudocode of §2.5 samples randomness inside `KEM.KeyGen()` and `KEM.Encaps1`.
 $`\mathit{Send}_P` instead takes the randomness $`r` as an input, as `KeyGen` and `Encaps1` do in
 the KEM interface of §1.2. It uses $`r` for `KeyGen` in transition (1) and for `Encaps1` in
-transition (7) of {figRef "state-machine"}[]. Where §2.5 stops with an error, $`\mathit{Receive}_P` returns $`\mathit{none}`.
+transition (7) of {figRef "state-machine"}[]. Where §2.5 stops with an error, $`\mathit{Receive}_P`
+returns $`\mathit{none}`, with the functions of $`P` in place of those of §2.5. For example,
+$`\mathit{Receive}_P` checks `ek_vector` against the header with the check of $`P`.
 
 *Runs.* $`\sigma \Rightarrow^{*}_{ks} \sigma'` denotes that there are states
 $`\sigma_0, \ldots, \sigma_n` with $`\sigma_0 = \sigma` and $`\sigma_n = \sigma'`, and optional
@@ -244,8 +246,9 @@ and $`\varepsilon` is the empty string. Then `seededPrims` agrees with the code 
 :::
 
 :::definition "seeded_run" (lean := "spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, BraidModel.Input, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn") (uses := "calls, run, abs_maps, abstract_braid")
-In {uses "calls"}[], $`\mathit{send}(s, \rho)` takes a random number generator $`\rho` and asks
-it, with `fill_bytes`, for $`\mathit{sendLen}(s)` bytes. For a byte slice $`b`, the *constant
+In {uses "calls"}[], $`\mathit{send}(s, \rho)` takes a random number generator $`\rho`. If
+$`\mathit{sendLen}(s) > 0`, it asks $`\rho`, with `fill_bytes`, for $`\mathit{sendLen}(s)` bytes.
+Otherwise it does not call `fill_bytes`. For a byte slice $`b`, the *constant
 generator* $`\rho_b` is the generator whose `fill_bytes` returns $`b` on every call. Then
 $`\mathit{send}(s, \rho_b)` is the call of `States::send` on $`s` that gets the bytes $`b` as its
 randomness.

@@ -53,8 +53,8 @@ The arrows show the following:
   "messages" below).
 * A party makes an encoder for each value that it sends, and keeps the encoder in its data
   (§2.2, p. 7). Each send call that sends a chunk of the value takes the next chunk from this
-  encoder. The encoder counts the
-  chunks that it gave out, so it gives chunk 0, then chunk 1, and so on.
+  encoder. The encoder counts the chunks that it gave out, so it gives chunk 0, then chunk 1,
+  and so on. The index of a chunk is this count modulo $`2^{16}`.
 * The send call (1) also makes the ML-KEM key pair of the epoch, with `KEM.KeyGen` (p. 11).
   The party keeps the decapsulation key `dk` in its data, to decapsulate the ciphertext later.
   It sends the encapsulation key as two values: first the header, which is `ek_seed` and the
