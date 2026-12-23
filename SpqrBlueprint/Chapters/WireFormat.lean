@@ -94,16 +94,18 @@ The theorems have these limits:
 
 :::definition "wire_calls" (lean := "spqr.v1.chunked.states.serialize.Message.serialize, spqr.msg_preamble, spqr.v1.chunked.states.serialize.Message.deserialize, spqr.recv") (uses := "messages")
 These are the calls of {figRef "wire-roundtrip"}[]. Each has a result as in {uses "calls"}[]:
-`Ok`, `Err` or a panic.
+`Ok`, `Err` or a panic, except $`\mathit{serialize}`, which has no `Err` case.
 
 * For a message $`m` and a 32-bit index $`i`, $`\mathit{serialize}(m, i)` is the result of
-  `Message::serialize`. It is a byte string.
+  `Message::serialize`: a byte string or a panic.
 * For a byte string $`b`, $`\mathit{preamble}(b)` is the result of `msg_preamble`. On success it
   is $`\mathit{Ok}(p)`, where $`p` is a preamble: a record with the fields $`\mathit{version}`,
-  $`\mathit{epoch}`, $`\mathit{index}` and $`\mathit{remaining}`, the bytes after the index.
+  $`\mathit{epoch}`, $`\mathit{index}` and $`\mathit{remaining}`, the bytes after the index. On
+  the empty byte string, it is $`\mathit{Ok}(p)` with version, epoch and index $`0` and empty
+  $`\mathit{remaining}`.
 * For an epoch $`e` and a byte string $`r`, $`\mathit{deserialize}(e, r)` is the result of
   `Message::deserialize`.
-* For the serialized state $`\sigma` of a party and a byte string $`b`,
+* For byte strings $`\sigma`, the serialized state of a party, and $`b`,
   $`\mathit{recvBytes}(\sigma, b)` is the result of `spqr::recv`.
 :::
 
@@ -118,10 +120,22 @@ preamble $`p` such that:
 * $`\mathit{deserialize}(p.\mathit{epoch}, p.\mathit{remaining}) = \mathit{Ok}(m)`.
 :::
 
-:::theorem "not_injective" (lean := "spqr.v1.chunked.states.serialize.Message.serialize_parse_not_injective") (uses := "wire_calls")
-The three collisions of {figRef "wire-collisions"}[] hold, with $`b_1` = `01 01 00 00`,
-$`b_2` = `01 81 00 00 00` and $`b_3` = `01 01 00 00 00`. Thus, $`\mathit{serialize}` is not
-injective, and $`\mathit{preamble}` is not injective on the byte strings that it parses.
+:::theorem "not_injective" (lean := "spqr.v1.chunked.states.serialize.Message.serialize_parse_not_injective, spqr.v1.chunked.states.serialize.Message.serialize_spec") (uses := "wire_calls")
+Let $`b_1` = `01 01 00 00`, $`b_2` = `01 81 00 00 00` and $`b_3` = `01 01 00 00 00`. Let $`p`
+and $`p_3` be the preambles with version $`1`, epoch $`1`, index $`0`, and $`\mathit{remaining}`
+equal to `00` and `00 00`. These are the three collisions of {figRef "wire-collisions"}[]:
+
+* For every index $`i`, $`\mathit{serialize}((1, \mathtt{Ct1Ack}(\mathit{false})), i) =
+  \mathit{serialize}((1, \mathtt{Ct1Ack}(\mathit{true})), i)`. `Message.serialize_spec` gives
+  the bytes: $`\mathit{serialize}` always returns `01`, the epoch and $`i` as varints, the tag of
+  the payload and its chunk, if any.
+* $`b_1 \neq b_2`, $`\mathit{preamble}(b_1) = \mathit{preamble}(b_2) = \mathit{Ok}(p)` and
+  $`\mathit{deserialize}(1, p.\mathit{remaining}) = \mathit{Ok}((1, \mathtt{None}))`.
+* $`b_1 \neq b_3`, $`\mathit{preamble}(b_3) = \mathit{Ok}(p_3)` and
+  $`\mathit{deserialize}(1, p_3.\mathit{remaining}) = \mathit{Ok}((1, \mathtt{None}))`.
+
+Thus, $`\mathit{serialize}` is not injective, and $`\mathit{preamble}` is not injective on the
+byte strings that it parses.
 :::
 
 :::theorem "recv_eq_of_parse_eq" (lean := "spqr.recv_eq_of_parse_eq") (uses := "wire_calls")
@@ -130,7 +144,7 @@ $`\mathit{preamble}(b_2) = \mathit{Ok}(p_2)`. Assume:
 
 * $`p_1` and $`p_2` have the same version, the same epoch $`e` and the same index.
 * $`\mathit{deserialize}(e, p_1.\mathit{remaining}) = \mathit{deserialize}(e, p_2.\mathit{remaining})`:
-  the same message, or the same error.
+  the same message, the same error, or a panic in both.
 
 Then $`\mathit{recvBytes}(\sigma, b_1) = \mathit{recvBytes}(\sigma, b_2)` for every serialized
 state $`\sigma`.

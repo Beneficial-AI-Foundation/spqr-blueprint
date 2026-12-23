@@ -137,6 +137,10 @@ html.toc-collapsed .toc-toggle-btn .toc-toggle-arrow-show { display: inline; }
 .lean-pill-panel > details.bp_code_panel[open] > :not(summary) {
   margin-top: 0.45rem;
 }
+/* The panel shows the Lean code only: the node's text explains it. */
+.lean-pill-panel .docstring {
+  display: none;
+}
 .lean-anchor-head {
   display: flex;
   align-items: baseline;

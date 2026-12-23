@@ -84,12 +84,13 @@ these steps. If a check fails, the spec stops with an error.
 
 Alice starts in `KeysUnsampled` and Bob in `NoHeaderReceived`, both at epoch 1 (§2.6).
 
-:::definition "states" (lean := "spqr.v1.chunked.states.States")
+:::definition "states" (lean := "spqr.v1.chunked.states.States, spqr.v1.chunked.states.SpecState, spqr.v1.chunked.states.States.name")
 Let $`C` be the set of the eleven control states below. A state is a pair $`s = (c, d)` of a
 control state $`c \in C` and data $`d \in D_c`, where $`D_c` is the type of the data that $`c`
 holds. This is the type `States` of
 [`src/v1/chunked/states.rs`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L16-L29).
-We write $`\mathit{name}(s) = c`. The set $`C` has these elements:
+In Lean, $`C` is the type `SpecState`, and $`\mathit{name}(s) = c` is `States.name`. The set $`C`
+has these elements:
 
 * On the side `send_ek`: `KeysUnsampled`, `KeysSampled`, `HeaderSent`, `Ct1Received` and
   `EkSentCt1Received`.
@@ -122,16 +123,18 @@ $`s` and $`m`. It is one of these:
 * $`\mathit{Ok}(s', k)`, if the call returns `Ok` with the next state $`s'` and the optional key
   $`k`.
 * $`\mathit{Err}(e)`, if the call returns `Err` with the error $`e`.
-* A panic, if the call does not return.
+* A panic, if the call does not return a value: it fails, for example at an integer overflow or
+  an out-of-bounds index, or it does not terminate.
 
 For a state $`s` and a random number generator $`\rho`, $`\mathit{send}(s, \rho)` is the result of
-`States::send` on $`s` and $`\rho`. It is $`\mathit{Ok}(m, s', k)` if the call returns `Ok` with
-the message $`m` to send, the next state $`s'` and the optional key $`k`, and otherwise
-$`\mathit{Err}(e)` or a panic, as for $`\mathit{recv}`.
+`States::send` on $`s` and $`\rho`. It is $`(\mathit{Ok}(m, s', k), \rho')` if the call returns
+`Ok` with the message $`m` to send, the next state $`s'` and the optional key $`k`, and otherwise
+$`(\mathit{Err}(e), \rho')` or a panic, as for $`\mathit{recv}`. Here $`\rho'` is the generator
+after the call.
 :::
 
 :::definition "epoch_of" (lean := "spqr.v1.chunked.states.States.epochOf")
 For every $`c \in C`, the data $`d \in D_c` contains a state `uc` of the unchunked layer
 (`src/v1/unchunked/`), and `uc` has a field `epoch`, a 64-bit unsigned integer. For a state
-$`s = (c, d)` ({uses "states"}[]), $`\mathit{epochOf}(s)` is this field of $`d`.
+$`s = (c, d)` ({uses "states"}[]), $`\mathit{epochOf}(s) = d.\mathtt{uc}.\mathtt{epoch}`.
 :::

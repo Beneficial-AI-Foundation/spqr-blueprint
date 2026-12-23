@@ -76,14 +76,14 @@ Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} < \mathit{epochOf}
 Let $`s` be a state and $`m` a message. Assume:
 
 * $`\mathit{epochOf}(s) < m.\mathit{epoch}`.
-* If $`\mathit{name}(s)` is `Ct2Sampled`, then $`m.\mathit{epoch} \neq \mathit{epochOf}(s) + 1`.
+* If $`\mathit{name}(s)` is `Ct2Sampled`, then $`m.\mathit{epoch} \neq \mathit{epochOf}(s) + 1` in $`\mathbb{N}`.
   {uses "recv_next_epoch"}[] covers that case.
 
 Then $`\mathit{recv}(s, m) = \mathit{Err}(\mathit{EpochOutOfRange}(m.\mathit{epoch}))`.
 :::
 
 :::theorem "recv_next_epoch" (lean := "spqr.v1.chunked.states.recv_Ct2Sampled_next_epoch") (uses := "calls, epoch_of")
-Let $`s` be a state and $`m` a message. If $`\mathit{name}(s)` is `Ct2Sampled` and $`m.\mathit{epoch} = \mathit{epochOf}(s) + 1`, then
+Let $`s` be a state and $`m` a message. If $`\mathit{name}(s)` is `Ct2Sampled` and $`m.\mathit{epoch} = \mathit{epochOf}(s) + 1` in $`\mathbb{N}`, then
 $`\mathit{recv}(s, m) = \mathit{Ok}(s', \mathit{none})`, where $`s'` is the state `KeysUnsampled`
 at epoch $`m.\mathit{epoch}` with the authenticator of $`s`.
 :::
@@ -100,9 +100,9 @@ $`(c, p)` is one of the eleven pairs below. Here $`x` stands for any chunk.
   `(Ct1Acknowledged, Ek(x))`, from `late-ek-chunk`.
 :::
 
-:::definition "spec_recv_eq" (lean := "spqr.v1.chunked.states.specRecvEq") (uses := "states, messages")
-Let $`s = (c, d)` be a state and $`p` a payload that carries a chunk $`x`. In the pairs below,
-$`c` adds $`x` to a decoder $`\delta` that $`d` holds. The chunk completes $`\delta` with the
+:::definition "spec_recv_eq" (lean := "spqr.v1.chunked.states.decodes, spqr.v1.chunked.states.States.Decodes, spqr.v1.chunked.states.States.CheckPasses, spqr.v1.chunked.states.States.Accepts, spqr.v1.chunked.states.States.Rejects, spqr.v1.chunked.states.specRecvEq") (uses := "states, messages")
+Let $`s = (c, d)` be a state and $`p` a payload. If $`p` carries a chunk $`x` and $`(c, p)` is
+one of the pairs below, $`c` adds $`x` to a decoder $`\delta` that $`d` holds. The chunk completes $`\delta` with the
 message $`m` if `add_chunk` on $`\delta` and $`x` gives $`\delta'`, and `decoded_message` on
 $`\delta'` gives $`\mathit{some}(m)`.
 
@@ -124,7 +124,7 @@ Here $`m[..i]` is the first $`i` bytes of $`m` and $`m[i..]` is the rest.
 
 $`\mathit{Accepts}(s, p)` holds if the chunk of $`p` completes the decoder of $`s` with a message
 that passes the check of $`c`. $`\mathit{Rejects}(s, p)` holds if it completes the decoder with a
-message that does not pass. For $`n \in C` and a Boolean $`b`, let $`\mathit{complete}(n, b)` be
+message that does not pass. On every other pair $`(c, p)`, neither holds. For $`n \in C` and a Boolean $`b`, let $`\mathit{complete}(n, b)` be
 $`\mathit{some}(n, b)` if $`\mathit{Accepts}(s, p)`, $`\mathit{none}` if $`\mathit{Rejects}(s, p)`, and
 $`\mathit{some}(c, \mathit{false})` otherwise.
 

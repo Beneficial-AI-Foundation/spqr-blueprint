@@ -117,9 +117,14 @@ A primitive set $`P` *agrees with the code* if
 A code epoch, a 64-bit unsigned integer, is read as its value in $`\mathbb{N}`. A code message is a
 pair $`(e, p)` of an epoch and a payload, and a code key is a pair $`(e, x)` of an epoch and a
 secret. We define
-$$`\mathit{absMsg}(e, p) = \begin{cases} (e, \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (e, \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (e, p) & \text{otherwise,} \end{cases}`
-and
-$$`\mathit{absKey}(k) = \begin{cases} (e, x) & \text{if } k = (e, x) \text{ is a code key,} \\ \mathit{none} & \text{if } k = \mathit{none}, \\ \mathit{some}(\mathit{absKey}(k')) & \text{if } k = \mathit{some}(k'). \end{cases}`
+$$`\mathit{absMsg}(e, p) = \begin{cases} (e, \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (e, \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (e, p') & \text{otherwise,} \end{cases}`
+where $`p'` is the payload of $`\mathit{AbstractBraid}_P` with the same name and chunk as $`p`.
+On the right, $`\mathtt{Ct1Ack}` is the payload of $`\mathit{AbstractBraid}_P`, which carries no
+flag. We also define
+$$`\mathit{absKey}(e, x) = (e, x).`
+For an optional code key $`k`, $`\mathit{absKey}(k)` denotes $`\mathit{none}` if $`k = \mathit{none}`
+and $`\mathit{some}(\mathit{absKey}(k'))` if $`k = \mathit{some}(k')`. In Lean, this is
+`Option.map absKey`.
 For a list $`ks = [k_1, \dots, k_n]` of code keys, $`\overline{ks}` denotes
 $`[\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]`.
 :::
@@ -181,7 +186,7 @@ $`\mathit{Refines}` along a run from any related pair.
 :::defTitle "seeded_theorem" "Refinement of seeded runs"
 :::
 
-:::theorem "seeded_theorem" (lean := "spqr.v1.chunked.states.SeededAgrees, spqr.v1.chunked.states.sendLen, spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn, spqr.v1.chunked.states.run_refines_seeded, spqr.v1.chunked.states.seededPrims, spqr.v1.chunked.states.seededAgrees") (uses := "code_agrees, abs_maps, refines, abstract_braid, main_theorem")
+:::theorem "seeded_theorem" (lean := "spqr.v1.chunked.states.SeededAgrees, spqr.v1.chunked.states.sendLen, spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, spqr.v1.chunked.states.send_eq_fill, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn, spqr.v1.chunked.states.run_refines_seeded, spqr.v1.chunked.states.codeAgrees_exists, spqr.v1.chunked.states.seededPrims, spqr.v1.chunked.states.seededAgrees") (uses := "code_agrees, abs_maps, refines, abstract_braid, main_theorem")
 A primitive set $`P` *agrees with the code on the buffer* if it agrees with the code and
 
 * if `generate` succeeds and its `fill_bytes` call returned 64 bytes, then `KeyGen` on these
@@ -232,7 +237,8 @@ The values of keys, secrets, epochs and chunks are not constrained.
 :::theorem "step_totality" (lean := "spqr.v1.chunked.states.init_a_ok, spqr.v1.chunked.states.init_b_ok, spqr.v1.chunked.states.shapeInv_step, spqr.v1.chunked.states.reachable_shapeInv, spqr.v1.chunked.states.send_ok, spqr.v1.chunked.states.recv_ok, spqr.v1.chunked.states.recv_err") (uses := "shape_inv, abs_maps, refines, abstract_braid, code_agrees, seeded_theorem")
 *Shape.* Let $`k` be a byte string with $`|k| + 32 \le \mathit{Usize.max}`, where
 $`\mathit{Usize.max} = 2^{w} - 1` is the largest value of `usize` on a $`w`-bit platform. Then
-`init_a` and `init_b` succeed on $`k`, and their states have the expected shape. If
+`init_a` and `init_b` succeed on $`k`, and their states have the expected shape and refine
+$`\mathit{InitAlice}_P(k)` and $`\mathit{InitBob}_P(k)` for every $`P` that agrees with the code. If
 $`\mathit{ShapeInv}(s)`, then every successful call of `States::send` on $`s`, with a generator
 of any type, and every successful call of `States::recv` on $`s` gives a state with the expected
 shape. Hence, if $`s_0` is the state of `init_a` or `init_b` on $`k` and $`s_0 \to^{*}_{ks} s`,
