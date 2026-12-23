@@ -57,7 +57,7 @@ The authenticator of §2.4 is built from these.
 :::defTitle "code_agrees" "Agreement with the code"
 :::
 
-:::definition "code_agrees" (lean := "spqr.v1.chunked.states.CodePrims, spqr.v1.chunked.states.CodeAgrees") (uses := "primitives")
+:::definition "code_agrees" (lean := "spqr.v1.chunked.states.CodePrims, spqr.v1.chunked.states.CodeAgrees") (uses := "primitives, states")
 A primitive set $`P` *agrees with the code* if
 
 * each primitive returns what the code's function returns, wherever that function succeeds;
@@ -71,10 +71,12 @@ A primitive set $`P` *agrees with the code* if
 * `PROTOCOL_INFO` is `Signal_PQCKA_V1_MLKEM768`, and the check of `ek_vector` is
   `ek_matches_header`;
 * if the code's `generate` returns the keys $`(\mathit{dk}, \mathit{hdr}, \mathit{ek})`, then
-  $`\mathit{KeyGen}(r) = (\mathit{dk}, \mathit{hdr}, \mathit{ek})` for some randomness $`r`;
+  $`\mathit{KeyGen}(r) = (\mathit{bytes}(\mathit{dk}), \mathit{bytes}(\mathit{hdr}), \mathit{bytes}(\mathit{ek}))`
+  for some randomness $`r`;
 * if the code's `encaps1` on a header $`h` returns $`(\mathit{ct}_1, \mathit{es}, \mathit{ss})`,
-  then $`\mathit{Encaps1}(h, r) = (\mathit{es}, \mathit{ct}_1, \mathit{ss})` for some randomness
-  $`r`.
+  then
+  $`\mathit{Encaps1}(\mathit{bytes}(h), r) = (\mathit{bytes}(\mathit{es}), \mathit{bytes}(\mathit{ct}_1), \mathit{bytes}(\mathit{ss}))`
+  for some randomness $`r`.
 :::
 
 :::defTitle "abstract_braid" "Abstract Braid machine"
@@ -133,10 +135,9 @@ the keys, not the messages. For runs of the code, $`s \to^{*}_{ks} s'` denotes $
 :::defTitle "abs_maps" "Abstraction of messages, keys and authenticators"
 :::
 
-:::definition "abs_maps" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.absAuth") (uses := "messages, abstract_braid")
+:::definition "abs_maps" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.absAuth") (uses := "states, messages, abstract_braid")
 For a code epoch $`e`, a 64-bit unsigned integer, $`\mathit{val}(e) \in \mathbb{N}` is its
-value. For a code byte vector or byte slice $`x` (`Vec<u8>` or `&[u8]`), $`\mathit{bytes}(x)`
-is the list of its bytes. Here and below, $`P` is a primitive set whose encoders, decoders and
+value. The map $`\mathit{bytes}` is that of {uses "states"}[]. Here and below, $`P` is a primitive set whose encoders, decoders and
 chunks are those of the code (`CodePrims`). A
 code message is a pair $`(e, p)` of an epoch and a payload, and a code key (`EpochSecret`) is a
 pair $`(e, x)` of an epoch and a secret byte vector. We define

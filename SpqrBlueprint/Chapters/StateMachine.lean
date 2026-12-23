@@ -132,7 +132,8 @@ $`s.\mathtt{uc}.\mathtt{epoch}` is `States.epochOf s`.
 For a decoder $`\mathit{dec}`, $`\mathit{pts}(\mathit{dec})` is its field `pts_needed`: the
 length of the value that $`\mathit{dec}` decodes, in 2-byte points of the erasure code. This
 value has $`2 \cdot \mathit{pts}(\mathit{dec})` bytes. For a byte vector, byte slice or list $`x`, $`|x|` is its
-length.
+length. For a byte vector or byte slice $`x` (`Vec<u8>` or `&[u8]`), $`\mathit{bytes}(x)` is the
+list of its bytes.
 ::::
 
 :::defTitle "messages" "Messages"
