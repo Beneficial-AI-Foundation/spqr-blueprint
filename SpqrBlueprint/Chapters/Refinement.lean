@@ -27,9 +27,9 @@ the code from `init_a` or `init_b`, with any random number generators, is a run 
 $`\mathit{AbstractBraid}_P` that emits the same keys. The theorem does not fix the inputs of that
 run: each `Send` uses some randomness and each `Receive` some message.
 {bpref "seeded_theorem"}[] fixes them, for seeded runs and under a stronger assumption on
-$`P`. In a seeded run, each send of the code gets a buffer $`b` from a
-constant generator. The run of $`\mathit{AbstractBraid}_P` then uses the same $`b` as the
-randomness of `Send`, receives the code's messages under $`\mathit{absMsg}`, and emits the same
+$`P`. In a seeded run, each send of the code gets a buffer $`b` of the length that it asks
+for, empty if it asks for none, through a constant generator. The run of
+$`\mathit{AbstractBraid}_P` then uses the bytes of $`b` as the randomness of `Send`, receives the code's messages under $`\mathit{absMsg}`, and emits the same
 keys. {figRef "refinement"}[] shows a seeded run.
 
 :::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of AbstractBraid_P that the proof of the seeded theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P.")
