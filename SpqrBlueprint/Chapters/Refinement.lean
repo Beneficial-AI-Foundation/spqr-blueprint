@@ -198,10 +198,19 @@ the MAC of the header.
 :::defTitle "main_theorem" "Refinement of runs"
 :::
 
-:::theorem "main_theorem" (lean := "spqr.v1.chunked.states.init_refines, spqr.v1.chunked.states.run_refines") (uses := "code_agrees, abs_maps, refines, abstract_braid")
-Let $`P` be a primitive set that agrees with the code, and let $`k` be a byte string. Let
-$`(s_0, \sigma_0)` be either the state of `init_a` on $`k` and $`\mathit{InitAlice}_P(\mathit{bytes}(k))`, or the
-state of `init_b` on $`k` and $`\mathit{InitBob}_P(\mathit{bytes}(k))`. If $`s_0 \to^{*}_{ks} s`, then
+:::theorem "main_theorem" (lean := "spqr.v1.chunked.states.init_refines, spqr.v1.chunked.states.run_refines") (uses := "code_agrees, abs_maps, refines, abstract_braid, run")
+Let $`P` be a primitive set that agrees with the code.
+
+* If $`\mathit{Refines}(s, \sigma)` and $`s \to^{*}_{ks} s'`, then
+  $`\sigma \Rightarrow^{*}_{\overline{ks}} \sigma'` for some $`\sigma'` with
+  $`\mathit{Refines}(s', \sigma')`.
+* For a byte string $`k`, the state of `init_a` on $`k` refines
+  $`\mathit{InitAlice}_P(\mathit{bytes}(k))`, and the state of `init_b` on $`k` refines
+  $`\mathit{InitBob}_P(\mathit{bytes}(k))`.
+
+Hence, let $`s_0` be the state of `init_a` or `init_b` on $`k`, and let $`\sigma_0` be
+$`\mathit{InitAlice}_P(\mathit{bytes}(k))` or $`\mathit{InitBob}_P(\mathit{bytes}(k))`,
+respectively. If $`s_0 \to^{*}_{ks} s`, then
 $`\sigma_0 \Rightarrow^{*}_{\overline{ks}} \sigma` for some $`\sigma` with
 $`\mathit{Refines}(s, \sigma)`.
 :::
