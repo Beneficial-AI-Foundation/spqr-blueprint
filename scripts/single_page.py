@@ -338,7 +338,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPQR state properties</title>
 <style>
-body {{ font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+body {{ font-family: "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
   color: #1d1d1f; line-height: 1.55; margin: 0; background: #fff; }}
 main {{ max-width: 62em; margin: 0 auto; padding: 1.5em 1.2em 4em; }}
 h1 {{ font-size: 1.9em; margin-bottom: .2em; }}

@@ -1,15 +1,15 @@
 /-!
 # Site style
 
-CSS and JavaScript added to every page. The collapsible table of contents and the look of the
-"Lean" pill come from the secure-messaging blueprint (`SecureMessagingDocs/Visuals/Style.lean`
+CSS and JavaScript added to every page. The collapsible table of contents, the upright theorem
+statements and the look of the "Lean" pill come from the secure-messaging blueprint (`SecureMessagingDocs/Visuals/Style.lean`
 in Beneficial-AI-Foundation/secure-messaging).
 -/
 
 namespace SpqrBlueprint
 
-/-- Wider text column, the green frame of the main theorem, the collapsible table of contents
-and the "Lean" pill. -/
+/-- Wider text column, the green frame of the main theorem, upright theorem statements, the
+collapsible table of contents and the "Lean" pill. -/
 def styleCss : String := r#"
 :root { --verso-content-max-width: 60rem; }
 
@@ -18,6 +18,21 @@ def styleCss : String := r#"
   border: 2px solid #1e6b3a !important;
   border-left-width: 8px !important;
   background: #f1f8f2 !important;
+}
+
+/* Theorem statements upright and without a left bar, as definitions, as in the
+   secure-messaging blueprint. */
+.bp_kind_theorem_content,
+div.theorem_thmcontent,
+html[data-bp-style="blueprint"] .bp_kind_theorem_content,
+html[data-bp-style="blueprint"] div.theorem_thmcontent,
+html[data-bp-style="modern"] .bp_kind_theorem_content,
+html[data-bp-style="modern"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="bold"] .bp_kind_theorem_content,
+html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+  font-style: normal !important;
 }
 
 /* VersoBlueprint adds a style switcher. This file picks the look, so hide it. */
