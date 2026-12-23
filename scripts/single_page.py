@@ -101,6 +101,7 @@ def parse_chapter(name):
 
 
 def math(src):
+    src = src.replace(r"\_", "\x08")  # an escaped underscore is not a subscript
     src = re.sub(r"\\mathit\{([^}]*)\}", r"\1", src)
     src = src.replace(r"\mathbb{N}", "ℕ").replace(r"\delta", "δ").replace(r"\rho", "ρ")
     src = src.replace(r"\dots", "…").replace(r"\ldots", "…").replace(r"\neq", "≠").replace(r"\in ", "∈ ")
@@ -115,7 +116,8 @@ def math(src):
     out = (html.escape(out).replace("\x00", "<sub>").replace("\x01", "</sub>")
            .replace("\x02", "<sup>").replace("\x03", "</sup>")
            .replace("\x04", "<code>").replace("\x05", "</code>")
-           .replace("\x06", '<span class="bar">').replace("\x07", "</span>"))
+           .replace("\x06", '<span class="bar">').replace("\x07", "</span>")
+           .replace("\x08", "_"))
     return f'<span class="math">{out}</span>'
 
 

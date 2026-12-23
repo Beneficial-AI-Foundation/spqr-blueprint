@@ -109,14 +109,24 @@ code message, and let $`k = (e, x)` be a code key with epoch $`e` and secret $`x
 * $`\overline{[k_1, \dots, k_n]} = [\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]` for a
   list of code keys.
 
-A code state $`s` *refines* a state $`\sigma` of $`\mathit{AbstractBraid}_P`, written
-$`\mathit{Refines}(s, \sigma)`, if
+For a code state $`s`, $`s.f` denotes the field $`f` of its data, including the fields of its
+unchunked state and its authenticator. $`\mathit{pts}(D)` is the number of points that a decoder
+$`D` needs, and $`|x|` is the length of a byte string $`x`. A code state $`s` *refines* a state
+$`\sigma` of $`\mathit{AbstractBraid}_P`, written $`\mathit{Refines}(s, \sigma)`, if
 
-* $`s` and $`\sigma` have the same control state, epoch, authenticator, byte values, encoders
-  and decoders, except that the header of $`\sigma` in `KeysSampled` and
-  `EkReceivedCt1Sampled` is arbitrary, because the code does not store it there;
-* the decoders of $`s` for `ct1`, `ct2` and the header need 480, 80 and 48 points, a received
-  `ct1` has 960 bytes, and the MAC key in `NoHeaderReceived` has 32 bytes.
+* $`\mathit{name}(s) = \mathit{name}(\sigma)`, $`\mathit{epochOf}(s) = \sigma.\mathit{epoch}`
+  ({uses "epoch_of"}[]) and $`\sigma.\mathit{auth} = (s.\mathtt{root\_key}, s.\mathtt{mac\_key})`;
+* $`\sigma.x = s.x` for each byte value $`x` among `dk`, `ek`, `hdr`, `ct1` and `es` that
+  $`\sigma` stores, except $`\sigma.\mathtt{hdr}` in `KeysSampled` and `EkReceivedCt1Sampled`,
+  which is arbitrary because the code does not store it there;
+* each encoder and decoder of $`\sigma` is the field of $`s` for the same data: `sending_hdr`,
+  `sending_ek`, `sending_ct1`, `sending_ct2`, `receiving_hdr`, `receiving_ek`, `receiving_ct1` or
+  `receiving_ct2`;
+* $`\mathit{pts}(s.\mathtt{receiving\_ct1}) = 480` in `HeaderSent`,
+  $`\mathit{pts}(s.\mathtt{receiving\_ct2}) = 80` in `EkSentCt1Received`,
+  $`|s.\mathtt{ct1}| = 960` in `Ct1Received` and `EkSentCt1Received`, and
+  $`\mathit{pts}(s.\mathtt{receiving\_hdr}) = 48` and $`|s.\mathtt{mac\_key}| = 32` in
+  `NoHeaderReceived`.
 
 The sizes are those that the code builds
 ([`send_ek.rs`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/send_ek.rs#L87),
