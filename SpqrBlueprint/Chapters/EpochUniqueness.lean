@@ -68,8 +68,7 @@ with these two rules:
 :::
 
 :::definition "key_floor" (lean := "spqr.v1.chunked.states.keyFloor") (uses := "states, epoch_of")
-Let
-$$`\small C_{+} = \{\mathtt{Ct1Sampled}, \mathtt{EkReceivedCt1Sampled}, \mathtt{Ct1Acknowledged}, \mathtt{Ct2Sampled}\} \subseteq C.`
+Let $`C_{+} = \{\mathtt{Ct1Sampled},\allowbreak \mathtt{EkReceivedCt1Sampled},\allowbreak \mathtt{Ct1Acknowledged},\allowbreak \mathtt{Ct2Sampled}\} \subseteq C`.
 For a state $`s = (c, d)`, we define $`\mathit{keyFloor}(s) \in \mathbb{N}` by
 $$`\mathit{keyFloor}(s) = \begin{cases} \mathit{epochOf}(s) + 1 & \text{if } c \in C_{+}, \\ \mathit{epochOf}(s) & \text{otherwise.} \end{cases}`
 Here $`\mathit{epochOf}(s)` is read as its value in $`\mathbb{N}`, so the sum does not overflow.
