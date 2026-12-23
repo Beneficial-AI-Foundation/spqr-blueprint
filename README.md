@@ -23,7 +23,8 @@ All results are proved in Lean, with no `sorry`, at SPQR commit `42bcd44`.
    carry the same epoch.
 4. A message from an earlier epoch leaves the state unchanged. A message from a later epoch gives
    an error, where the spec ignores it. The exception is the move to the next epoch, (13). Take a message from the current epoch, and a call that
-   does not panic. Then the control state and the key follow §2.5, with two departures.
+   does not panic. Then the next control state, and whether the call emits a key, follow §2.5,
+   with two departures.
 5. A message survives the trip to bytes and back, except a message with epoch 0 or with the
    payload `Ct1Ack(false)`. The code does not send these, unless an
    epoch overflows. Different byte strings can parse to
@@ -39,8 +40,8 @@ results follow the code. These decisions are provisional until Signal rules on t
   checks and an epoch overflows, the results do not apply.
 * The refinement covers successful calls of one party. It does not show that the two parties
   get the same keys.
-* The primitives are opaque to the proofs. Nothing shows that a step that emits a key can
-  succeed, or that the primitives form a correct KEM.
+* The refinement takes the primitives as a parameter that agrees with the code. Nothing shows
+  that the primitives form a correct KEM.
 * The proofs assume an axiom for the HKDF of the code and a contract for the HMAC of libcrux.
 * The library saves a state as a protobuf message, then as bytes. A result covers the first
   step, but no result covers the second.

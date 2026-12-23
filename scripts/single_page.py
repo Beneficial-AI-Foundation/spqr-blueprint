@@ -389,8 +389,9 @@ because the theorems here cover them.</p>
 lists the departures. Chapters 3 to 6 each show a property in a picture and list the Lean
 statements. Open "Lean" under
 a statement to see it. The fifth chapter is about how a message is written as bytes and read
-back. The last chapter shows that every successful call of the code is a step of a Lean model of
-the state machine of §2.5. On the states that the code reaches, it also shows the other direction,
+back. The last chapter shows that, with primitives that agree with the code, every finite
+sequence of successful calls of the code from <code>init_a</code> or <code>init_b</code> is a run
+of a Lean model of the state machine of §2.5 and §2.6. On the states that the code reaches, it also shows the other direction,
 under conditions that it states: where the model takes a step, the code succeeds, and where the
 model rejects a message, the code returns an error.</p>
 <nav><ol>{"".join(toc)}</ol></nav>
