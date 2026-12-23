@@ -115,6 +115,8 @@ def math(src):
     src = src.replace(r"\le ", "≤ ").replace(r"\ge ", "≥ ").replace(r"\sigma", "σ")
     src = src.replace(r"\mapsto", "↦").replace(r"\lfloor ", "⌊").replace(r" \rfloor", "⌋")
     src = src.replace(r"\Rightarrow", "⇒").replace(r"\to", "→")
+    src = re.sub(r"\\(begin|end)\{aligned\}", "", src).replace("&", "").replace("\\\\", " ")
+    src = src.replace(r"\subseteq", "⊆").replace(r"\{", "{").replace(r"\}", "}")
     src = re.sub(r"\\overline\{([^}]*)\}", "\x06\\1\x07", src)
     src = re.sub(r"\\mathtt\{([^}]*)\}", lambda m: "\x04" + m.group(1).replace("\\ ", " ") + "\x05", src)
     src = re.sub(r"\^\{([^}]*)\}", "\x02\\1\x03", src)
