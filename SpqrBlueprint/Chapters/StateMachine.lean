@@ -40,9 +40,18 @@ receive call has a message as input and can output a key. The numbered arrows ar
 transitions of the spec, which change the control state. Fig. 1 draws only these. The self-loops
 keep the control state, and they send a message or put a chunk into a decoder. The left half,
 `send_ek`, is the side that makes the key pair and sends the encapsulation key. The right half,
-`send_ct`, is the side that encapsulates and sends the ciphertext. See also
-[`MLKEMBraid.State`](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/ML-KEM-Braid/#bp-lean-code-Informal-002ELeanCodePreview-002EMLKEMBraid-002EState)
-in the secure-messaging blueprint, a Lean model of the same eleven control states.
+`send_ct`, is the side that encapsulates and sends the ciphertext.
+
+The secure-messaging blueprint has Lean models of the same eleven control states:
+[`Braid.State`](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/ML-KEM-Braid/#Braid___State)
+for the spec and
+[`SPQR.Chunked.PartyState`](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/SPQR/#SPQR___Chunked___PartyState)
+for a model of the code. No theorem connects either model to the code. Its
+[message diagram](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/ML-KEM-Braid/#braid-exchange-chart)
+shows one epoch for both parties side by side: the data that each state holds, the messages
+between the parties, and where `KEM.KeyGen`, `KEM.Encaps1`, `KEM.Encaps2` and `KEM.Decaps` run.
+It numbers the states 1 to 10, not the transitions. These pages use the transition numbers of
+§2.5.
 
 :::svgDiagram "overview.svg" (wide := true) (label := "state-machine") (caption := "The state machine of one party, after Fig. 1 of ML-KEM Braid §2.5, with the self-loops added.")
 :::
@@ -75,7 +84,7 @@ The arrows show the following:
   self-loop, the chunk goes into the decoder and does not complete it.
 * `VfyHdr` and `VfyCt` mean that the MAC on the header or on the ciphertext verifies (§2.4).
   See also
-  [`RatchetedAuthenticator`](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/ML-KEM-Braid/#RatchetedAuthenticator)
+  [`RatchetedAuthenticator`](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/Ratcheted-Authenticator/#RatchetedAuthenticator)
   in the secure-messaging blueprint.
   "hek matches" means that the SHA3-256 hash of `ek_seed` and the received `ek_vector` equals
   `hek`, the hash that the header carries.
@@ -144,7 +153,9 @@ A message is a pair $`m = (e, p)` of an epoch $`e`, a 64-bit unsigned integer, a
 $`p`. We write $`m.\mathit{epoch} = e` and $`m.\mathit{payload} = p`.
 This is the type [`Message`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L41-L44). A payload is a value of the type
 [`MessagePayload`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L31-L39), which has seven variants. A chunk below is a
-16-bit index and 32 bytes of data.
+16-bit index and 32 bytes of data. The header with its MAC has 96 bytes, `ek_vector` has 1152
+bytes, `ct1` has 960 bytes, and `ct2` with its MAC has 160 bytes. So a receiver needs at least
+3, 36, 30 and 5 chunks to decode them.
 
 * `None` holds nothing.
 * `Hdr(c)`: $`c` is a chunk of the header with its MAC.

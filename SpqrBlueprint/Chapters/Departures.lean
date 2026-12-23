@@ -73,4 +73,6 @@ on these pages covers the receiving epoch.
 
 The secure-messaging blueprint found `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`
 independently. Its file [`Correspondence.lean`](https://github.com/beneficial-ai-foundation/secure-messaging/blob/4831a16a92bf37f472c71c900cdeadc811e50c66/SecureMessaging/SCKA/SPQR/Correspondence.lean) compares its Lean model of §2.5 with a hand-written Lean model of
-the code at a revision whose `states.rs` differs from `dd8e6b9` only in one log message.
+the code at a revision whose `states.rs` differs from `dd8e6b9` only in one log message. Its
+[SPQR page](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/SPQR/)
+gives the pseudocode of that model and marks in pink where it differs from its model of §2.5.
