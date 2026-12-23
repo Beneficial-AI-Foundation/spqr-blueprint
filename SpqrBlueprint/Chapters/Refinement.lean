@@ -98,12 +98,12 @@ A primitive set $`P` *agrees with the code* if
 :::
 
 :::definition "refines" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.Refines") (uses := "states, messages, abstract_braid")
-A code epoch, a 64-bit unsigned integer, is read as its value in $`\mathbb{N}`. Let $`(e, p)` be a
-code message, and let $`k = (e, x)` be a code key with epoch $`e` and secret $`x`. Then
+A code epoch, a 64-bit unsigned integer, is read as its value in $`\mathbb{N}`. A code message is a
+pair $`(e, p)` of an epoch and a payload, and a code key is a pair $`(e, x)` of an epoch and a
+secret. We define
 
 * $$`\mathit{absMsg}(e, p) = \begin{cases} (e, \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (e, \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (e, p) & \text{otherwise;} \end{cases}`
-* $`\mathit{absKey}(k) = (e, x)`, $`\mathit{absKey}(\mathit{none}) = \mathit{none}` and
-  $`\mathit{absKey}(\mathit{some}(k)) = \mathit{some}(\mathit{absKey}(k))`;
+* $$`\mathit{absKey}(k) = \begin{cases} (e, x) & \text{if } k = (e, x) \text{ is a code key,} \\ \mathit{none} & \text{if } k = \mathit{none}, \\ \mathit{some}(\mathit{absKey}(k')) & \text{if } k = \mathit{some}(k'); \end{cases}`
 * $`\overline{[k_1, \dots, k_n]} = [\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]` for a
   list of code keys.
 
