@@ -121,6 +121,34 @@ def math(src):
     return f'<span class="math">{out}</span>'
 
 
+def display_math(src):
+    """Display math. A `cases` environment becomes a table with a brace."""
+    m = re.fullmatch(r"\s*(.*?)\\begin\{cases\}(.*)\\end\{cases\}\s*", src, re.S)
+    if not m:
+        return f'<div class="dmath">{math(src)}</div>'
+    rows = []
+    for row in re.split(r"\\\\", m.group(2)):
+        cells = [c.strip() for c in row.split("&")]
+        tds = "".join(
+            f"<td>{inline_text(c)}</td>" for c in cells)
+        rows.append(f"<tr>{tds}</tr>")
+    return (f'<div class="dmath">{math(m.group(1))}<span class="brace">{{</span>'
+            f'<table class="cases">{"".join(rows)}</table></div>')
+
+
+def inline_text(src):
+    """A cell of `cases`: math with `\\text{...}` parts as plain text."""
+    out, pos = [], 0
+    for m in re.finditer(r"\\text\{([^}]*)\}", src):
+        if src[pos:m.start()].strip():
+            out.append(math(src[pos:m.start()].strip()))
+        out.append(html.escape(m.group(1)))
+        pos = m.end()
+    if src[pos:].strip():
+        out.append(math(src[pos:].strip()))
+    return " ".join(out)
+
+
 def paragraphs(text, nodes):
     """The HTML of a node body: paragraphs and lists, separated by blank lines."""
     out = []
@@ -136,7 +164,8 @@ def paragraphs(text, nodes):
 
 def inline(text, nodes):
     out, pos = [], 0
-    pattern = re.compile(r'\[(?P<ltext>[^\]]*)\]\((?P<url>https?://[^)\s]*)\)|\$`(?P<math>[^`]*)`'
+    pattern = re.compile(r'\[(?P<ltext>[^\]]*)\]\((?P<url>https?://[^)\s]*)\)|\$\$`(?P<dmath>[^`]*)`'
+                         r'|\$`(?P<math>[^`]*)`'
                          r'|`(?P<code>[^`]*)`'
                          r'|\{(?:uses|bpref) "(?P<node>[^"]*)"\}\[(?P<ntext>[^\]]*)\]'
                          r'|\{figRef "(?P<fig>[^"]*)"\}\[\]'
@@ -146,6 +175,8 @@ def inline(text, nodes):
         g = m.groupdict()
         if g["url"] is not None:
             out.append(f'<a href="{html.escape(g["url"])}">{inline(g["ltext"], nodes)}</a>')
+        elif g["dmath"] is not None:
+            out.append(display_math(g["dmath"]))
         elif g["math"] is not None:
             out.append(math(g["math"]))
         elif g["code"] is not None:
@@ -351,6 +382,9 @@ code {{ background: #f3f3f3; padding: .05em .3em; border-radius: 3px; }}
 pre {{ background: #f7f7f7; border: 1px solid #e5e5e5; border-radius: 6px; padding: .8em;
   overflow-x: auto; white-space: pre; line-height: 1.4; }}
 .math {{ font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 1.08em; }}
+.dmath {{ display: flex; align-items: center; justify-content: center; margin: .5em 0; }}
+.dmath .brace {{ font-size: 3.2em; font-weight: 200; line-height: 1; margin: 0 .1em; }}
+.cases td {{ padding: 0 .6em 0 0; }}
 .note {{ color: #555; font-size: .92em; background: #f6f8fa; border-left: 3px solid #9fb3d1;
   padding: .6em .9em; }}
 nav ol {{ list-style: none; padding-left: .4em; }}

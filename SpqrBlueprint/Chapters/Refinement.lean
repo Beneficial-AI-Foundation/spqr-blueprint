@@ -101,9 +101,8 @@ A primitive set $`P` *agrees with the code* if
 A code epoch, a 64-bit unsigned integer, is read as its value in $`\mathbb{N}`. Let $`(e, p)` be a
 code message, and let $`k = (e, x)` be a code key with epoch $`e` and secret $`x`. Then
 
-* $`\mathit{absMsg}(e, p) = (e, p')`, where $`p' = \mathtt{Ct1Ack}` if
-  $`p = \mathtt{Ct1Ack}(\mathit{true})`, $`p' = \mathtt{None}` if
-  $`p = \mathtt{Ct1Ack}(\mathit{false})`, and $`p' = p` otherwise;
+* $`\mathit{absMsg}(e, p) = (e, p')`, where
+  $$`p' = \begin{cases} \mathtt{Ct1Ack} & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ \mathtt{None} & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ p & \text{otherwise;} \end{cases}`
 * $`\mathit{absKey}(k) = (e, x)`, $`\mathit{absKey}(\mathit{none}) = \mathit{none}` and
   $`\mathit{absKey}(\mathit{some}(k)) = \mathit{some}(\mathit{absKey}(k))`;
 * $`\overline{[k_1, \dots, k_n]} = [\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]` for a
