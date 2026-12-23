@@ -50,9 +50,11 @@ succeeds, it emits its key.
 :::definition "run" (lean := "spqr.v1.chunked.states.Step, spqr.v1.chunked.states.Run")
 A key $`k` is a value of the type `EpochSecret` and carries an epoch $`\mathit{epoch}(k)`, a
 64-bit unsigned integer. For states $`s` and $`s'` ({uses "states"}[]) and an optional key
-$`k`, $`\mathit{Step}(s, s', k)` holds if $`\mathit{send}(s, \rho) = (\mathit{Ok}(m, s', k), \rho')` for
-some random number generators $`\rho` and $`\rho'` and some message $`m`, or $`\mathit{recv}(s, m) = \mathit{Ok}(s', k)`
-for some message $`m` ({uses "calls"}[]).
+$`k`, $`\mathit{Step}(s, s', k)` holds if one of these holds ({uses "calls"}[]):
+
+* $`\mathit{send}(s, \rho) = (\mathit{Ok}(m, s', k), \rho')` for some random number generators
+  $`\rho` and $`\rho'` and some message $`m`.
+* $`\mathit{recv}(s, m) = \mathit{Ok}(s', k)` for some message $`m`.
 
 $`\mathit{Run}(s, s', \mathit{ks})`, for a list $`\mathit{ks}` of keys, is the smallest relation
 with these two rules:
