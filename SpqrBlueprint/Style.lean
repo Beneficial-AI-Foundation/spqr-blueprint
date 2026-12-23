@@ -20,16 +20,40 @@ def styleCss : String := r#"
   background: #f1f8f2 !important;
 }
 
-/* Theorem statements upright and without a left bar, as definitions, as in the
-   secure-messaging blueprint. */
+/* Statements of theorems, lemmas, propositions and corollaries upright and without a left bar,
+   as definitions, as in the secure-messaging blueprint. */
 .bp_kind_theorem_content,
 div.theorem_thmcontent,
+.bp_kind_lemma_content,
+div.lemma_thmcontent,
+.bp_kind_proposition_content,
+div.proposition_thmcontent,
+.bp_kind_corollary_content,
+div.corollary_thmcontent,
 html[data-bp-style="blueprint"] .bp_kind_theorem_content,
-html[data-bp-style="blueprint"] div.theorem_thmcontent,
+html[data-bp-style="blueprint"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="blueprint"] .bp_kind_lemma_content,
+html[data-bp-style="blueprint"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="blueprint"] .bp_kind_proposition_content,
+html[data-bp-style="blueprint"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="blueprint"] .bp_kind_corollary_content,
+html[data-bp-style="blueprint"] .bp_wrapper div.corollary_thmcontent,
 html[data-bp-style="modern"] .bp_kind_theorem_content,
 html[data-bp-style="modern"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="modern"] .bp_kind_lemma_content,
+html[data-bp-style="modern"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="modern"] .bp_kind_proposition_content,
+html[data-bp-style="modern"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="modern"] .bp_kind_corollary_content,
+html[data-bp-style="modern"] .bp_wrapper div.corollary_thmcontent,
 html[data-bp-style="bold"] .bp_kind_theorem_content,
-html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent {
+html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="bold"] .bp_kind_lemma_content,
+html[data-bp-style="bold"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="bold"] .bp_kind_proposition_content,
+html[data-bp-style="bold"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="bold"] .bp_kind_corollary_content,
+html[data-bp-style="bold"] .bp_wrapper div.corollary_thmcontent {
   border-left: 0 !important;
   padding-left: 0 !important;
   font-style: normal !important;
