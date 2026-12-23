@@ -66,6 +66,13 @@ def parse_chapter(name):
         if not line.strip():
             i += 1
             continue
+        if line.strip() == ":::leanSources":
+            # The Lean source text for the site's pills. This page reads SPQR itself.
+            i += 1
+            while lines[i].strip() != ":::":
+                i += 1
+            i += 1
+            continue
         m = re.match(r':::(\w+) "([^"]*)"(.*)$', line)
         if m:
             kind, arg, opts = m.groups()

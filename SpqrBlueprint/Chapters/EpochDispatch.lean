@@ -2,6 +2,7 @@ import Verso
 import VersoManual
 import VersoBlueprint
 import SpqrBlueprint.Diagram
+import SpqrBlueprint.LeanSource
 import Spqr.Specs.Braid.StateMachine.EpochDispatch
 
 open Verso.Genre
@@ -163,4 +164,7 @@ that $`\mathit{recv}(s, m)` does not panic. Then:
   is true exactly when the call emits a key ($`k \neq \mathit{none}`).
 * If $`\mathit{recv}(s, m) = \mathit{Err}(e)` for some $`e`, then
   $`\mathit{specRecvEq}(s, m.\mathit{payload}) = \mathit{none}`.
+:::
+
+:::leanSources
 :::

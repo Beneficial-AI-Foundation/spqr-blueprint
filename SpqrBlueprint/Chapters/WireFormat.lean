@@ -2,6 +2,7 @@ import Verso
 import VersoManual
 import VersoBlueprint
 import SpqrBlueprint.Diagram
+import SpqrBlueprint.LeanSource
 import Spqr.Specs.V1.Chunked.States.Serialize.Message.Roundtrip
 import Spqr.Specs.V1.Chunked.States.Serialize.Message.NotInjective
 
@@ -156,4 +157,7 @@ state $`\sigma`:
 
 * $`\mathit{recvBytes}(\sigma, b_1) = \mathit{recvBytes}(\sigma, b_2)`.
 * $`\mathit{recvBytes}(\sigma, b_1) = \mathit{recvBytes}(\sigma, b_3)`.
+:::
+
+:::leanSources
 :::

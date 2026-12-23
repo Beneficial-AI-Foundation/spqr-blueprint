@@ -2,6 +2,7 @@ import Verso
 import VersoManual
 import VersoBlueprint
 import SpqrBlueprint.Diagram
+import SpqrBlueprint.LeanSource
 import Spqr.Specs.Braid.Scka.EpochUniqueness
 
 open Verso.Genre
@@ -86,4 +87,7 @@ Epochs are compared as natural numbers, so the sums do not overflow.
 Let $`s` and $`s'` be states and $`k_1, \dots, k_n` keys. If
 $`\mathit{Run}(s, s', [k_1, \dots, k_n])`, then no two of these keys carry the same epoch:
 $`\mathit{epoch}(k_i) \neq \mathit{epoch}(k_j)` for all $`i \neq j`.
+:::
+
+:::leanSources
 :::

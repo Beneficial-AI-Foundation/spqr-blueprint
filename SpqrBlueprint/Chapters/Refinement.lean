@@ -2,6 +2,7 @@ import Verso
 import VersoManual
 import VersoBlueprint
 import SpqrBlueprint.Diagram
+import SpqrBlueprint.LeanSource
 import Spqr.Specs.Braid.StateMachine.Refinement
 import Spqr.Specs.Braid.StateMachine.SeededRun
 import Spqr.Specs.Braid.StateMachine.ShapeInvariant
@@ -316,3 +317,6 @@ Then `decaps` on `keys.dk`, $`ct_1` and $`ct_2` returns $`ss`.
 * {bpref "step_totality"}[] takes a parsed message, not the bytes that `spqr::recv` reads.
 * {bpref "pb_roundtrip"}[] does not cover the encoding of the state with prost and
   `decode_state`, nor a `V1State` that does not come from a state with the expected shape.
+
+:::leanSources
+:::

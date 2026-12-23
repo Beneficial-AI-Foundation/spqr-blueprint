@@ -137,9 +137,31 @@ html.toc-collapsed .toc-toggle-btn .toc-toggle-arrow-show { display: inline; }
 .lean-pill-panel > details.bp_code_panel[open] > :not(summary) {
   margin-top: 0.45rem;
 }
-/* The panel shows the Lean code only: the node's text explains it. */
-.lean-pill-panel .docstring {
+/* The panel shows the Lean code only: the node's text explains it. `styleJs` replaces the
+   rendered declarations by their source text from `:::leanSources`. */
+.lean-pill-panel .docstring,
+.spqr-lean-sources {
   display: none;
+}
+code.spqr-lean-source {
+  display: block;
+  margin: 0 0 0.6rem;
+  padding: 0.95rem 1.15rem;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #000;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+code.spqr-lean-source .keyword {
+  color: #cf222e;
+}
+code.spqr-lean-source .comment {
+  color: #6a737d;
 }
 .lean-anchor-head {
   display: flex;
@@ -250,6 +272,33 @@ def styleJs : String := r#"
     });
     host.insertBefore(btn, host.firstChild);
   }
+  // Light highlighting of Lean source: keywords and comments.
+  var LEAN_KEYWORDS = new Set(["def", "theorem", "lemma", "structure", "inductive", "class",
+    "instance", "abbrev", "where", "fun", "match", "with", "let", "if", "then", "else", "do",
+    "by", "have", "show", "from", "in", "noncomputable", "private", "protected", "partial",
+    "deriving", "open", "mutual", "return", "for", "unless", "extends", "at", "λ"]);
+  function escapeHtml(t) {
+    return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function highlightLean(text) {
+    var re = /(\/-[\s\S]*?-\/)|(--[^\n]*)|("(?:[^"\\]|\\.)*")|([A-Za-z_\u0370-\u03ff][\w'!?\u0370-\u03ff\u2080-\u209c.]*)/g;
+    var out = "";
+    var last = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      out += escapeHtml(text.slice(last, m.index));
+      var tok = escapeHtml(m[0]);
+      if (m[1] || m[2]) {
+        out += '<span class="comment">' + tok + "</span>";
+      } else if (m[4] && LEAN_KEYWORDS.has(m[0])) {
+        out += '<span class="keyword">' + tok + "</span>";
+      } else {
+        out += tok;
+      }
+      last = re.lastIndex;
+    }
+    return out + escapeHtml(text.slice(last));
+  }
   // A node's Lean panel follows the node. Move it into the node, below the statement, hide its header,
   // and put a "Lean" pill in front of the declaration names. Each name links to its source.
   function installLeanPills() {
@@ -286,6 +335,28 @@ def styleJs : String := r#"
       head.appendChild(btn);
       head.appendChild(caption);
       wrap.insertBefore(head, details);
+      // Show the source text of each declaration instead of its rendered signature, if
+      // `:::leanSources` gave the text of all of them.
+      var decls = details.querySelectorAll(".declaration[data-decl]");
+      var codes = [];
+      decls.forEach(function (decl) {
+        var src = document.querySelector('.spqr-lean-sources pre[data-decl="' +
+          CSS.escape(decl.getAttribute("data-decl")) + '"]');
+        if (!src) return;
+        var code = document.createElement("code");
+        code.className = "spqr-lean-source";
+        code.innerHTML = highlightLean(src.textContent);
+        codes.push(code);
+      });
+      if (codes.length > 0 && codes.length === decls.length) {
+        Array.prototype.slice.call(details.children).forEach(function (c) {
+          if (c.tagName !== "SUMMARY") c.style.display = "none";
+        });
+        var body = document.createElement("div");
+        body.className = "spqr-lean-code";
+        codes.forEach(function (c) { body.appendChild(c); });
+        details.appendChild(body);
+      }
       btn.addEventListener("click", function () {
         details.open = !details.open;
       });

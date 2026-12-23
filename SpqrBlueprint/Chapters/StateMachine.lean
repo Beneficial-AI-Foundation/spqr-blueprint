@@ -2,6 +2,7 @@ import Verso
 import VersoManual
 import VersoBlueprint
 import SpqrBlueprint.Diagram
+import SpqrBlueprint.LeanSource
 import SrcTranslated.Types
 import Spqr.Specs.Braid.StateMachine.EpochDispatch
 
@@ -137,4 +138,7 @@ after the call.
 For every $`c \in C`, the data $`d \in D_c` contains a state `uc` of the unchunked layer
 (`src/v1/unchunked/`), and `uc` has a field `epoch`, a 64-bit unsigned integer. For a state
 $`s = (c, d)` ({uses "states"}[]), $`\mathit{epochOf}(s) = d.\mathtt{uc}.\mathtt{epoch}`.
+:::
+
+:::leanSources
 :::
