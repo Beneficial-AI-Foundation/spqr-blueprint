@@ -20,12 +20,14 @@ open SpqrBlueprint
 {bpref "recv_of_eq_refines"}[] compares `States::recv` with §2.5 only on the name of the next
 state, the presence of a key, and failure. This chapter compares `States::send` and `States::recv` with §2.5 and §2.6 on the
 whole party state. For a {bpref "primitives"}[primitive set] $`P`, $`\mathit{AbstractBraid}_P`
-is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The main
-result, {bpref "main_theorem"}[], states that if $`P` {bpref "code_agrees"}[agrees with the code],
-then every finite sequence of successful calls of the code from `init_a` or `init_b` is a run
-of $`\mathit{AbstractBraid}_P` that emits the same keys. The theorem does not fix the inputs of that run: each `Send` uses some
-randomness and each `Receive` some message. {bpref "seeded_theorem"}[] fixes them, under a
-stronger assumption on $`P`. In a seeded run, each send of the code gets a buffer $`b` from a
+is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The chapter
+has two main results. {bpref "main_theorem"}[] states that if $`P`
+{bpref "code_agrees"}[agrees with the code], then every finite sequence of successful calls of
+the code from `init_a` or `init_b`, with any random number generators, is a run of
+$`\mathit{AbstractBraid}_P` that emits the same keys. The theorem does not fix the inputs of that
+run: each `Send` uses some randomness and each `Receive` some message.
+{bpref "seeded_theorem"}[] fixes them, for seeded runs and under a stronger assumption on
+$`P`. In a seeded run, each send of the code gets a buffer $`b` from a
 constant generator. The run of $`\mathit{AbstractBraid}_P` then uses the same $`b` as the
 randomness of `Send`, receives the code's messages under $`\mathit{absMsg}`, and emits the same
 keys. {figRef "refinement"}[] shows a seeded run.
@@ -52,42 +54,6 @@ A *primitive set* $`P` consists of
 The authenticator of §2.4 is built from these.
 :::
 
-:::defTitle "abstract_braid" "Abstract Braid machine"
-:::
-
-:::definition "abstract_braid" (lean := "BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "primitives")
-Adapted from ML-KEM Braid §2.3, §2.5 and §2.6.
-
-Let $`P` be a primitive set. The *abstract Braid machine* $`\mathit{AbstractBraid}_P` is the
-state machine of §2.5 and §2.6 over $`P`, changed to follow the code at three
-{ref "departures"}[departures]: `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`.
-
-*States.* A state $`\sigma` has one of the eleven control states of {uses "states"}[], an epoch
-in $`\mathbb{N}`, and the other values that §2.5 stores in it. Where §2.5 stores `ek_seed` and `hek`, or only `ek_seed` as in
-`EkReceivedCt1Sampled`, $`\sigma` stores the header `ek_seed ‖ hek`. `Encaps2` takes the header,
-as in §1.2.
-
-*Messages.* A message has the payload types of {uses "messages"}[], with the chunks of $`P`,
-but its epoch is in $`\mathbb{N}` and `Ct1Ack` carries no flag.
-
-*Initial states.* $`\mathit{InitAlice}_P(k)` is `KeysUnsampled` and $`\mathit{InitBob}_P(k)` is
-`NoHeaderReceived`, both at epoch 1, with the authenticator initialized from the shared key $`k`.
-$`\mathit{InitBob}_P(k)` also holds the decoder `Decoder.new` of the size of the header plus
-`MAC_SIZE`.
-
-*Steps.* A step from $`\sigma` to $`\sigma'` with an optional key $`k` is either
-$`\mathit{Send}_P(\sigma, r) = (\sigma', m, k)` for some randomness $`r` and message $`m`, or
-$`\mathit{Receive}_P(\sigma, m) = \mathit{some}(\sigma', k)` for some message $`m`. `KeyGen`
-uses $`r` in transition (1) and `Encaps1` in transition (7). $`\mathit{Receive}_P` returns
-$`\mathit{none}` on a failed `VfyHdr` or `VfyCt`, a failed check of `ek_vector`, or a message
-from a later epoch other than the next epoch in `Ct2Sampled`. Neither function returns
-`sending_epoch` or `receiving_epoch`.
-
-*Runs.* $`\sigma \Rightarrow^{*}_{ks} \sigma'` denotes a finite sequence of steps from $`\sigma`
-to $`\sigma'` whose keys, in order, are $`ks`. A run records the keys, not the messages. For
-runs of the code, $`s \to^{*}_{ks} s'` denotes $`\mathit{Run}(s, s', ks)` ({uses "run"}[]).
-:::
-
 :::defTitle "code_agrees" "Agreement with the code"
 :::
 
@@ -111,49 +77,106 @@ A primitive set $`P` *agrees with the code* if
   $`r`.
 :::
 
-:::defTitle "abs_maps" "Abstraction of messages and keys"
+:::defTitle "abstract_braid" "Abstract Braid machine"
 :::
 
-:::definition "abs_maps" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey") (uses := "messages, abstract_braid")
-A code epoch, a 64-bit unsigned integer, is read as its value in $`\mathbb{N}`. A code message is a
-pair $`(e, p)` of an epoch and a payload, and a code key is a pair $`(e, x)` of an epoch and a
-secret. We define
-$$`\mathit{absMsg}(e, p) = \begin{cases} (e, \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (e, \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (e, p') & \text{otherwise,} \end{cases}`
+:::definition "abstract_braid" (lean := "BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "primitives")
+Adapted from ML-KEM Braid §2.3, §2.5 and §2.6.
+
+Let $`P` be a primitive set. The *abstract Braid machine* $`\mathit{AbstractBraid}_P` is the
+state machine of §2.5 and §2.6 over $`P`, changed to follow the code at three
+{ref "departures"}[departures]: `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`.
+
+*States.* A state $`\sigma` has one of the eleven control states of {uses "states"}[], an epoch
+in $`\mathbb{N}`, and the other values that §2.5 stores in it. Where §2.5 stores `ek_seed` and `hek`, or only `ek_seed` as in
+`EkReceivedCt1Sampled`, $`\sigma` stores the header `ek_seed ‖ hek`. `Encaps2` takes the header,
+as in §1.2. For a component $`x` that $`\sigma` stores, such as its epoch or its authenticator, $`\sigma.x`
+denotes that component.
+
+*Messages.* A message has the payload types of {uses "messages"}[], with the chunks of $`P`,
+but its epoch is in $`\mathbb{N}` and `Ct1Ack` carries no flag.
+
+*Initial states.* $`\mathit{InitAlice}_P(k)` is `KeysUnsampled` and $`\mathit{InitBob}_P(k)` is
+`NoHeaderReceived`, both at epoch 1, with the authenticator initialized from the shared key $`k`.
+$`\mathit{InitBob}_P(k)` also holds the decoder `Decoder.new` of the size of the header plus
+`MAC_SIZE`.
+
+*Steps.* A step is one call of $`\mathit{Send}_P` or $`\mathit{Receive}_P` by one party. The
+call takes the current state $`\sigma` and one input, and gives the next state $`\sigma'` and an
+optional key $`k`. $`\mathit{Step}_P(\sigma, \sigma', k)` denotes that such a call exists. This
+is true in two cases:
+
+* Send. For some randomness $`r`, the call $`\mathit{Send}_P(\sigma, r)` returns the triple
+  $`(\sigma', m, k)`. The party sends the message $`m` to the other party. The step does not
+  record $`m`.
+* Receive. For some message $`m`, the call $`\mathit{Receive}_P(\sigma, m)` returns
+  $`\mathit{some}(\sigma', k)`. If the call returns $`\mathit{none}`, then $`m` gives no step.
+
+The next step of the party starts from $`\sigma'`.
+
+The pseudocode of §2.5 samples randomness inside `KEM.KeyGen()` and `KEM.Encaps1`.
+$`\mathit{Send}_P` instead takes the randomness $`r` as an input, as `KeyGen` and `Encaps1` do in
+the KEM interface of §1.2. It uses $`r` for `KeyGen` in transition (1) and for `Encaps1` in
+transition (7) of {figRef "state-machine"}[]. Where §2.5 stops with an error, $`\mathit{Receive}_P` returns $`\mathit{none}`.
+
+*Runs.* $`\sigma \Rightarrow^{*}_{ks} \sigma'` denotes that there are states
+$`\sigma_0, \ldots, \sigma_n` with $`\sigma_0 = \sigma` and $`\sigma_n = \sigma'`, and optional
+keys $`k_1, \ldots, k_n`, such that $`\mathit{Step}_P(\sigma_{i-1}, \sigma_i, k_i)` for each
+$`i`. The list $`ks` contains, in order, each key $`k` with $`k_i = \mathit{some}(k)` for some
+$`i`. For $`n = 0` the run has no steps, $`\sigma' = \sigma` and $`ks` is empty. A run records
+the keys, not the messages. For runs of the code, $`s \to^{*}_{ks} s'` denotes $`\mathit{Run}(s, s', ks)` ({uses "run"}[]).
+:::
+
+:::defTitle "abs_maps" "Abstraction of messages, keys and authenticators"
+:::
+
+:::definition "abs_maps" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.absAuth") (uses := "messages, abstract_braid")
+For a code epoch $`e`, a 64-bit unsigned integer, $`\mathit{val}(e) \in \mathbb{N}` is its
+value. For a code byte vector $`x` (`Vec<u8>`), $`\mathit{bytes}(x)` is the list of its bytes. A
+code message is a pair $`(e, p)` of an epoch and a payload, and a code key (`EpochSecret`) is a
+pair $`(e, x)` of an epoch and a secret byte vector. We define
+$$`\mathit{absMsg}(e, p) = \begin{cases} (\mathit{val}(e), \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (\mathit{val}(e), \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (\mathit{val}(e), p') & \text{otherwise,} \end{cases}`
 where $`p'` is the payload of $`\mathit{AbstractBraid}_P` with the same name and chunk as $`p`.
 On the right, $`\mathtt{Ct1Ack}` is the payload of $`\mathit{AbstractBraid}_P`, which carries no
-flag. We also define
-$$`\mathit{absKey}(e, x) = (e, x).`
-For an optional code key $`k`, $`\mathit{absKey}(k)` denotes $`\mathit{none}` if $`k = \mathit{none}`
-and $`\mathit{some}(\mathit{absKey}(k'))` if $`k = \mathit{some}(k')`. In Lean, this is
-`Option.map absKey`.
+flag. For a code key, we define
+$$`\mathit{absKey}(e, x) = (\mathit{val}(e), \mathit{bytes}(x)).`
+The map $`\mathit{absKey}` keeps the epoch number and the bytes of the secret, but changes their
+types: the epoch goes from a 64-bit integer to $`\mathbb{N}`, and the secret from a vector to a
+list. A send or receive returns an optional key. For an optional code key $`k`, we define
+$$`\mathit{absKey}(k) = \begin{cases} \mathit{none} & \text{if } k = \mathit{none}, \\ \mathit{some}(\mathit{val}(e), \mathit{bytes}(x)) & \text{if } k = \mathit{some}(e, x). \end{cases}`
+In Lean, the second map is `Option.map absKey`.
 For a list $`ks = [k_1, \dots, k_n]` of code keys, $`\overline{ks}` denotes
 $`[\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]`.
+For an authenticator $`a` of the code, we define
+$$`\mathit{absAuth}(a) = (\mathit{bytes}(a.\mathtt{root\_key}), \mathit{bytes}(a.\mathtt{mac\_key})).`
 :::
 
 :::defTitle "refines" "Refinement relation"
 :::
 
-:::definition "refines" (lean := "spqr.v1.chunked.states.Refines") (uses := "states, abstract_braid")
-For a code state $`s`, $`s.f` denotes the field $`f` of its data, including the fields of its
-unchunked state and its authenticator. $`\mathit{pts}(D)` is the number of points that a decoder
-$`D` needs, and $`|x|` is the length of a byte string $`x`. A code state $`s` *refines* a state
-$`\sigma` of $`\mathit{AbstractBraid}_P`, written $`\mathit{Refines}(s, \sigma)`, if
+:::definition "refines" (lean := "spqr.v1.chunked.states.Refines") (uses := "states, abs_maps, abstract_braid")
+A code state $`s` ({uses "states"}[]) *refines* a state $`\sigma` of
+$`\mathit{AbstractBraid}_P`, written $`\mathit{Refines}(s, \sigma)`, if
+$`\mathit{name}(s) = \mathit{name}(\sigma)` and the following hold, with $`\mathit{val}`,
+$`\mathit{bytes}` and $`\mathit{absAuth}` as in {uses "abs_maps"}[]:
 
-* $`\mathit{name}(s) = \mathit{name}(\sigma)`, $`\mathit{epochOf}(s) = \sigma.\mathit{epoch}`
-  ({uses "epoch_of"}[]) and $`\sigma.\mathit{auth} = (s.\mathtt{root\_key}, s.\mathtt{mac\_key})`;
-* $`\sigma.x = s.x` for each byte value $`x` among `dk`, `ek`, `hdr`, `ct1` and `es` that
-  $`\sigma` stores, except $`\sigma.\mathtt{hdr}` in `KeysSampled` and `EkReceivedCt1Sampled`,
-  which is arbitrary because the code does not store it there;
-* each encoder and decoder of $`\sigma` is the field of $`s` for the same data: `sending_hdr`,
-  `sending_ek`, `sending_ct1`, `sending_ct2`, `receiving_hdr`, `receiving_ek`, `receiving_ct1` or
-  `receiving_ct2`;
-* $`\mathit{pts}(s.\mathtt{receiving\_ct1}) = 480` in `HeaderSent`,
-  $`\mathit{pts}(s.\mathtt{receiving\_ct2}) = 80` in `EkSentCt1Received`,
-  $`|s.\mathtt{ct1}| = 960` in `Ct1Received` and `EkSentCt1Received`, and
-  $`\mathit{pts}(s.\mathtt{receiving\_hdr}) = 48` and $`|s.\mathtt{mac\_key}| = 32` in
-  `NoHeaderReceived`.
+* $`\sigma.\mathit{epoch} = \mathit{val}(s.\mathtt{uc}.\mathtt{epoch})` and
+  $`\sigma.\mathit{auth} = \mathit{absAuth}(s.\mathtt{uc}.\mathtt{auth})`.
+* $`\sigma.x = \mathit{bytes}(s.\mathtt{uc}.x)` for each byte value $`x` among `dk`, `ek`,
+  `hdr`, `es` and `ct1` that $`\sigma` stores. The exception is `hdr` in `KeysSampled` and
+  `EkReceivedCt1Sampled`, which is arbitrary, because the code does not store it there.
+* For each value $`v` among `hdr`, `ek`, `ct1` and `ct2`, the encoder of $`v` in $`\sigma`, if
+  there is one, is $`s.\mathtt{sending\_}v`, and the decoder of $`v` in $`\sigma`, if there is
+  one, is $`s.\mathtt{receiving\_}v`.
+* The sizes of $`s` are:
+  $`\mathit{pts}(s.\mathtt{receiving\_ct1}) = 480` in `HeaderSent`;
+  $`|s.\mathtt{uc}.\mathtt{ct1}| = 960` in `Ct1Received` and `EkSentCt1Received`;
+  $`\mathit{pts}(s.\mathtt{receiving\_ct2}) = 80` in `EkSentCt1Received`; and
+  $`\mathit{pts}(s.\mathtt{receiving\_hdr}) = 48` and
+  $`|s.\mathtt{uc}.\mathtt{auth}.\mathtt{mac\_key}| = 32` in `NoHeaderReceived`.
+:::
 
-The sizes are those that the code builds
+The size conditions of {bpref "refines"}[] are the sizes that the code builds
 ([`send_ek.rs`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/send_ek.rs#L87),
 [`send_ek.rs`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/send_ek.rs#L171-L173),
 [`send_ct.rs`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/send_ct.rs#L72-L74),
@@ -164,7 +187,6 @@ accepts also passes the check of $`\mathit{AbstractBraid}_P`. The HMAC contract 
 32-byte tag only for a key and data of at most $`\mathit{U32.max} = 2^{32} - 1` bytes. The size of `ct1` bounds the
 data of the MAC of `ct2`, and the size of the MAC key in `NoHeaderReceived` bounds the key of
 the MAC of the header.
-:::
 
 :::defTitle "main_theorem" "Refinement of runs"
 :::
@@ -175,44 +197,85 @@ $`(s_0, \sigma_0)` be either the state of `init_a` on $`k` and $`\mathit{InitAli
 state of `init_b` on $`k` and $`\mathit{InitBob}_P(k)`. If $`s_0 \to^{*}_{ks} s`, then
 $`\sigma_0 \Rightarrow^{*}_{\overline{ks}} \sigma` for some $`\sigma` with
 $`\mathit{Refines}(s, \sigma)`.
-
-Each `Send` step of this run uses some randomness $`r`, and each `Receive` step some message. The
-theorem relates neither to the code's. For a seeded run, {bpref "seeded_theorem"}[] takes $`r` to
-be the buffer of the constant generator and the message to be the code's under $`\mathit{absMsg}`.
 :::
 
-In Lean, `init_refines` relates the initial states, and `run_refines` extends
-$`\mathit{Refines}` along a run from any related pair.
+In the run $`\sigma_0 \Rightarrow^{*}_{\overline{ks}} \sigma` of {bpref "main_theorem"}[], each
+`Send` step uses some randomness $`r`, and each `Receive` step some message. The theorem relates
+neither to the code's. For a seeded run, {bpref "seeded_theorem"}[] takes $`r` to be the buffer
+of the constant generator and the message to be the code's under $`\mathit{absMsg}`.
 
-:::defTitle "seeded_theorem" "Refinement of seeded runs"
+:::defTitle "seeded_agrees" "Agreement with the code on the buffer"
 :::
 
-:::theorem "seeded_theorem" (lean := "spqr.v1.chunked.states.SeededAgrees, spqr.v1.chunked.states.sendLen, spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, spqr.v1.chunked.states.send_eq_fill, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn, spqr.v1.chunked.states.run_refines_seeded, spqr.v1.chunked.states.codeAgrees_exists, spqr.v1.chunked.states.seededPrims, spqr.v1.chunked.states.seededAgrees") (uses := "code_agrees, abs_maps, refines, abstract_braid, main_theorem")
+:::definition "seeded_agrees" (lean := "spqr.v1.chunked.states.SeededAgrees") (uses := "code_agrees")
 A primitive set $`P` *agrees with the code on the buffer* if it agrees with the code and
 
 * if `generate` succeeds and its `fill_bytes` call returned 64 bytes, then `KeyGen` on these
   bytes gives the keys of `generate`;
 * if `encaps1` succeeds on a header and its `fill_bytes` call returned 32 bytes, then `Encaps1`
   on the header and these bytes gives the outputs `es`, `ct1` and `ss` of `encaps1`.
+:::
 
-`States::send` asks `fill_bytes` for 64 bytes in `KeysUnsampled`, 32 bytes in `HeaderReceived`,
-and no bytes otherwise. The *constant generator* for a buffer returns the buffer on every call of
-`fill_bytes`. A *seeded run* $`s \to^{*}_{ins, ks} s'` of the code is a run in which each
-`States::send` uses the constant generator for a buffer of the length that it asks for. Its
-inputs $`ins` are the buffers of the sends and the messages of the receives, in order. A run
-$`\sigma \Rightarrow^{*}_{ins, ks} \sigma'` of $`\mathit{AbstractBraid}_P` on inputs $`ins` uses
-the randomness of each input in `Send` and its message in `Receive`. For code inputs $`ins`,
-$`\overline{ins}` maps each buffer to its bytes and each message by $`\mathit{absMsg}`.
+:::defTitle "seeded_exists" "A primitive set that agrees on the buffer"
+:::
 
-Let $`P` agree with the code on the buffer, and let $`\mathit{Refines}(s, \sigma)`. If
-$`s \to^{*}_{ins, ks} s'`, then $`\sigma \Rightarrow^{*}_{\overline{ins}, \overline{ks}} \sigma'`
+:::theorem "seeded_exists" (lean := "spqr.v1.chunked.states.codeAgrees_exists, spqr.v1.chunked.states.seededPrims, spqr.v1.chunked.states.seededAgrees") (uses := "code_agrees, seeded_agrees")
+By `codeAgrees_exists`, some primitive set $`P_0` agrees with the code. For a byte string $`r`, let
+$`\mathit{first}_n(r)` be the first $`n` bytes of $`r`, with zeros past the end of $`r`. Let
+`seededPrims` be $`P_0` with
+
+* $`\mathit{KeyGen}(r) = \mathtt{from\_seed}(\mathit{first}_{64}(r))`;
+* $`\mathit{Encaps1}(h, r) = \mathtt{encapsulate1}(h, \mathit{first}_{32}(r))` if
+  $`|h| \ge 64`, and $`(\varepsilon, \varepsilon, \varepsilon)` otherwise,
+
+where `from_seed` and `encapsulate1` are the libcrux functions, through their FIPS 203 models,
+and $`\varepsilon` is the empty string. Then `seededPrims` agrees with the code on the buffer.
+:::
+
+:::defTitle "seeded_run" "Seeded runs"
+:::
+
+:::definition "seeded_run" (lean := "spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, BraidModel.Input, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn") (uses := "calls, run, abs_maps, abstract_braid")
+In {uses "calls"}[], $`\mathit{send}(s, \rho)` takes a random number generator $`\rho` and reads
+$`\mathit{sendLen}(s)` bytes from it with `fill_bytes`. For a byte slice $`b`, the *constant
+generator* $`\rho_b` is the generator whose `fill_bytes` returns $`b` on every call. Then
+$`\mathit{send}(s, \rho_b)` is the call of `States::send` on $`s` that gets the bytes $`b` as its
+randomness.
+
+A *step input* of the code is $`\mathtt{send}(b)` for a byte slice $`b`, the input of a call
+$`\mathit{send}(s, \rho_b)`, or $`\mathtt{recv}(m)` for a message $`m`, the input of a call
+$`\mathit{recv}(s, m)`. A step input of $`\mathit{AbstractBraid}_P` is $`\mathtt{Send}(r)` for a
+byte string $`r`, the input of $`\mathit{Send}_P(\sigma, r)`, or $`\mathtt{Receive}(m)` for a
+message $`m`, the input of $`\mathit{Receive}_P(\sigma, m)`. Let $`ins = [i_1, \ldots, i_n]` be a
+list of step inputs.
+
+* A *seeded run* $`s \to^{*}_{ins, ks} s'` of the code is a sequence of states
+  $`s_0 = s, s_1, \ldots, s_n = s'` and optional keys $`k_1, \ldots, k_n` such that, for each
+  $`j`:
+  * if $`i_j = \mathtt{send}(b)`, then $`|b| = \mathit{sendLen}(s_{j-1})` and
+    $`\mathit{send}(s_{j-1}, \rho_b) = (\mathit{Ok}(m_j, s_j, k_j), \rho')` for some message $`m_j`
+    and generator $`\rho'`;
+  * if $`i_j = \mathtt{recv}(m)`, then $`\mathit{recv}(s_{j-1}, m) = \mathit{Ok}(s_j, k_j)`.
+* A *run on inputs* $`\sigma \Rightarrow^{*}_{ins, ks} \sigma'` of $`\mathit{AbstractBraid}_P` is
+  a sequence $`\sigma_0 = \sigma, \ldots, \sigma_n = \sigma'` with optional keys
+  $`k_1, \ldots, k_n` such that, for each $`j`:
+  * if $`i_j = \mathtt{Send}(r)`, then $`\mathit{Send}_P(\sigma_{j-1}, r) = (\sigma_j, m_j, k_j)`
+    for some message $`m_j`;
+  * if $`i_j = \mathtt{Receive}(m)`, then
+    $`\mathit{Receive}_P(\sigma_{j-1}, m) = \mathit{some}(\sigma_j, k_j)`.
+* In both, $`ks` contains, in order, each key $`k` with $`k_j = \mathit{some}(k)`.
+* For step inputs $`ins` of the code, $`\overline{ins}` replaces each $`\mathtt{send}(b)` with
+  $`\mathtt{Send}(\mathit{bytes}(b))` and each $`\mathtt{recv}(m)` with
+  $`\mathtt{Receive}(\mathit{absMsg}(m))`.
+:::
+
+:::defTitle "seeded_theorem" "Refinement of seeded runs"
+:::
+
+:::theorem "seeded_theorem" (lean := "spqr.v1.chunked.states.run_refines_seeded") (uses := "seeded_agrees, seeded_run, refines, main_theorem")
+Let $`P` {bpref "seeded_agrees"}[agree with the code on the buffer], and let
+$`\mathit{Refines}(s, \sigma)`. If $`s \to^{*}_{ins, ks} s'` is a {bpref "seeded_run"}[seeded run], then $`\sigma \Rightarrow^{*}_{\overline{ins}, \overline{ks}} \sigma'`
 for some $`\sigma'` with $`\mathit{Refines}(s', \sigma')`.
-
-Some primitive set agrees with the code on the buffer: let `seededPrims` be the primitive set of
-`codeAgrees_exists` with `KeyGen` replaced by libcrux `from_seed` and `Encaps1` by libcrux
-`encapsulate1`, both through the FIPS 203 models. `KeyGen` reads the first 64 bytes of its
-randomness and `Encaps1` the first 32, padded with zeros, and `Encaps1` gives three empty strings
-on a header of fewer than 64 bytes. Then `seededPrims` agrees with the code on the buffer.
 :::
 
 :::defTitle "shape_inv" "Expected shape"
@@ -232,61 +295,66 @@ A code state $`s` has the *expected shape*, written $`\mathit{ShapeInv}(s)`, if
 The values of keys, secrets, epochs and chunks are not constrained.
 :::
 
+:::defTitle "reachable_shape" "Reachable states have the expected shape"
+:::
+
+:::theorem "reachable_shape" (lean := "spqr.v1.chunked.states.reachable_shapeInv") (uses := "shape_inv, run")
+Let $`k` be a byte string with $`|k| + 32 \le \mathit{Usize.max}`, where
+$`\mathit{Usize.max} = 2^{w} - 1` is the largest value of `usize` on a $`w`-bit platform. Then
+`init_a` and `init_b` succeed on $`k`. Moreover, if $`s_0` is the state of `init_a` or `init_b`
+on $`k` and $`s_0 \to^{*}_{ks} s`, then $`\mathit{ShapeInv}(s)`.
+:::
+
 :::defTitle "step_totality" "Totality of steps"
 :::
 
-:::theorem "step_totality" (lean := "spqr.v1.chunked.states.init_a_ok, spqr.v1.chunked.states.init_b_ok, spqr.v1.chunked.states.shapeInv_step, spqr.v1.chunked.states.reachable_shapeInv, spqr.v1.chunked.states.send_ok, spqr.v1.chunked.states.recv_ok, spqr.v1.chunked.states.recv_err") (uses := "shape_inv, abs_maps, refines, abstract_braid, code_agrees, seeded_theorem")
-*Shape.* Let $`k` be a byte string with $`|k| + 32 \le \mathit{Usize.max}`, where
-$`\mathit{Usize.max} = 2^{w} - 1` is the largest value of `usize` on a $`w`-bit platform. Then
-`init_a` and `init_b` succeed on $`k`, and their states have the expected shape and refine
-$`\mathit{InitAlice}_P(k)` and $`\mathit{InitBob}_P(k)` for every $`P` that agrees with the code. If
-$`\mathit{ShapeInv}(s)`, then every successful call of `States::send` on $`s`, with a generator
-of any type, and every successful call of `States::recv` on $`s` gives a state with the expected
-shape. Hence, if $`s_0` is the state of `init_a` or `init_b` on $`k` and $`s_0 \to^{*}_{ks} s`,
-then $`\mathit{ShapeInv}(s)`.
+:::theorem "step_totality" (lean := "spqr.v1.chunked.states.send_ok, spqr.v1.chunked.states.recv_ok, spqr.v1.chunked.states.recv_err") (uses := "shape_inv, calls, abs_maps, refines, abstract_braid, code_agrees, seeded_agrees, seeded_run")
+Let $`s` be a code state and $`\sigma` a state of $`\mathit{AbstractBraid}_P` with
+$`\mathit{ShapeInv}(s)` and $`\mathit{Refines}(s, \sigma)`. Then the following hold.
 
-Let $`s` be a code state with $`\mathit{ShapeInv}(s)` and $`\mathit{Refines}(s, \sigma)`.
-
-* *Send.* Let $`P` agree with the code on the buffer, and let $`b` be a buffer of the length
-  that `States::send` asks for in $`s`. Then `States::send` on $`s` with the constant generator
-  for $`b` succeeds. Its state refines the state of $`\mathit{Send}_P(\sigma, b)`, and its
-  message and key map by $`\mathit{absMsg}` and $`\mathit{absKey}` to those of
-  $`\mathit{Send}_P(\sigma, b)`.
-* *Receive succeeds.* Let $`P` agree with the code, and let the epoch of $`\sigma` plus one fit
-  in 64 bits. If $`\mathit{Receive}_P(\sigma, \mathit{absMsg}(m)) = \mathit{some}(\sigma', k)`,
-  then `States::recv` on $`s` and $`m` succeeds, with a state that refines $`\sigma'` and a key
-  that maps by $`\mathit{absKey}` to $`k`.
-* *Receive fails.* Let $`P` agree with the code. If
-  $`\mathit{Receive}_P(\sigma, \mathit{absMsg}(m)) = \mathit{none}`, then `States::recv` on $`s`
-  and $`m` returns an error and does not panic, at any epoch.
+1. If $`P` agrees with the code on the buffer, $`|b| = \mathit{sendLen}(s)` and
+   $`\mathit{Send}_P(\sigma, \mathit{bytes}(b)) = (\sigma', m, k)`, then
+   $`\mathit{send}(s, \rho_b) = (\mathit{Ok}(m', s', k'), \rho')` for some $`m'`, $`s'`, $`k'`
+   and $`\rho'` with $`\mathit{Refines}(s', \sigma')`, $`\mathit{absMsg}(m') = m` and
+   $`\mathit{absKey}(k') = k`.
+2. If $`P` agrees with the code, $`\sigma.\mathit{epoch} + 1 < 2^{64}` and
+   $`\mathit{Receive}_P(\sigma, \mathit{absMsg}(m)) = \mathit{some}(\sigma', k)`, then
+   $`\mathit{recv}(s, m) = \mathit{Ok}(s', k')` for some $`s'` and $`k'` with
+   $`\mathit{Refines}(s', \sigma')` and $`\mathit{absKey}(k') = k`.
+3. If $`P` agrees with the code and
+   $`\mathit{Receive}_P(\sigma, \mathit{absMsg}(m)) = \mathit{none}`, then
+   $`\mathit{recv}(s, m) = \mathit{Err}(e)` for some error $`e`.
 :::
 
 :::defTitle "pb_roundtrip" "Protobuf round trip of states"
 :::
 
-:::theorem "pb_roundtrip" (lean := "spqr.v1.chunked.states.ShapeInv.into_pb_from_pb, spqr.v1.chunked.states.run_from_init_into_pb_from_pb") (uses := "shape_inv, step_totality")
-If $`\mathit{ShapeInv}(s)`, then `States::into_pb` succeeds on $`s` with some protobuf message
-`V1State` $`pb`, and `States::from_pb` on $`pb` returns $`s`. In particular, if
-$`|k| + 32 \le \mathit{Usize.max}`, every state of a run from the state of `init_a` or `init_b`
-on $`k` comes back unchanged.
+:::theorem "pb_roundtrip" (lean := "spqr.v1.chunked.states.run_from_init_into_pb_from_pb") (uses := "run, reachable_shape")
+Let $`k`, $`s_0` and $`s` be as in {bpref "reachable_shape"}[]. Then `States::into_pb` succeeds on
+$`s` with some protobuf message `V1State` $`pb`, and `States::from_pb` on $`pb` returns $`s`.
 :::
 
 :::defTitle "kem_roundtrip" "Round trip of the incremental ML-KEM"
 :::
 
 :::theorem "kem_roundtrip" (lean := "spqr.incremental_mlkem768.decaps_encaps_roundTrip")
-Let one party run `generate`, with result `keys`, and another run `encaps1` on `keys.hdr`, with
-result $`(ct_1, es, ss)`, and then `encaps2` on `keys.ek` and $`es`, with result $`ct_2`. Each
-party has its own generator. Let $`d` and $`m` be the buffers that `fill_bytes` returned to
-`generate` and `encaps1`, read as arrays of 64 and 32 bytes, where a buffer of another length
-is read as the zero array. Assume that
+Let $`A` and $`B` be two parties with random number generators $`\rho_A` and $`\rho_B`. For a
+byte slice $`b`, let $`\mathit{arr}_n(b)` be $`b` as an array of $`n` bytes if $`|b| = n`, and
+the zero array of $`n` bytes otherwise. Assume that
 
-* `fill_bytes`, `generate`, `encaps1` and `encaps2` succeed;
-* the K-PKE noise bound of FIPS 203 holds at the K-PKE seed, the first 32 bytes of $`d`, and the
-  message $`m`: every coefficient of the decryption noise has centred absolute value less than
-  $`\lfloor q/4 \rfloor = 832`, where $`q = 3329` is the ML-KEM modulus.
+* $`A` runs `generate` on $`\rho_A`, which returns the keys $`\mathit{keys}`, and its
+  `fill_bytes` call returns $`d`;
+* $`B` runs `encaps1` on $`\mathit{keys}.\mathtt{hdr}` and $`\rho_B`, which returns
+  $`(\mathit{ct}_1, \mathit{es}, \mathit{ss})`, and its `fill_bytes` call returns $`m`;
+* $`B` runs `encaps2` on $`\mathit{keys}.\mathtt{ek}` and $`\mathit{es}`, which returns
+  $`\mathit{ct}_2`;
+* the K-PKE noise bound of FIPS 203 holds at the K-PKE seed, the first 32 bytes of
+  $`\mathit{arr}_{64}(d)`, and the message $`\mathit{arr}_{32}(m)`: every coefficient of the
+  decryption noise has centred absolute value less than $`\lfloor q/4 \rfloor = 832`, where
+  $`q = 3329` is the ML-KEM modulus.
 
-Then `decaps` on `keys.dk`, $`ct_1` and $`ct_2` returns $`ss`.
+Then `decaps` on $`\mathit{keys}.\mathtt{dk}`, $`\mathit{ct}_1` and $`\mathit{ct}_2` returns
+$`\mathit{ss}`.
 :::
 
 *Limitations.*
@@ -316,7 +384,7 @@ Then `decaps` on `keys.dk`, $`ct_1` and $`ct_2` returns $`ss`.
   fixed-size array.
 * {bpref "step_totality"}[] takes a parsed message, not the bytes that `spqr::recv` reads.
 * {bpref "pb_roundtrip"}[] does not cover the encoding of the state with prost and
-  `decode_state`, nor a `V1State` that does not come from a state with the expected shape.
+  `decode_state`, nor a `V1State` that does not come from such a state $`s`.
 
 :::leanSources
 :::
