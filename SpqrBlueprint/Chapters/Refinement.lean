@@ -22,8 +22,8 @@ state, the presence of a key, and failure. This chapter compares `States::send` 
 whole party state. For a {bpref "primitives"}[primitive set] $`P`, $`\mathit{AbstractBraid}_P`
 is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The main
 result, {bpref "main_theorem"}[], states that if $`P` {bpref "code_agrees"}[agrees with the code],
-then every run of the code from `init_a` or `init_b` is a run of $`\mathit{AbstractBraid}_P` that
-emits the same keys. The theorem does not fix the inputs of that run: each `Send` uses some
+then every finite sequence of successful calls of the code from `init_a` or `init_b` is a run
+of $`\mathit{AbstractBraid}_P` that emits the same keys. The theorem does not fix the inputs of that run: each `Send` uses some
 randomness and each `Receive` some message. {bpref "seeded_theorem"}[] fixes them, under a
 stronger assumption on $`P`. In a seeded run, each send of the code gets a buffer $`b` from a
 constant generator. The run of $`\mathit{AbstractBraid}_P` then uses the same $`b` as the
