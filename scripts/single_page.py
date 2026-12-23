@@ -73,11 +73,11 @@ def parse_chapter(name):
                 i += 1
             i += 1
             continue
-        m = re.match(r':::(\w+) "([^"]*)"(.*)$', line)
+        m = re.match(r'(:{3,})(\w+) "([^"]*)"(.*)$', line)
         if m:
-            kind, arg, opts = m.groups()
+            fence, kind, arg, opts = m.groups()
             j = i + 1
-            while lines[j].strip() != ":::":
+            while lines[j].strip() != fence:
                 j += 1
             inner = "\n".join(lines[i + 1:j]).strip()
             lean = re.search(r'\(lean := "([^"]*)"\)', opts)
@@ -156,12 +156,30 @@ def inline_text(src):
     return " ".join(out)
 
 
+def table(lines, nodes):
+    """A `:::table +header` block: each row is a "*" line followed by "  * cell" lines."""
+    rows = []
+    for ln in lines[1:]:
+        if ln.strip() == ":::":
+            break
+        if ln.strip() == "*":
+            rows.append([])
+        elif ln.strip().startswith("*"):
+            rows[-1].append(ln.strip()[1:].strip())
+    head = "".join(f"<th>{inline(c, nodes)}</th>" for c in rows[0])
+    body = "".join("<tr>" + "".join(f"<td>{inline(c, nodes)}</td>" for c in r) + "</tr>"
+                   for r in rows[1:])
+    return f'<table class="states"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+
+
 def paragraphs(text, nodes):
     """The HTML of a node body: paragraphs and lists, separated by blank lines."""
     out = []
     for chunk in re.split(r"\n\s*\n", text.strip()):
         lines = chunk.split("\n")
-        if lines[0].startswith("* "):
+        if lines[0].startswith(":::table"):
+            out.append(table(lines, nodes))
+        elif lines[0].startswith("* "):
             items = "".join(f"<li>{inline(it, nodes)}</li>" for it in list_items(lines))
             out.append(f"<ul>{items}</ul>")
         else:

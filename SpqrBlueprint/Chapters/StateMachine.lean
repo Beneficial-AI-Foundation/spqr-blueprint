@@ -85,19 +85,38 @@ these steps. If a check fails, the spec stops with an error.
 
 Alice starts in `KeysUnsampled` and Bob in `NoHeaderReceived`, both at epoch 1 (§2.6).
 
-:::definition "states" (lean := "spqr.v1.chunked.states.States, spqr.v1.chunked.states.SpecState, spqr.v1.chunked.states.States.name")
+::::definition "states" (lean := "spqr.v1.chunked.states.States, spqr.v1.chunked.states.SpecState, spqr.v1.chunked.states.States.name")
 Let $`C` be the set of the eleven control states below. A state is a pair $`s = (c, d)` of a
 control state $`c \in C` and data $`d \in D_c`, where $`D_c` is the type of the data that $`c`
 holds. This is the type `States` of
 [`src/v1/chunked/states.rs`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/v1/chunked/states.rs#L16-L29).
 In Lean, $`C` is the type `SpecState`, and $`\mathit{name}(s) = c` is `States.name`. The set $`C`
-has these elements:
+has these elements, five on the side `send_ek` and six on the side `send_ct`:
 
-* On the side `send_ek`: `KeysUnsampled`, `KeysSampled`, `HeaderSent`, `Ct1Received` and
-  `EkSentCt1Received`.
-* On the side `send_ct`: `NoHeaderReceived`, `HeaderReceived`, `Ct1Sampled`,
-  `EkReceivedCt1Sampled`, `Ct1Acknowledged` and `Ct2Sampled`.
+:::table +header (align := left)
+*
+  * `send_ek`
+  * `send_ct`
+*
+  * `KeysUnsampled`
+  * `NoHeaderReceived`
+*
+  * `KeysSampled`
+  * `HeaderReceived`
+*
+  * `HeaderSent`
+  * `Ct1Sampled`
+*
+  * `Ct1Received`
+  * `EkReceivedCt1Sampled`
+*
+  * `EkSentCt1Received`
+  * `Ct1Acknowledged`
+*
+  *  
+  * `Ct2Sampled`
 :::
+::::
 
 :::definition "messages" (lean := "spqr.v1.chunked.states.Message, spqr.v1.chunked.states.MessagePayload")
 A message is a pair $`m = (e, p)` of an epoch $`e`, a 64-bit unsigned integer, and a payload
