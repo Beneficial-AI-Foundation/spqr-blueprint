@@ -381,7 +381,7 @@ def main():
                     links = ", ".join(f'<a href="#{u}">{nodes[u]["ref"]}</a>' for u in used_by)
                     meta = f'<div class="meta">Used by {links}.</div>'
                 body.append(
-                    f'<div class="node {t}{" main" if b["arg"] == "main_theorem" else ""}" id="{b["arg"]}">'
+                    f'<div class="node {t}{" main" if b["arg"] in ("main_theorem", "seeded_theorem") else ""}" id="{b["arg"]}">'
                     f'<div class="node-head"><span class="kind">{node["ref"]}</span>'
                     f'{"<span class=name>" + html.escape(titles[b["arg"]]) + "</span>" if b["arg"] in titles else ""}'
                     f'<span class="proved">{"formalized" if t == "definition" else "proved"}</span></div>'

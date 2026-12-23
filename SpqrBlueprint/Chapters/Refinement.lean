@@ -132,7 +132,9 @@ the keys, not the messages. For runs of the code, $`s \to^{*}_{ks} s'` denotes $
 
 :::definition "abs_maps" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.absAuth") (uses := "messages, abstract_braid")
 For a code epoch $`e`, a 64-bit unsigned integer, $`\mathit{val}(e) \in \mathbb{N}` is its
-value. For a code byte vector $`x` (`Vec<u8>`), $`\mathit{bytes}(x)` is the list of its bytes. A
+value. For a code byte vector or byte slice $`x` (`Vec<u8>` or `&[u8]`), $`\mathit{bytes}(x)`
+is the list of its bytes. Here and below, $`P` is a primitive set whose encoders, decoders and
+chunks are those of the code (`CodePrims`). A
 code message is a pair $`(e, p)` of an epoch and a payload, and a code key (`EpochSecret`) is a
 pair $`(e, x)` of an epoch and a secret byte vector. We define
 $$`\mathit{absMsg}(e, p) = \begin{cases} (\mathit{val}(e), \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (\mathit{val}(e), \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (\mathit{val}(e), p') & \text{otherwise,} \end{cases}`
@@ -157,7 +159,8 @@ $$`\mathit{absAuth}(a) = (\mathit{bytes}(a.\mathtt{root\_key}), \mathit{bytes}(a
 :::definition "refines" (lean := "spqr.v1.chunked.states.Refines") (uses := "states, abs_maps, abstract_braid")
 A code state $`s` ({uses "states"}[]) *refines* a state $`\sigma` of
 $`\mathit{AbstractBraid}_P`, written $`\mathit{Refines}(s, \sigma)`, if
-$`\mathit{name}(s) = \mathit{name}(\sigma)` and the following hold, with $`\mathit{val}`,
+$`\mathit{name}(s) = \mathit{name}(\sigma)`, where $`\mathit{name}(\sigma)` is the control state
+of $`\sigma`, and the following hold, with $`\mathit{val}`,
 $`\mathit{bytes}` and $`\mathit{absAuth}` as in {uses "abs_maps"}[]:
 
 * $`\sigma.\mathit{epoch} = \mathit{val}(s.\mathtt{uc}.\mathtt{epoch})` and
@@ -224,9 +227,14 @@ By `codeAgrees_exists`, some primitive set $`P_0` agrees with the code. For a by
 $`\mathit{first}_n(r)` be the first $`n` bytes of $`r`, with zeros past the end of $`r`. Let
 `seededPrims` be $`P_0` with
 
-* $`\mathit{KeyGen}(r) = \mathtt{from\_seed}(\mathit{first}_{64}(r))`;
-* $`\mathit{Encaps1}(h, r) = \mathtt{encapsulate1}(h, \mathit{first}_{32}(r))` if
-  $`|h| \ge 64`, and $`(\varepsilon, \varepsilon, \varepsilon)` otherwise,
+* $`\mathit{KeyGen}(r) = (\mathit{dk}, \mathit{hdr}, \mathit{ek})`, where $`\mathit{dk}` is the
+  decapsulation key and $`\mathit{hdr}` and $`\mathit{ek}` are the two parts of the
+  encapsulation key of the key pair that `from_seed` makes from the seed
+  $`\mathit{first}_{64}(r)`;
+* $`\mathit{Encaps1}(h, r) = (\mathit{es}, \mathit{ct}_1, \mathit{ss})` if $`|h| \ge 64`, where
+  $`\mathit{es}`, $`\mathit{ct}_1` and $`\mathit{ss}` are the encapsulation secret, the first
+  ciphertext and the shared secret that `encapsulate1` computes from $`h` and the message
+  $`\mathit{first}_{32}(r)`, and $`(\varepsilon, \varepsilon, \varepsilon)` otherwise,
 
 where `from_seed` and `encapsulate1` are the libcrux functions, through their FIPS 203 models,
 and $`\varepsilon` is the empty string. Then `seededPrims` agrees with the code on the buffer.
@@ -236,8 +244,8 @@ and $`\varepsilon` is the empty string. Then `seededPrims` agrees with the code 
 :::
 
 :::definition "seeded_run" (lean := "spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, BraidModel.Input, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn") (uses := "calls, run, abs_maps, abstract_braid")
-In {uses "calls"}[], $`\mathit{send}(s, \rho)` takes a random number generator $`\rho` and reads
-$`\mathit{sendLen}(s)` bytes from it with `fill_bytes`. For a byte slice $`b`, the *constant
+In {uses "calls"}[], $`\mathit{send}(s, \rho)` takes a random number generator $`\rho` and asks
+it, with `fill_bytes`, for $`\mathit{sendLen}(s)` bytes. For a byte slice $`b`, the *constant
 generator* $`\rho_b` is the generator whose `fill_bytes` returns $`b` on every call. Then
 $`\mathit{send}(s, \rho_b)` is the call of `States::send` on $`s` that gets the bytes $`b` as its
 randomness.
