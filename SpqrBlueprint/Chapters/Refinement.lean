@@ -18,7 +18,7 @@ open SpqrBlueprint
 
 {bpref "recv_of_eq_refines"}[] compares `States::recv` with §2.5 only on the name of the next
 state, the presence of a key, and failure. This chapter compares `States::send` and `States::recv` with §2.5 and §2.6 on the
-whole party state. For a primitive set $`P`, $`\mathit{AbstractBraid}_P`
+whole party state. For a {bpref "primitives"}[primitive set] $`P`, $`\mathit{AbstractBraid}_P`
 is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The main
 result, {bpref "main_theorem"}[], states that if $`P` {bpref "code_agrees"}[agrees with the code],
 then every run of the code from `init_a` or `init_b` is a run of $`\mathit{AbstractBraid}_P` that
@@ -32,8 +32,11 @@ keys. {figRef "refinement"}[] shows a seeded run.
 :::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of AbstractBraid_P that the proof of the seeded theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P.")
 :::
 
-:::definition "abstract_braid" (lean := "BraidModel.Prims, BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run")
-Adapted from ML-KEM Braid §1.2, §2.2, §2.3, §2.5 and §2.6.
+:::defTitle "primitives" "Primitive set"
+:::
+
+:::definition "primitives" (lean := "BraidModel.Prims")
+Adapted from ML-KEM Braid §1.2 and §2.2.
 
 A *primitive set* $`P` consists of
 
@@ -46,9 +49,16 @@ A *primitive set* $`P` consists of
   and the size `MAC_SIZE`.
 
 The authenticator of §2.4 is built from these.
+:::
 
-The *abstract Braid machine* $`\mathit{AbstractBraid}_P` is the state
-machine of §2.5 and §2.6 over $`P`, changed to follow the code at three
+:::defTitle "abstract_braid" "Abstract Braid machine"
+:::
+
+:::definition "abstract_braid" (lean := "BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "primitives")
+Adapted from ML-KEM Braid §2.3, §2.5 and §2.6.
+
+Let $`P` be a primitive set. The *abstract Braid machine* $`\mathit{AbstractBraid}_P` is the
+state machine of §2.5 and §2.6 over $`P`, changed to follow the code at three
 {ref "departures"}[departures]: `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`.
 
 *States.* A state $`\sigma` has one of the eleven control states of {uses "states"}[], an epoch
@@ -77,7 +87,10 @@ to $`\sigma'` whose keys, in order, are $`ks`. A run records the keys, not the m
 runs of the code, $`s \to^{*}_{ks} s'` denotes $`\mathit{Run}(s, s', ks)` ({uses "run"}[]).
 :::
 
-:::definition "code_agrees" (lean := "spqr.v1.chunked.states.CodePrims, spqr.v1.chunked.states.CodeAgrees") (uses := "abstract_braid")
+:::defTitle "code_agrees" "Agreement with the code"
+:::
+
+:::definition "code_agrees" (lean := "spqr.v1.chunked.states.CodePrims, spqr.v1.chunked.states.CodeAgrees") (uses := "primitives")
 A primitive set $`P` *agrees with the code* if
 
 * each primitive returns what the code's function returns, wherever that function succeeds;
@@ -97,7 +110,10 @@ A primitive set $`P` *agrees with the code* if
   $`r`.
 :::
 
-:::definition "refines" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey, spqr.v1.chunked.states.Refines") (uses := "states, messages, abstract_braid")
+:::defTitle "abs_maps" "Abstraction of messages and keys"
+:::
+
+:::definition "abs_maps" (lean := "spqr.v1.chunked.states.absMsg, spqr.v1.chunked.states.absKey") (uses := "messages, abstract_braid")
 A code epoch, a 64-bit unsigned integer, is read as its value in $`\mathbb{N}`. A code message is a
 pair $`(e, p)` of an epoch and a payload, and a code key is a pair $`(e, x)` of an epoch and a
 secret. We define
@@ -106,7 +122,12 @@ and
 $$`\mathit{absKey}(k) = \begin{cases} (e, x) & \text{if } k = (e, x) \text{ is a code key,} \\ \mathit{none} & \text{if } k = \mathit{none}, \\ \mathit{some}(\mathit{absKey}(k')) & \text{if } k = \mathit{some}(k'). \end{cases}`
 For a list $`ks = [k_1, \dots, k_n]` of code keys, $`\overline{ks}` denotes
 $`[\mathit{absKey}(k_1), \dots, \mathit{absKey}(k_n)]`.
+:::
 
+:::defTitle "refines" "Refinement relation"
+:::
+
+:::definition "refines" (lean := "spqr.v1.chunked.states.Refines") (uses := "states, abstract_braid")
 For a code state $`s`, $`s.f` denotes the field $`f` of its data, including the fields of its
 unchunked state and its authenticator. $`\mathit{pts}(D)` is the number of points that a decoder
 $`D` needs, and $`|x|` is the length of a byte string $`x`. A code state $`s` *refines* a state
@@ -139,7 +160,10 @@ data of the MAC of `ct2`, and the size of the MAC key in `NoHeaderReceived` boun
 the MAC of the header.
 :::
 
-:::theorem "main_theorem" (lean := "spqr.v1.chunked.states.init_refines, spqr.v1.chunked.states.run_refines") (uses := "code_agrees, refines, abstract_braid")
+:::defTitle "main_theorem" "Refinement of runs"
+:::
+
+:::theorem "main_theorem" (lean := "spqr.v1.chunked.states.init_refines, spqr.v1.chunked.states.run_refines") (uses := "code_agrees, abs_maps, refines, abstract_braid")
 Let $`P` be a primitive set that agrees with the code, and let $`k` be a byte string. Let
 $`(s_0, \sigma_0)` be either the state of `init_a` on $`k` and $`\mathit{InitAlice}_P(k)`, or the
 state of `init_b` on $`k` and $`\mathit{InitBob}_P(k)`. If $`s_0 \to^{*}_{ks} s`, then
@@ -154,7 +178,10 @@ be the buffer of the constant generator and the message to be the code's under $
 In Lean, `init_refines` relates the initial states, and `run_refines` extends
 $`\mathit{Refines}` along a run from any related pair.
 
-:::theorem "seeded_theorem" (lean := "spqr.v1.chunked.states.SeededAgrees, spqr.v1.chunked.states.sendLen, spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn, spqr.v1.chunked.states.run_refines_seeded, spqr.v1.chunked.states.seededPrims, spqr.v1.chunked.states.seededAgrees") (uses := "code_agrees, refines, abstract_braid, main_theorem")
+:::defTitle "seeded_theorem" "Refinement of seeded runs"
+:::
+
+:::theorem "seeded_theorem" (lean := "spqr.v1.chunked.states.SeededAgrees, spqr.v1.chunked.states.sendLen, spqr.v1.chunked.states.constRng, spqr.v1.chunked.states.StepInput, spqr.v1.chunked.states.SeededRun, spqr.v1.chunked.states.absInput, BraidModel.RunOn, spqr.v1.chunked.states.run_refines_seeded, spqr.v1.chunked.states.seededPrims, spqr.v1.chunked.states.seededAgrees") (uses := "code_agrees, abs_maps, refines, abstract_braid, main_theorem")
 A primitive set $`P` *agrees with the code on the buffer* if it agrees with the code and
 
 * if `generate` succeeds and its `fill_bytes` call returned 64 bytes, then `KeyGen` on these
@@ -182,6 +209,9 @@ randomness and `Encaps1` the first 32, padded with zeros, and `Encaps1` gives th
 on a header of fewer than 64 bytes. Then `seededPrims` agrees with the code on the buffer.
 :::
 
+:::defTitle "shape_inv" "Expected shape"
+:::
+
 :::definition "shape_inv" (lean := "spqr.v1.chunked.states.AuthInv, spqr.v1.chunked.states.EncoderInv, spqr.v1.chunked.states.DecoderInv, spqr.v1.chunked.states.ShapeInv") (uses := "states")
 A code state $`s` has the *expected shape*, written $`\mathit{ShapeInv}(s)`, if
 
@@ -196,7 +226,10 @@ A code state $`s` has the *expected shape*, written $`\mathit{ShapeInv}(s)`, if
 The values of keys, secrets, epochs and chunks are not constrained.
 :::
 
-:::theorem "step_totality" (lean := "spqr.v1.chunked.states.init_a_ok, spqr.v1.chunked.states.init_b_ok, spqr.v1.chunked.states.shapeInv_step, spqr.v1.chunked.states.reachable_shapeInv, spqr.v1.chunked.states.send_ok, spqr.v1.chunked.states.recv_ok, spqr.v1.chunked.states.recv_err") (uses := "shape_inv, refines, abstract_braid, code_agrees, seeded_theorem")
+:::defTitle "step_totality" "Totality of steps"
+:::
+
+:::theorem "step_totality" (lean := "spqr.v1.chunked.states.init_a_ok, spqr.v1.chunked.states.init_b_ok, spqr.v1.chunked.states.shapeInv_step, spqr.v1.chunked.states.reachable_shapeInv, spqr.v1.chunked.states.send_ok, spqr.v1.chunked.states.recv_ok, spqr.v1.chunked.states.recv_err") (uses := "shape_inv, abs_maps, refines, abstract_braid, code_agrees, seeded_theorem")
 *Shape.* Let $`k` be a byte string with $`|k| + 32 \le \mathit{Usize.max}`, where
 $`\mathit{Usize.max} = 2^{w} - 1` is the largest value of `usize` on a $`w`-bit platform. Then
 `init_a` and `init_b` succeed on $`k`, and their states have the expected shape. If
@@ -221,11 +254,17 @@ Let $`s` be a code state with $`\mathit{ShapeInv}(s)` and $`\mathit{Refines}(s, 
   and $`m` returns an error and does not panic, at any epoch.
 :::
 
+:::defTitle "pb_roundtrip" "Protobuf round trip of states"
+:::
+
 :::theorem "pb_roundtrip" (lean := "spqr.v1.chunked.states.ShapeInv.into_pb_from_pb, spqr.v1.chunked.states.run_from_init_into_pb_from_pb") (uses := "shape_inv, step_totality")
 If $`\mathit{ShapeInv}(s)`, then `States::into_pb` succeeds on $`s` with some protobuf message
 `V1State` $`pb`, and `States::from_pb` on $`pb` returns $`s`. In particular, if
 $`|k| + 32 \le \mathit{Usize.max}`, every state of a run from the state of `init_a` or `init_b`
 on $`k` comes back unchanged.
+:::
+
+:::defTitle "kem_roundtrip" "Round trip of the incremental ML-KEM"
 :::
 
 :::theorem "kem_roundtrip" (lean := "spqr.incremental_mlkem768.decaps_encaps_roundTrip")

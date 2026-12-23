@@ -79,7 +79,7 @@ def parse_chapter(name):
             caption = re.search(r'\(caption := "([^"]*)"\)', opts)
             wide = "(wide := true)" in opts
             uses = re.search(r'\(uses := "([^"]*)"\)', opts)
-            blocks.append({"type": kind, "arg": arg, "body": inner,
+            blocks.append({"type": kind, "arg": arg, "body": inner, "opts": opts,
                            "lean": lean.group(1) if lean else None,
                            "uses": [u.strip() for u in uses.group(1).split(",")] if uses else [],
                            "width": width.group(1) if width else None,
@@ -310,6 +310,10 @@ def main():
                 nodes[b["arg"]] = {"kind": b["type"], "ref": f'{KIND_TITLE[b["type"]]} {n}.{k}',
                                    "uses": b["uses"] + re.findall(r'\{uses "([^"]*)"\}', b["body"])}
 
+    # The names of the nodes, from `:::defTitle "label" "Name"`.
+    titles = {b["arg"]: re.match(r'\s*"([^"]*)"', b["opts"]).group(1)
+              for _, _, blocks in chapters for b in blocks if b["type"] == "defTitle"}
+
     # Number the labeled figures in each chapter.
     for n, (_, _, blocks) in enumerate(chapters, 1):
         k = 0
@@ -352,6 +356,7 @@ def main():
                 body.append(
                     f'<div class="node {t}{" main" if b["arg"] == "main_theorem" else ""}" id="{b["arg"]}">'
                     f'<div class="node-head"><span class="kind">{node["ref"]}</span>'
+                    f'{"<span class=name>" + html.escape(titles[b["arg"]]) + "</span>" if b["arg"] in titles else ""}'
                     f'<span class="proved">{"formalized" if t == "definition" else "proved"}</span></div>'
                     f'{paragraphs(b["body"], nodes)}'
                     f'<details><summary>Lean: <code>{html.escape(b["lean"])}</code>'
@@ -401,6 +406,7 @@ figcaption {{ margin-top: 0.5em; text-align: center; font-size: 0.95em; }}
 .node.main {{ border: 2px solid #1e6b3a; border-left-width: 8px; background: #f1f8f2; }}
 .node-head {{ display: flex; justify-content: space-between; align-items: baseline; }}
 .kind {{ font-weight: 600; }}
+.node-head .name {{ font-weight: 600; margin-left: .6em; margin-right: auto; }}
 .proved {{ font-size: .78em; color: #1e6b3a; background: #e3f4e8; border-radius: 10px;
   padding: .1em .6em; }}
 .node p {{ margin: .4em 0; }}

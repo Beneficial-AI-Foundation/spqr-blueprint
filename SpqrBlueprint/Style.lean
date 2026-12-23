@@ -35,6 +35,18 @@ html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent {
   font-style: normal !important;
 }
 
+/* The name of a node, after its number (`defTitle`). From the secure-messaging blueprint. */
+.bp_heading_title_row.bp_heading_title_row_statement {
+  grid-template-columns: 11ch max-content max-content auto;
+}
+.bp-heading-title-marker { display: none; }
+.bp-heading-display-title {
+  font: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
+}
+
 /* VersoBlueprint adds a style switcher. This file picks the look, so hide it. */
 #bp-style-switcher { display: none !important; }
 
@@ -299,7 +311,23 @@ def styleJs : String := r#"
       doc.remove();
     });
   }
+  function installHeadingTitles() {
+    document.querySelectorAll(".bp-heading-title-marker").forEach(function (marker) {
+      var label = marker.getAttribute("data-label");
+      var title = marker.getAttribute("data-title");
+      var wrapper = label && document.querySelector('.bp_wrapper[title="' + CSS.escape(label) + '"]');
+      var row = wrapper && wrapper.querySelector(".bp_heading .bp_heading_title_row_statement");
+      if (title && row && !row.querySelector(".bp-heading-display-title")) {
+        var span = document.createElement("span");
+        span.className = "bp-heading-display-title";
+        span.textContent = title;
+        row.appendChild(span);
+      }
+      marker.remove();
+    });
+  }
   function init() {
+    installHeadingTitles();
     installTocToggle();
     installLeanPills();
     stripAeneasDocs(document.body);

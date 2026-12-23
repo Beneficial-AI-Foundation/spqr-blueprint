@@ -187,4 +187,35 @@ end
 def figRef : RoleExpanderOf FigRefArgs
   | {label}, _ => ``(Verso.Doc.Inline.other (Inline.figureRef $(quote label)) #[])
 
+-- A hidden marker with the name of a definition or theorem. `styleJs` moves the name into the
+-- heading row of the node, after its number. From the secure-messaging blueprint.
+block_extension Block.defTitle (label title : String) where
+  data := ToJson.toJson (label, title)
+  traverse _ _ _ := pure none
+  toTeX := none
+  toHtml :=
+    open Verso.Output.Html in
+    some <| fun _ _ _ data _ => do
+      let .ok (label, title) := FromJson.fromJson? (α := String × String) data
+        | reportError s!"Error deserializing defTitle data: {data}"; pure .empty
+      pure {{<span class="bp-heading-title-marker" data-label={{label}} data-title={{title}}></span>}}
+
+/-- Arguments of `defTitle`: the label of a node and its name. -/
+structure DefTitleConfig where
+  label : String
+  title : String
+
+section
+variable [Monad m] [MonadInfoTree m] [MonadLiftT CoreM m] [MonadEnv m] [MonadError m]
+
+instance : FromArgs DefTitleConfig m :=
+  ⟨DefTitleConfig.mk <$> .positional `label .string <*> .positional `title .string⟩
+
+end
+
+/-- `:::defTitle "label" "Name"` shows the name next to the number of the node with that label. -/
+@[directive]
+def defTitle : DirectiveExpanderOf DefTitleConfig
+  | cfg, _ => ``(Verso.Doc.Block.other (Block.defTitle $(quote cfg.label) $(quote cfg.title)) #[])
+
 end SpqrBlueprint
