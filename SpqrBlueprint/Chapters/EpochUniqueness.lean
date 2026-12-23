@@ -68,14 +68,11 @@ with these two rules:
 :::
 
 :::definition "key_floor" (lean := "spqr.v1.chunked.states.keyFloor") (uses := "states, epoch_of")
-For a state $`s = (c, d)`, $`\mathit{keyFloor}(s) \in \mathbb{N}` is:
-
-* $`\mathit{epochOf}(s)` if $`c` is `KeysUnsampled`, `KeysSampled`, `HeaderSent`, `Ct1Received`,
-  `EkSentCt1Received`, `NoHeaderReceived` or `HeaderReceived`.
-* $`\mathit{epochOf}(s) + 1` if $`c` is `Ct1Sampled`, `EkReceivedCt1Sampled`, `Ct1Acknowledged`
-  or `Ct2Sampled`.
-
-The sum is in $`\mathbb{N}`, so it does not overflow.
+Let $`C_{+}` be the set of the control states `Ct1Sampled`, `EkReceivedCt1Sampled`,
+`Ct1Acknowledged` and `Ct2Sampled`. For a state $`s = (c, d)`, we define
+$`\mathit{keyFloor}(s) \in \mathbb{N}` by
+$$`\mathit{keyFloor}(s) = \begin{cases} \mathit{epochOf}(s) + 1 & \text{if } c \in C_{+}, \\ \mathit{epochOf}(s) & \text{otherwise.} \end{cases}`
+Here $`\mathit{epochOf}(s)` is read as its value in $`\mathbb{N}`, so the sum does not overflow.
 :::
 
 :::defTitle "epochs_consecutive" "Consecutive key epochs"
