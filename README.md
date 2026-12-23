@@ -12,8 +12,9 @@ Read it at <https://beneficial-ai-foundation.github.io/spqr-blueprint/>.
 All results are proved in Lean, with no `sorry`, at SPQR commit `42bcd44`.
 
 1. The code refines the spec. The project writes the state machine of the spec (§2.5 and §2.6)
-   in Lean. If the model uses primitives that agree with the code, every run of the code from
-   `init_a` or `init_b` is a run of the model, with the same keys.
+   in Lean. If the model uses primitives that agree with the code, every finite sequence of
+   successful calls of the code from `init_a` or `init_b` is a run of the model, with the same
+   keys.
 2. Take a state that the code can reach, with an epoch below the 64-bit maximum. Then
    `States::recv` does not panic on it. With primitives that agree with the code, the code
    succeeds where the model takes a step. Where the model rejects a message, the code returns

@@ -21,8 +21,8 @@ state, the presence of a key, and failure. This chapter compares `States::send` 
 whole party state. For a primitive set $`P`, $`\mathit{AbstractBraid}_P`
 is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The main
 result, {bpref "main_theorem"}[], states that if $`P` {bpref "code_agrees"}[agrees with the code],
-then every run of the code from `init_a` or `init_b` is a run of $`\mathit{AbstractBraid}_P` that
-emits the same keys.
+then every finite sequence of successful calls of the code from `init_a` or `init_b` is a run
+of $`\mathit{AbstractBraid}_P` that emits the same keys.
 
 :::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A run of the code (top) and the run of AbstractBraid_P that the proof of the main theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P. The main theorem states only the keys.")
 :::
