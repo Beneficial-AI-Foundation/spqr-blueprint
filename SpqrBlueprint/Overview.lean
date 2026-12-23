@@ -24,8 +24,11 @@ protocol, such as the Double Ratchet of secure messaging, can use these keys (§
 numbers on these pages refer to the ML-KEM Braid spec.
 
 The [secure-messaging blueprint](https://beneficial-ai-foundation.github.io/secure-messaging/) formalizes the spec and the primitives that it uses
-in Lean. These pages link to it for background definitions. No theorem here connects its Lean
-model to the code.
+in Lean. These pages link to it for background definitions. It also proves correctness and
+security bounds for its Lean models of ML-KEM Braid and of SPQR, on its pages
+[ML-KEM Braid](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/ML-KEM-Braid/)
+and [SPQR](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/SPQR/).
+These pages prove no security property. No theorem here connects its Lean models to the code.
 
 This Blueprint illustrates properties of the SPQR state machine that are proved in Lean
 against the code at `dd8e6b9`. This commit of the verification project carries SPQR v1.6.0.
