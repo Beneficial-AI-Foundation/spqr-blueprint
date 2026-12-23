@@ -4,8 +4,8 @@
 <title>wire_collisions</title>
 <g id="clust1" class="cluster">
 <title>cluster_3</title>
-<path fill="#fbf1f0" stroke="#d9a19b" d="M35,-8C35,-8 467.12,-8 467.12,-8 473.12,-8 479.12,-14 479.12,-20 479.12,-20 479.12,-124 479.12,-124 479.12,-130 473.12,-136 467.12,-136 467.12,-136 35,-136 35,-136 29,-136 23,-130 23,-124 23,-124 23,-20 23,-20 23,-14 29,-8 35,-8"/>
-<text xml:space="preserve" text-anchor="middle" x="251.06" y="-120.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#7a2e26">3. Message::deserialize: two byte strings, one message</text>
+<path fill="#fbf1f0" stroke="#d9a19b" d="M27.56,-8C27.56,-8 475.56,-8 475.56,-8 481.56,-8 487.56,-14 487.56,-20 487.56,-20 487.56,-124 487.56,-124 487.56,-130 481.56,-136 475.56,-136 475.56,-136 27.56,-136 27.56,-136 21.56,-136 15.56,-130 15.56,-124 15.56,-124 15.56,-20 15.56,-20 15.56,-14 21.56,-8 27.56,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="251.56" y="-120.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#7a2e26">3. msg_preamble, then Message::deserialize: two byte strings, one message</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_2</title>

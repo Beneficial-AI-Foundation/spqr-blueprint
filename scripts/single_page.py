@@ -54,17 +54,30 @@ def parse_chapter(name):
     text = (ROOT / "SpqrBlueprint" / "Chapters" / f"{name}.lean").read_text()
     head, body = text.split("=>\n", 1)
     title = re.search(r'#doc \(Manual\) "([^"]*)"', head).group(1)
+    meta = re.match(r"%%%\n(.*?)\n%%%\n", body, re.S)
+    if meta:
+        tag = re.search(r'tag := "([^"]*)"', meta.group(1))
+        if tag:
+            TAGS[tag.group(1)] = name
+        body = body[meta.end():]
     blocks, lines, i = [], body.split("\n"), 0
     while i < len(lines):
         line = lines[i]
         if not line.strip():
             i += 1
             continue
-        m = re.match(r':::(\w+) "([^"]*)"(.*)$', line)
+        if line.strip() == ":::leanSources":
+            # The Lean source text for the site's pills. This page reads SPQR itself.
+            i += 1
+            while lines[i].strip() != ":::":
+                i += 1
+            i += 1
+            continue
+        m = re.match(r'(:{3,})(\w+) "([^"]*)"(.*)$', line)
         if m:
-            kind, arg, opts = m.groups()
+            fence, kind, arg, opts = m.groups()
             j = i + 1
-            while lines[j].strip() != ":::":
+            while lines[j].strip() != fence:
                 j += 1
             inner = "\n".join(lines[i + 1:j]).strip()
             lean = re.search(r'\(lean := "([^"]*)"\)', opts)
@@ -73,7 +86,7 @@ def parse_chapter(name):
             caption = re.search(r'\(caption := "([^"]*)"\)', opts)
             wide = "(wide := true)" in opts
             uses = re.search(r'\(uses := "([^"]*)"\)', opts)
-            blocks.append({"type": kind, "arg": arg, "body": inner,
+            blocks.append({"type": kind, "arg": arg, "body": inner, "opts": opts,
                            "lean": lean.group(1) if lean else None,
                            "uses": [u.strip() for u in uses.group(1).split(",")] if uses else [],
                            "width": width.group(1) if width else None,
@@ -95,11 +108,15 @@ def parse_chapter(name):
 
 
 def math(src):
+    src = src.replace(r"\_", "\x08")  # an escaped underscore is not a subscript
     src = re.sub(r"\\mathit\{([^}]*)\}", r"\1", src)
     src = src.replace(r"\mathbb{N}", "ℕ").replace(r"\delta", "δ").replace(r"\rho", "ρ")
     src = src.replace(r"\dots", "…").replace(r"\ldots", "…").replace(r"\neq", "≠").replace(r"\in ", "∈ ")
-    src = src.replace(r"\le ", "≤ ").replace(r"\sigma", "σ")
+    src = src.replace(r"\le ", "≤ ").replace(r"\ge ", "≥ ").replace(r"\sigma", "σ")
+    src = src.replace(r"\mapsto", "↦").replace(r"\lfloor ", "⌊").replace(r" \rfloor", "⌋")
     src = src.replace(r"\Rightarrow", "⇒").replace(r"\to", "→")
+    src = src.replace("\\allowbreak ", " ")
+    src = src.replace(r"\subseteq", "⊆").replace(r"\{", "{").replace(r"\}", "}")
     src = re.sub(r"\\overline\{([^}]*)\}", "\x06\\1\x07", src)
     src = re.sub(r"\\mathtt\{([^}]*)\}", lambda m: "\x04" + m.group(1).replace("\\ ", " ") + "\x05", src)
     src = re.sub(r"\^\{([^}]*)\}", "\x02\\1\x03", src)
@@ -108,8 +125,53 @@ def math(src):
     out = (html.escape(out).replace("\x00", "<sub>").replace("\x01", "</sub>")
            .replace("\x02", "<sup>").replace("\x03", "</sup>")
            .replace("\x04", "<code>").replace("\x05", "</code>")
-           .replace("\x06", '<span class="bar">').replace("\x07", "</span>"))
+           .replace("\x06", '<span class="bar">').replace("\x07", "</span>")
+           .replace("\x08", "_"))
     return f'<span class="math">{out}</span>'
+
+
+def display_math(src):
+    """Display math. A `cases` environment becomes a table with a brace."""
+    m = re.fullmatch(r"\s*(.*?)\\begin\{cases\}(.*)\\end\{cases\}\s*", src, re.S)
+    if not m:
+        return f'<div class="dmath">{math(src)}</div>'
+    rows = []
+    for row in re.split(r"\\\\", m.group(2)):
+        cells = [c.strip() for c in row.split("&")]
+        tds = "".join(
+            f"<td>{inline_text(c)}</td>" for c in cells)
+        rows.append(f"<tr>{tds}</tr>")
+    return (f'<div class="dmath">{math(m.group(1))}<span class="brace">{{</span>'
+            f'<table class="cases">{"".join(rows)}</table></div>')
+
+
+def inline_text(src):
+    """A cell of `cases`: math with `\\text{...}` parts as plain text."""
+    out, pos = [], 0
+    for m in re.finditer(r"\\text\{([^}]*)\}", src):
+        if src[pos:m.start()].strip():
+            out.append(math(src[pos:m.start()].strip()))
+        out.append(html.escape(m.group(1)))
+        pos = m.end()
+    if src[pos:].strip():
+        out.append(math(src[pos:].strip()))
+    return " ".join(out)
+
+
+def table(lines, nodes):
+    """A `:::table +header` block: each row is a "*" line followed by "  * cell" lines."""
+    rows = []
+    for ln in lines[1:]:
+        if ln.strip() == ":::":
+            break
+        if ln.strip() == "*":
+            rows.append([])
+        elif ln.strip().startswith("*"):
+            rows[-1].append(ln.strip()[1:].strip())
+    head = "".join(f"<th>{inline(c, nodes)}</th>" for c in rows[0])
+    body = "".join("<tr>" + "".join(f"<td>{inline(c, nodes)}</td>" for c in r) + "</tr>"
+                   for r in rows[1:])
+    return f'<table class="states"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
 
 
 def paragraphs(text, nodes):
@@ -117,7 +179,9 @@ def paragraphs(text, nodes):
     out = []
     for chunk in re.split(r"\n\s*\n", text.strip()):
         lines = chunk.split("\n")
-        if lines[0].startswith("* "):
+        if lines[0].startswith(":::table"):
+            out.append(table(lines, nodes))
+        elif lines[0].startswith("* "):
             items = "".join(f"<li>{inline(it, nodes)}</li>" for it in list_items(lines))
             out.append(f"<ul>{items}</ul>")
         else:
@@ -127,24 +191,34 @@ def paragraphs(text, nodes):
 
 def inline(text, nodes):
     out, pos = [], 0
-    pattern = re.compile(r'\[([^\]]*)\]\((https?://[^)\s]*)\)|\$`([^`]*)`|`([^`]*)`'
-                         r'|\{uses "([^"]*)"\}\[\]|\{figRef "([^"]*)"\}\[\]')
+    pattern = re.compile(r'\[(?P<ltext>[^\]]*)\]\((?P<url>https?://[^)\s]*)\)|\$\$`(?P<dmath>[^`]*)`'
+                         r'|\$`(?P<math>[^`]*)`'
+                         r'|`(?P<code>[^`]*)`'
+                         r'|\{(?:uses|bpref) "(?P<node>[^"]*)"\}\[(?P<ntext>[^\]]*)\]'
+                         r'|\{figRef "(?P<fig>[^"]*)"\}\[\]'
+                         r'|\{ref "(?P<tag>[^"]*)"\}\[(?P<rtext>[^\]]*)\]|\*(?P<em>[^*`$\s][^*`$]*)\*')
     for m in pattern.finditer(text):
         out.append(html.escape(text[pos:m.start()]))
-        if m.group(1) is not None:
-            out.append(f'<a href="{html.escape(m.group(2))}">{inline(m.group(1), nodes)}</a>')
-        elif m.group(3) is not None:
-            out.append(math(m.group(3)))
-        elif m.group(4) is not None:
-            out.append(f"<code>{html.escape(m.group(4))}</code>")
-        elif m.group(6) is not None:
-            label = m.group(6)
-            out.append(f'<a href="#{label}">Figure {FIGURES[label]}</a>')
+        g = m.groupdict()
+        if g["url"] is not None:
+            out.append(f'<a href="{html.escape(g["url"])}">{inline(g["ltext"], nodes)}</a>')
+        elif g["dmath"] is not None:
+            out.append(display_math(g["dmath"]))
+        elif g["math"] is not None:
+            out.append(math(g["math"]))
+        elif g["code"] is not None:
+            out.append(f"<code>{html.escape(g['code'])}</code>")
+        elif g["fig"] is not None:
+            out.append(f'<a href="#{g["fig"]}">Figure {FIGURES[g["fig"]]}</a>')
+        elif g["tag"] is not None:
+            out.append(f'<a href="#{TAGS[g["tag"]]}">{inline(g["rtext"], nodes)}</a>')
+        elif g["em"] is not None:
+            out.append(f"<strong>{inline(g['em'], nodes)}</strong>")
         else:
-            label = m.group(5)
+            label = g["node"]
             node = nodes.get(label)
-            ref = node["ref"] if node else label
-            out.append(f'<a href="#{label}">{html.escape(ref)}</a>')
+            ref = inline(g["ntext"], nodes) if g["ntext"] else html.escape(node["ref"] if node else label)
+            out.append(f'<a href="#{label}">{ref}</a>')
         pos = m.end()
     out.append(html.escape(text[pos:]))
     return "".join(out)
@@ -152,6 +226,7 @@ def inline(text, nodes):
 
 LEAN_FILES = None
 FIGURES = {}  # figure label -> number, for example "1.1"
+TAGS = {}  # chapter tag -> chapter name, for `{ref "tag"}[text]`
 
 # A click on a figure shows its diagram bigger, over the whole page. A click or Escape closes it.
 # A copy of the script in `Block.figure` in `SpqrBlueprint/Diagram.lean`.
@@ -262,6 +337,10 @@ def main():
                 nodes[b["arg"]] = {"kind": b["type"], "ref": f'{KIND_TITLE[b["type"]]} {n}.{k}',
                                    "uses": b["uses"] + re.findall(r'\{uses "([^"]*)"\}', b["body"])}
 
+    # The names of the nodes, from `:::defTitle "label" "Name"`.
+    titles = {b["arg"]: re.match(r'\s*"([^"]*)"', b["opts"]).group(1)
+              for _, _, blocks in chapters for b in blocks if b["type"] == "defTitle"}
+
     # Number the labeled figures in each chapter.
     for n, (_, _, blocks) in enumerate(chapters, 1):
         k = 0
@@ -304,6 +383,7 @@ def main():
                 body.append(
                     f'<div class="node {t}{" main" if b["arg"] == "main_theorem" else ""}" id="{b["arg"]}">'
                     f'<div class="node-head"><span class="kind">{node["ref"]}</span>'
+                    f'{"<span class=name>" + html.escape(titles[b["arg"]]) + "</span>" if b["arg"] in titles else ""}'
                     f'<span class="proved">{"formalized" if t == "definition" else "proved"}</span></div>'
                     f'{paragraphs(b["body"], nodes)}'
                     f'<details><summary>Lean: <code>{html.escape(b["lean"])}</code>'
@@ -323,7 +403,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPQR state properties</title>
 <style>
-body {{ font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+body {{ font-family: "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
   color: #1d1d1f; line-height: 1.55; margin: 0; background: #fff; }}
 main {{ max-width: 62em; margin: 0 auto; padding: 1.5em 1.2em 4em; }}
 h1 {{ font-size: 1.9em; margin-bottom: .2em; }}
@@ -334,6 +414,9 @@ code {{ background: #f3f3f3; padding: .05em .3em; border-radius: 3px; }}
 pre {{ background: #f7f7f7; border: 1px solid #e5e5e5; border-radius: 6px; padding: .8em;
   overflow-x: auto; white-space: pre; line-height: 1.4; }}
 .math {{ font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 1.08em; }}
+.dmath {{ display: flex; align-items: center; justify-content: center; margin: .5em 0; }}
+.dmath .brace {{ font-size: 3.2em; font-weight: 200; line-height: 1; margin: 0 .1em; }}
+.cases td {{ padding: 0 .6em 0 0; }}
 .note {{ color: #555; font-size: .92em; background: #f6f8fa; border-left: 3px solid #9fb3d1;
   padding: .6em .9em; }}
 nav ol {{ list-style: none; padding-left: .4em; }}
@@ -350,6 +433,7 @@ figcaption {{ margin-top: 0.5em; text-align: center; font-size: 0.95em; }}
 .node.main {{ border: 2px solid #1e6b3a; border-left-width: 8px; background: #f1f8f2; }}
 .node-head {{ display: flex; justify-content: space-between; align-items: baseline; }}
 .kind {{ font-weight: 600; }}
+.node-head .name {{ font-weight: 600; margin-left: .6em; margin-right: auto; }}
 .proved {{ font-size: .78em; color: #1e6b3a; background: #e3f4e8; border-radius: 10px;
   padding: .1em .6em; }}
 .node p {{ margin: .4em 0; }}
@@ -373,18 +457,20 @@ it for background definitions. No theorem here connects its Lean model to the co
 the Rust code. The Lean statements are about a Lean translation of the Rust code, which the
 tool Aeneas makes. Aeneas reads the code with small patches applied. Each patch claims the same
 behavior, and a review checks this claim, not a proof. The translation also checks each epoch
-addition for overflow. So the results carry over to the Rust code only if it is built with
+addition for overflow. Therefore, the results carry over to the Rust code only if it is built with
 overflow checks, or if no epoch overflows.</p>
 <p>The verification project names each place where the code departs from the spec, for
 example <code>future-epoch-error</code>. For each one, the project decided which side the
 properties follow. These decisions are provisional until Signal rules on them. This page shows
 <code>future-epoch-error</code>, <code>ct1ack-accepted</code> and <code>late-ek-chunk</code>,
 because the theorems here cover them.</p>
-<p>The first chapter introduces the state machine. Each later
-chapter starts with a picture of one property, then lists the Lean statements. Open "Lean" under
+<p>The first chapter introduces the state machine, and the second
+lists the departures. Chapters 3 to 6 each show a property in a picture and list the Lean
+statements. Open "Lean" under
 a statement to see it. The fifth chapter is about how a message is written as bytes and read
-back. The last chapter shows that every successful call of the code is a step of a Lean model of
-the state machine of §2.5. On the states that the code reaches, it also shows the other direction,
+back. The last chapter shows that, with primitives that agree with the code, every finite
+sequence of successful calls of the code from <code>init_a</code> or <code>init_b</code> is a run
+of a Lean model of the state machine of §2.5 and §2.6. On the states that the code reaches, it also shows the other direction,
 under conditions that it states: where the model takes a step, the code succeeds, and where the
 model rejects a message, the code returns an error.</p>
 <nav><ol>{"".join(toc)}</ol></nav>

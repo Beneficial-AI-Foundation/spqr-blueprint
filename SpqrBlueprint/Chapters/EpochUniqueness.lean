@@ -2,6 +2,7 @@ import Verso
 import VersoManual
 import VersoBlueprint
 import SpqrBlueprint.Diagram
+import SpqrBlueprint.LeanSource
 import Spqr.Specs.Braid.Scka.EpochUniqueness
 
 open Verso.Genre
@@ -37,17 +38,23 @@ reached from `init_a` or `init_b` comes back unchanged from the conversion to a 
 and back, but not from the encoding of that message as bytes.
 
 The theorems are also only about calls that succeed. They do not show that a step that emits a
-key can succeed. Some functions on these steps, such as encapsulation, decapsulation and the
-MAC check, are opaque: the proofs do not see what they compute, and nothing says that they
-succeed. So a party whose key steps always fail also satisfies the theorems. But if (5) or (7)
+key can succeed. SPQR proves elsewhere when encapsulation and decapsulation succeed
+(`encaps1_spec`, `decaps_spec`), but the proofs of this chapter do not use these results, and
+the HMAC of libcrux is opaque. Thus, a party whose key steps always fail also satisfies the
+theorems. But if (5) or (7)
 succeeds, it emits its key.
+
+:::defTitle "run" "Steps and runs"
+:::
 
 :::definition "run" (lean := "spqr.v1.chunked.states.Step, spqr.v1.chunked.states.Run")
 A key $`k` is a value of the type `EpochSecret` and carries an epoch $`\mathit{epoch}(k)`, a
 64-bit unsigned integer. For states $`s` and $`s'` ({uses "states"}[]) and an optional key
-$`k`, $`\mathit{Step}(s, s', k)` holds if $`\mathit{send}(s, \rho) = \mathit{Ok}(m, s', k)` for some
-random number generator $`\rho` and some message $`m`, or $`\mathit{recv}(s, m) = \mathit{Ok}(s', k)`
-for some message $`m` ({uses "calls"}[]).
+$`k`, $`\mathit{Step}(s, s', k)` holds if one of these holds ({uses "calls"}[]):
+
+* $`\mathit{send}(s, \rho) = (\mathit{Ok}(m, s', k), \rho')` for some random number generators
+  $`\rho` and $`\rho'` and some message $`m`.
+* $`\mathit{recv}(s, m) = \mathit{Ok}(s', k)` for some message $`m`.
 
 $`\mathit{Run}(s, s', \mathit{ks})`, for a list $`\mathit{ks}` of keys, is the smallest relation
 with these two rules:
@@ -59,15 +66,17 @@ with these two rules:
   list $`\mathit{ks}` with $`k'` added in front.
 :::
 
+:::defTitle "key_floor" "Key floor"
+:::
+
 :::definition "key_floor" (lean := "spqr.v1.chunked.states.keyFloor") (uses := "states, epoch_of")
-For a state $`s = (c, d)`, $`\mathit{keyFloor}(s) \in \mathbb{N}` is:
+Let $`C_{+} = \{\mathtt{Ct1Sampled},\allowbreak \mathtt{EkReceivedCt1Sampled},\allowbreak \mathtt{Ct1Acknowledged},\allowbreak \mathtt{Ct2Sampled}\} \subseteq C`.
+For a state $`s = (c, d)`, we define $`\mathit{keyFloor}(s) \in \mathbb{N}` by
+$$`\mathit{keyFloor}(s) = \begin{cases} \mathit{epochOf}(s) + 1 & \text{if } c \in C_{+}, \\ \mathit{epochOf}(s) & \text{otherwise.} \end{cases}`
+Here $`\mathit{epochOf}(s)` is read as its value in $`\mathbb{N}`, so the sum does not overflow.
+:::
 
-* $`\mathit{epochOf}(s)` if $`c` is `KeysUnsampled`, `KeysSampled`, `HeaderSent`, `Ct1Received`,
-  `EkSentCt1Received`, `NoHeaderReceived` or `HeaderReceived`.
-* $`\mathit{epochOf}(s) + 1` if $`c` is `Ct1Sampled`, `EkReceivedCt1Sampled`, `Ct1Acknowledged`
-  or `Ct2Sampled`.
-
-The sum is in $`\mathbb{N}`, so it does not overflow.
+:::defTitle "epochs_consecutive" "Consecutive key epochs"
 :::
 
 :::lemma_ "epochs_consecutive" (lean := "spqr.v1.chunked.states.epochs_consecutive") (uses := "run, key_floor")
@@ -81,8 +90,14 @@ $`\mathit{Run}(s, s', [k_1, \dots, k_n])`. Then:
 Epochs are compared as natural numbers, so the sums do not overflow.
 :::
 
+:::defTitle "epochs_nodup" "Distinct key epochs"
+:::
+
 :::theorem "epochs_nodup" (lean := "spqr.v1.chunked.states.epochs_nodup") (uses := "run, epochs_consecutive")
 Let $`s` and $`s'` be states and $`k_1, \dots, k_n` keys. If
 $`\mathit{Run}(s, s', [k_1, \dots, k_n])`, then no two of these keys carry the same epoch:
 $`\mathit{epoch}(k_i) \neq \mathit{epoch}(k_j)` for all $`i \neq j`.
+:::
+
+:::leanSources
 :::

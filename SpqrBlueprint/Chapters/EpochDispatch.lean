@@ -2,6 +2,7 @@ import Verso
 import VersoManual
 import VersoBlueprint
 import SpqrBlueprint.Diagram
+import SpqrBlueprint.LeanSource
 import Spqr.Specs.Braid.StateMachine.EpochDispatch
 
 open Verso.Genre
@@ -22,9 +23,9 @@ agree with ML-KEM Braid §2.5. The red box is the departure `future-epoch-error`
 The first case means that a message from an earlier epoch, for example a late or repeated
 one, cannot change the state.
 
-The caller also gets a receiving epoch for each message. `States::recv` does not compute it,
-and the theorems here do not cover it. The chapter "Departures from the spec" compares the
-receiving epoch of the code with §2.5.
+`spqr::recv` also chooses the epoch of the message key, which §1.1 calls the receiving epoch.
+`States::recv` does not compute it, and the theorems here do not cover it. The chapter
+"Departures from the spec" compares this epoch with §2.5.
 
 {figRef "recv-eq"}[] shows what a message from the state's own epoch does, plus the move (13) to
 the next epoch. It is {figRef "state-machine"}[] with the send transitions removed and `ct1ack-accepted` and
@@ -62,29 +63,42 @@ The theorems have these limits:
 * `specRecvEq` uses the code's decoder and checks. The theorems do not prove that they compute
   the decoder and the checks of the spec. The `hek` comparison is known to differ from the spec,
   by `hek-byte-order`.
-* Transitions (3), (5), (6), (9), (10) and (11), and `late-ek-chunk`, need a chunk that completes the
-  decoder. The theorems do not prove that the decoder completes after enough chunks. So
+* Transitions (3), (5), (6), (9), (10) and (11), and the step of `late-ek-chunk` to `Ct2Sampled`,
+  need a chunk that completes the decoder. The theorems of this chapter do not prove that the decoder completes after enough
+  chunks. Therefore,
   `recv_of_eq_refines` also holds for a run in which the decoder never completes and none of
   these transitions occurs.
 
+:::defTitle "recv_of_lt" "Message from an earlier epoch"
+:::
+
 :::theorem "recv_of_lt" (lean := "spqr.v1.chunked.states.recv_of_lt") (uses := "calls, epoch_of")
 Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} < \mathit{epochOf}(s)`, then $`\mathit{recv}(s, m) = \mathit{Ok}(s, \mathit{none})`.
+:::
+
+:::defTitle "recv_of_gt" "Message from a later epoch"
 :::
 
 :::theorem "recv_of_gt" (lean := "spqr.v1.chunked.states.recv_of_gt") (uses := "calls, epoch_of, recv_next_epoch")
 Let $`s` be a state and $`m` a message. Assume:
 
 * $`\mathit{epochOf}(s) < m.\mathit{epoch}`.
-* If $`\mathit{name}(s)` is `Ct2Sampled`, then $`m.\mathit{epoch} \neq \mathit{epochOf}(s) + 1`.
+* If $`\mathit{name}(s)` is `Ct2Sampled`, then $`m.\mathit{epoch} \neq \mathit{epochOf}(s) + 1` in $`\mathbb{N}`.
   {uses "recv_next_epoch"}[] covers that case.
 
 Then $`\mathit{recv}(s, m) = \mathit{Err}(\mathit{EpochOutOfRange}(m.\mathit{epoch}))`.
 :::
 
+:::defTitle "recv_next_epoch" "Message from the next epoch in Ct2Sampled"
+:::
+
 :::theorem "recv_next_epoch" (lean := "spqr.v1.chunked.states.recv_Ct2Sampled_next_epoch") (uses := "calls, epoch_of")
-Let $`s` be a state and $`m` a message. If $`\mathit{name}(s)` is `Ct2Sampled` and $`m.\mathit{epoch} = \mathit{epochOf}(s) + 1`, then
+Let $`s` be a state and $`m` a message. If $`\mathit{name}(s)` is `Ct2Sampled` and $`m.\mathit{epoch} = \mathit{epochOf}(s) + 1` in $`\mathbb{N}`, then
 $`\mathit{recv}(s, m) = \mathit{Ok}(s', \mathit{none})`, where $`s'` is the state `KeysUnsampled`
 at epoch $`m.\mathit{epoch}` with the authenticator of $`s`.
+:::
+
+:::defTitle "expects" "Expected payloads"
 :::
 
 :::definition "expects" (lean := "spqr.v1.chunked.states.States.Expects") (uses := "states, messages")
@@ -99,9 +113,12 @@ $`(c, p)` is one of the eleven pairs below. Here $`x` stands for any chunk.
   `(Ct1Acknowledged, Ek(x))`, from `late-ek-chunk`.
 :::
 
-:::definition "spec_recv_eq" (lean := "spqr.v1.chunked.states.specRecvEq") (uses := "states, messages")
-Let $`s = (c, d)` be a state and $`p` a payload that carries a chunk $`x`. In the pairs below,
-$`c` adds $`x` to a decoder $`\delta` that $`d` holds. The chunk completes $`\delta` with the
+:::defTitle "spec_recv_eq" "Receive of the spec at the current epoch"
+:::
+
+:::definition "spec_recv_eq" (lean := "spqr.v1.chunked.states.decodes, spqr.v1.chunked.states.States.Decodes, spqr.v1.chunked.states.States.CheckPasses, spqr.v1.chunked.states.States.Accepts, spqr.v1.chunked.states.States.Rejects, spqr.v1.chunked.states.specRecvEq") (uses := "states, messages")
+Let $`s = (c, d)` be a state and $`p` a payload. If $`p` carries a chunk $`x` and $`(c, p)` is
+one of the pairs below, $`c` adds $`x` to a decoder $`\delta` that $`d` holds. The chunk completes $`\delta` with the
 message $`m` if `add_chunk` on $`\delta` and $`x` gives $`\delta'`, and `decoded_message` on
 $`\delta'` gives $`\mathit{some}(m)`.
 
@@ -123,7 +140,7 @@ Here $`m[..i]` is the first $`i` bytes of $`m` and $`m[i..]` is the rest.
 
 $`\mathit{Accepts}(s, p)` holds if the chunk of $`p` completes the decoder of $`s` with a message
 that passes the check of $`c`. $`\mathit{Rejects}(s, p)` holds if it completes the decoder with a
-message that does not pass. For $`n \in C` and a Boolean $`b`, let $`\mathit{complete}(n, b)` be
+message that does not pass. On every other pair $`(c, p)`, neither holds. For $`n \in C` and a Boolean $`b`, let $`\mathit{complete}(n, b)` be
 $`\mathit{some}(n, b)` if $`\mathit{Accepts}(s, p)`, $`\mathit{none}` if $`\mathit{Rejects}(s, p)`, and
 $`\mathit{some}(c, \mathit{false})` otherwise.
 
@@ -148,9 +165,15 @@ the first row below that matches $`(c, p)`. The number in brackets is the transi
 * Every other pair: $`\mathit{some}(c, \mathit{false})`.
 :::
 
+:::defTitle "recv_of_eq_unexpected" "Unexpected payload at the current epoch"
+:::
+
 :::theorem "recv_of_eq_unexpected" (lean := "spqr.v1.chunked.states.recv_of_eq_unexpected") (uses := "calls, epoch_of, expects")
 Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} = \mathit{epochOf}(s)` and not $`\mathit{Expects}(s, m.\mathit{payload})`, then
 $`\mathit{recv}(s, m) = \mathit{Ok}(s, \mathit{none})`.
+:::
+
+:::defTitle "recv_of_eq_refines" "Receive at the current epoch follows the spec"
 :::
 
 :::theorem "recv_of_eq_refines" (lean := "spqr.v1.chunked.states.recv_of_eq_refines") (uses := "calls, epoch_of, spec_recv_eq")
@@ -162,4 +185,7 @@ that $`\mathit{recv}(s, m)` does not panic. Then:
   is true exactly when the call emits a key ($`k \neq \mathit{none}`).
 * If $`\mathit{recv}(s, m) = \mathit{Err}(e)` for some $`e`, then
   $`\mathit{specRecvEq}(s, m.\mathit{payload}) = \mathit{none}`.
+:::
+
+:::leanSources
 :::

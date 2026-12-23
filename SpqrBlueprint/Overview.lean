@@ -32,14 +32,15 @@ against the code at `dd8e6b9`. This commit of the verification project carries S
 The Lean statements are about a Lean translation of the Rust code, which the tool Aeneas makes.
 Aeneas reads the code with small patches applied. Each patch claims the same behavior, and a
 review checks this claim, not a proof. The translation also checks each epoch addition for
-overflow. So the results carry over to the Rust code only if it is built with overflow checks,
+overflow. Therefore, the results carry over to the Rust code only if it is built with overflow checks,
 or if no epoch overflows.
 
 The first chapter introduces the state machine. The second lists the seven places where the
 code departs from the spec, each with a name. Each later chapter starts with a picture of one property,
 then lists the Lean statements, each linked to its Lean definition or theorem. The fifth
-chapter is about how a message is written as bytes and read back. The last chapter shows that
-every successful call of the code is a step of a Lean model of the state machine of §2.5. On the
+chapter is about how a message is written as bytes and read back. The last chapter shows that,
+with primitives that agree with the code, every finite sequence of successful calls of the code
+from `init_a` or `init_b` is a run of a Lean model of the state machine of §2.5 and §2.6. On the
 states that the code reaches, it also shows the other direction, under conditions that it states: where the model takes a step,
 the code succeeds, and where the model rejects a message, the code returns an error.
 

@@ -13,7 +13,7 @@ digraph wire_collisions {
   edge  [fontname="Helvetica", fontsize=10, color="#c0392b", fontcolor="#c0392b"];
 
   subgraph cluster_3 {
-    label="3. Message::deserialize: two byte strings, one message";
+    label="3. msg_preamble, then Message::deserialize: two byte strings, one message";
     style="rounded,filled"; fillcolor="#fbf1f0"; color="#d9a19b"; fontcolor="#7a2e26";
     c1 [label="01 01 00 00", fontname="Courier"];
     c2 [label="01 01 00 00 00", fontname="Courier"];

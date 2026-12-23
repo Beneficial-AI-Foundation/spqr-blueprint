@@ -1,6 +1,6 @@
 // The refinement of the code's States machine by AbstractBraid_P, the abstract machine of §2.5 and §2.6.
-// Top row: a run of the code. Bottom row: the run of the machine that the proof of run_refines builds.
-// Dashed: Refines. Messages and keys of the machine are absMsg and absKey of the code's.
+// Top row: a seeded run of the code. Bottom row: the run of the machine that the proof of run_refines_seeded builds.
+// Dashed: Refines. Received messages and keys of the machine are absMsg and absKey of the code's.
 digraph refinement {
   graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.25, ranksep=0.9,
          bgcolor="transparent"];
@@ -23,11 +23,11 @@ digraph refinement {
   { rank=same; s2; m2; }
 
   ci -> s0 [label="Ok"];
-  s0 -> s1 [label="States::send\nOk(m, s₁, k)"];
+  s0 -> s1 [label="States::send, constant generator for b\nOk(m, s₁, k)"];
   s1 -> s2 [label="States::recv(m′)\nOk(s₂, k′)"];
 
   mi -> m0;
-  m0 -> m1 [label="Send(σ₀, r) = (σ₁, absMsg(m), absKey(k))\nfor some r"];
+  m0 -> m1 [label="Send(σ₀, b)\nstate σ₁, key absKey(k)"];
   m1 -> m2 [label="Receive(σ₁, absMsg(m′))\n= some(σ₂, absKey(k′))"];
 
   node [shape=plaintext, style="", fontsize=11, fontcolor="#2e7d32"];

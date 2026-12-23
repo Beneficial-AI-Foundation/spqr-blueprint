@@ -1,23 +1,84 @@
 /-!
 # Site style
 
-CSS and JavaScript added to every page. The collapsible table of contents and the look of the
-"Lean" pill come from the secure-messaging blueprint (`SecureMessagingDocs/Visuals/Style.lean`
+CSS and JavaScript added to every page. The collapsible table of contents, the upright theorem
+statements and the look of the "Lean" pill come from the secure-messaging blueprint (`SecureMessagingDocs/Visuals/Style.lean`
 in Beneficial-AI-Foundation/secure-messaging).
 -/
 
 namespace SpqrBlueprint
 
-/-- Wider text column, the green frame of the main theorem, the collapsible table of contents
-and the "Lean" pill. -/
+/-- Wider text column, the green frame of the main theorem, upright theorem statements, the
+collapsible table of contents and the "Lean" pill. -/
 def styleCss : String := r#"
 :root { --verso-content-max-width: 60rem; }
+
+/* Math at 1.1 times the text size instead of KaTeX's 1.21, and identifiers in math (`\mathtt`)
+   in the font and size of code in the text, so that a name looks the same in both. */
+.katex {
+  font-size: 1.1em;
+}
+.katex .mathtt {
+  font-family: monospace;
+  font-size: 0.9091em;
+}
 
 /* The node `main_theorem` of chapter 6. */
 [id="--informal-preview-main_theorem--statement"] {
   border: 2px solid #1e6b3a !important;
   border-left-width: 8px !important;
   background: #f1f8f2 !important;
+}
+
+/* Statements of theorems, lemmas, propositions and corollaries upright and without a left bar,
+   as definitions, as in the secure-messaging blueprint. */
+.bp_kind_theorem_content,
+div.theorem_thmcontent,
+.bp_kind_lemma_content,
+div.lemma_thmcontent,
+.bp_kind_proposition_content,
+div.proposition_thmcontent,
+.bp_kind_corollary_content,
+div.corollary_thmcontent,
+html[data-bp-style="blueprint"] .bp_kind_theorem_content,
+html[data-bp-style="blueprint"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="blueprint"] .bp_kind_lemma_content,
+html[data-bp-style="blueprint"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="blueprint"] .bp_kind_proposition_content,
+html[data-bp-style="blueprint"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="blueprint"] .bp_kind_corollary_content,
+html[data-bp-style="blueprint"] .bp_wrapper div.corollary_thmcontent,
+html[data-bp-style="modern"] .bp_kind_theorem_content,
+html[data-bp-style="modern"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="modern"] .bp_kind_lemma_content,
+html[data-bp-style="modern"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="modern"] .bp_kind_proposition_content,
+html[data-bp-style="modern"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="modern"] .bp_kind_corollary_content,
+html[data-bp-style="modern"] .bp_wrapper div.corollary_thmcontent,
+html[data-bp-style="bold"] .bp_kind_theorem_content,
+html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="bold"] .bp_kind_lemma_content,
+html[data-bp-style="bold"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="bold"] .bp_kind_proposition_content,
+html[data-bp-style="bold"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="bold"] .bp_kind_corollary_content,
+html[data-bp-style="bold"] .bp_wrapper div.corollary_thmcontent {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+  font-style: normal !important;
+}
+
+/* The name of a node, after its number (`defTitle`). From the secure-messaging blueprint. */
+.bp_heading_title_row.bp_heading_title_row_statement {
+  grid-template-columns: 11ch max-content max-content auto;
+}
+.bp-heading-title-marker { display: none; }
+.bp-heading-display-title {
+  font: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
 }
 
 /* VersoBlueprint adds a style switcher. This file picks the look, so hide it. */
@@ -109,6 +170,32 @@ html.toc-collapsed .toc-toggle-btn .toc-toggle-arrow-show { display: inline; }
 }
 .lean-pill-panel > details.bp_code_panel[open] > :not(summary) {
   margin-top: 0.45rem;
+}
+/* The panel shows the Lean code only: the node's text explains it. `styleJs` replaces the
+   rendered declarations by their source text from `:::leanSources`. */
+.lean-pill-panel .docstring,
+.spqr-lean-sources {
+  display: none;
+}
+code.spqr-lean-source {
+  display: block;
+  margin: 0 0 0.6rem;
+  padding: 0.95rem 1.15rem;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #000;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+code.spqr-lean-source .keyword {
+  color: #cf222e;
+}
+code.spqr-lean-source .comment {
+  color: #6a737d;
 }
 .lean-anchor-head {
   display: flex;
@@ -219,6 +306,33 @@ def styleJs : String := r#"
     });
     host.insertBefore(btn, host.firstChild);
   }
+  // Light highlighting of Lean source: keywords and comments.
+  var LEAN_KEYWORDS = new Set(["def", "theorem", "lemma", "structure", "inductive", "class",
+    "instance", "abbrev", "where", "fun", "match", "with", "let", "if", "then", "else", "do",
+    "by", "have", "show", "from", "in", "noncomputable", "private", "protected", "partial",
+    "deriving", "open", "mutual", "return", "for", "unless", "extends", "at", "λ"]);
+  function escapeHtml(t) {
+    return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function highlightLean(text) {
+    var re = /(\/-[\s\S]*?-\/)|(--[^\n]*)|("(?:[^"\\]|\\.)*")|([A-Za-z_\u0370-\u03ff][\w'!?\u0370-\u03ff\u2080-\u209c.]*)/g;
+    var out = "";
+    var last = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      out += escapeHtml(text.slice(last, m.index));
+      var tok = escapeHtml(m[0]);
+      if (m[1] || m[2]) {
+        out += '<span class="comment">' + tok + "</span>";
+      } else if (m[4] && LEAN_KEYWORDS.has(m[0])) {
+        out += '<span class="keyword">' + tok + "</span>";
+      } else {
+        out += tok;
+      }
+      last = re.lastIndex;
+    }
+    return out + escapeHtml(text.slice(last));
+  }
   // A node's Lean panel follows the node. Move it into the node, below the statement, hide its header,
   // and put a "Lean" pill in front of the declaration names. Each name links to its source.
   function installLeanPills() {
@@ -255,6 +369,28 @@ def styleJs : String := r#"
       head.appendChild(btn);
       head.appendChild(caption);
       wrap.insertBefore(head, details);
+      // Show the source text of each declaration instead of its rendered signature, if
+      // `:::leanSources` gave the text of all of them.
+      var decls = details.querySelectorAll(".declaration[data-decl]");
+      var codes = [];
+      decls.forEach(function (decl) {
+        var src = document.querySelector('.spqr-lean-sources pre[data-decl="' +
+          CSS.escape(decl.getAttribute("data-decl")) + '"]');
+        if (!src) return;
+        var code = document.createElement("code");
+        code.className = "spqr-lean-source";
+        code.innerHTML = highlightLean(src.textContent);
+        codes.push(code);
+      });
+      if (codes.length > 0 && codes.length === decls.length) {
+        Array.prototype.slice.call(details.children).forEach(function (c) {
+          if (c.tagName !== "SUMMARY") c.style.display = "none";
+        });
+        var body = document.createElement("div");
+        body.className = "spqr-lean-code";
+        codes.forEach(function (c) { body.appendChild(c); });
+        details.appendChild(body);
+      }
       btn.addEventListener("click", function () {
         details.open = !details.open;
       });
@@ -263,9 +399,54 @@ def styleJs : String := r#"
       });
     });
   }
+  // Aeneas gives each extracted Rust item a docstring with only its Rust path, source file and
+  // lines, name pattern and visibility. Remove these docstrings from the Lean panels and from
+  // the hovers. Verso builds a hover when it opens, so a MutationObserver handles those.
+  var AENEAS_META_LINE = new RegExp(
+    "^(?:(?:Trait declaration: )?\\[.*\\]:?|Source: '.*', lines [0-9:-]+|" +
+    "Name pattern: .*|Visibility: \\w+)$");
+  function isAeneasMeta(doc) {
+    var lines = doc.textContent.split("\n").map(function (l) { return l.trim(); })
+      .filter(function (l) { return l !== ""; });
+    return lines.length > 0 && lines.every(function (l) { return AENEAS_META_LINE.test(l); });
+  }
+  function stripAeneasDocs(root) {
+    var docs = root.matches && root.matches(".docstring") ? [root] :
+      Array.prototype.slice.call(root.querySelectorAll(".docstring"));
+    docs.forEach(function (doc) {
+      if (!isAeneasMeta(doc)) return;
+      var prev = doc.previousElementSibling;
+      if (prev && prev.classList.contains("sep")) prev.remove();
+      doc.remove();
+    });
+  }
+  function installHeadingTitles() {
+    document.querySelectorAll(".bp-heading-title-marker").forEach(function (marker) {
+      var label = marker.getAttribute("data-label");
+      var title = marker.getAttribute("data-title");
+      var wrapper = label && document.querySelector('.bp_wrapper[title="' + CSS.escape(label) + '"]');
+      var row = wrapper && wrapper.querySelector(".bp_heading .bp_heading_title_row_statement");
+      if (title && row && !row.querySelector(".bp-heading-display-title")) {
+        var span = document.createElement("span");
+        span.className = "bp-heading-display-title";
+        span.textContent = title;
+        row.appendChild(span);
+      }
+      marker.remove();
+    });
+  }
   function init() {
+    installHeadingTitles();
     installTocToggle();
     installLeanPills();
+    stripAeneasDocs(document.body);
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) stripAeneasDocs(n);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
