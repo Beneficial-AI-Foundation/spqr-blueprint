@@ -19,20 +19,20 @@ open SpqrBlueprint
 
 {bpref "recv_of_eq_refines"}[] compares `States::recv` with §2.5 only on the name of the next
 state, the presence of a key, and failure. This chapter compares `States::send` and `States::recv` with §2.5 and §2.6 on the
-whole party state. For a {bpref "primitives"}[primitive set] $`P`, $`\mathit{AbstractBraid}_P`
+whole party state. For a {bpref "primitives"}[primitive set] $`P`, $`\mathit{BraidModel}_P`
 is a Lean model of the state machine of §2.5 and §2.6 ({bpref "abstract_braid"}[]). The chapter
 has two main results. {bpref "main_theorem"}[] states that if $`P`
 {bpref "code_agrees"}[agrees with the code], then every finite sequence of successful calls of
 the code from `init_a` or `init_b`, with any random number generators, is a run of
-$`\mathit{AbstractBraid}_P` that emits the same keys. The theorem does not fix the inputs of that
+$`\mathit{BraidModel}_P` that emits the same keys. The theorem does not fix the inputs of that
 run: each `Send` uses some randomness and each `Receive` some message.
 {bpref "seeded_theorem"}[] fixes them, for seeded runs and under a stronger assumption on
 $`P`. In a seeded run, each send of the code gets a buffer $`b` of the length that it asks
 for, empty if it asks for none, through a constant generator. The run of
-$`\mathit{AbstractBraid}_P` then uses the bytes of $`b` as the randomness of `Send`, receives the code's messages under $`\mathit{absMsg}`, and emits the same
+$`\mathit{BraidModel}_P` then uses the bytes of $`b` as the randomness of `Send`, receives the code's messages under $`\mathit{absMsg}`, and emits the same
 keys. {figRef "refinement"}[] shows a seeded run.
 
-:::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of AbstractBraid_P that the proof of the seeded theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P.")
+:::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of BraidModel_P that the proof of the seeded theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of BraidModel_P.")
 :::
 
 :::defTitle "primitives" "Primitive set"
@@ -79,15 +79,16 @@ A primitive set $`P` *agrees with the code* if
   for some randomness $`r`.
 :::
 
-:::defTitle "abstract_braid" "Abstract Braid machine"
+:::defTitle "abstract_braid" "The abstract machine BraidModel"
 :::
 
 :::definition "abstract_braid" (lean := "BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "primitives")
 Adapted from ML-KEM Braid §2.3, §2.5 and §2.6.
 
-Let $`P` be a primitive set. The *abstract Braid machine* $`\mathit{AbstractBraid}_P` is the
-state machine of §2.5 and §2.6 over $`P`, changed to follow the code at three
-{ref "departures"}[departures]: `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`.
+Let $`P` be a primitive set. The *abstract machine* $`\mathit{BraidModel}_P` is the state
+machine of §2.5 and §2.6 over $`P`, changed to follow the code at three
+{ref "departures"}[departures]: `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`. In
+Lean, its parts are the definitions of the namespace `BraidModel`, each with $`P` as an argument.
 
 *States.* A state $`\sigma` has one of the eleven control states of {uses "states"}[], an epoch
 in $`\mathbb{N}`, and the other values that §2.5 stores in it. Where §2.5 stores `ek_seed` and `hek`, or only `ek_seed` as in
@@ -142,8 +143,8 @@ chunks are those of the code (`CodePrims`). A
 code message is a pair $`(e, p)` of an epoch and a payload, and a code key (`EpochSecret`) is a
 pair $`(e, x)` of an epoch and a secret byte vector. We define
 $$`\mathit{absMsg}(e, p) = \begin{cases} (\mathit{val}(e), \mathtt{Ct1Ack}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{true}), \\ (\mathit{val}(e), \mathtt{None}) & \text{if } p = \mathtt{Ct1Ack}(\mathit{false}), \\ (\mathit{val}(e), p') & \text{otherwise,} \end{cases}`
-where $`p'` is the payload of $`\mathit{AbstractBraid}_P` with the same name and chunk as $`p`.
-On the right, $`\mathtt{Ct1Ack}` is the payload of $`\mathit{AbstractBraid}_P`, which carries no
+where $`p'` is the payload of $`\mathit{BraidModel}_P` with the same name and chunk as $`p`.
+On the right, $`\mathtt{Ct1Ack}` is the payload of $`\mathit{BraidModel}_P`, which carries no
 flag. For a code key, we define
 $$`\mathit{absKey}(e, x) = (\mathit{val}(e), \mathit{bytes}(x)).`
 The map $`\mathit{absKey}` keeps the epoch number and the bytes of the secret, but changes their
@@ -162,7 +163,7 @@ $$`\mathit{absAuth}(a) = (\mathit{bytes}(a.\mathtt{root\_key}), \mathit{bytes}(a
 
 :::definition "refines" (lean := "spqr.v1.chunked.states.Refines") (uses := "states, abs_maps, abstract_braid")
 A code state $`s` ({uses "states"}[]) *refines* a state $`\sigma` of
-$`\mathit{AbstractBraid}_P`, written $`\mathit{Refines}(s, \sigma)`, if
+$`\mathit{BraidModel}_P`, written $`\mathit{Refines}(s, \sigma)`, if
 $`\mathit{name}(s) = \mathit{name}(\sigma)`, where $`\mathit{name}(\sigma)` is the control state
 of $`\sigma`, and the following hold, with $`\mathit{val}`,
 $`\mathit{bytes}` and $`\mathit{absAuth}` as in {uses "abs_maps"}[]:
@@ -190,7 +191,7 @@ The size conditions of {bpref "refines"}[] are the sizes that the code builds
 [`Authenticator::update`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/authenticator.rs#L44-L54)). Because
 [`util::compare`](https://github.com/Beneficial-AI-Foundation/SparsePostQuantumRatchet-verify/blob/dd8e6b9c8295e27e28aec68ea05c03a8719e45b9/src/util.rs#L25-L33) compares only
 as many bytes as the received MAC has, the decoder sizes are needed so that a MAC that the code
-accepts also passes the check of $`\mathit{AbstractBraid}_P`. The HMAC contract of libcrux gives a
+accepts also passes the check of $`\mathit{BraidModel}_P`. The HMAC contract of libcrux gives a
 32-byte tag only for a key and data of at most $`\mathit{U32.max} = 2^{32} - 1` bytes. The size of `ct1` bounds the
 data of the MAC of `ct2`, and the size of the MAC key in `NoHeaderReceived` bounds the key of
 the MAC of the header.
@@ -266,7 +267,7 @@ randomness.
 
 A *step input* of the code is $`\mathtt{send}(b)` for a byte slice $`b`, the input of a call
 $`\mathit{send}(s, \rho_b)`, or $`\mathtt{recv}(m)` for a message $`m`, the input of a call
-$`\mathit{recv}(s, m)`. A step input of $`\mathit{AbstractBraid}_P` is $`\mathtt{Send}(r)` for a
+$`\mathit{recv}(s, m)`. A step input of $`\mathit{BraidModel}_P` is $`\mathtt{Send}(r)` for a
 byte string $`r`, the input of $`\mathit{Send}_P(\sigma, r)`, or $`\mathtt{Receive}(m)` for a
 message $`m`, the input of $`\mathit{Receive}_P(\sigma, m)`. Let $`ins = [i_1, \ldots, i_n]` be a
 list of step inputs.
@@ -278,7 +279,7 @@ list of step inputs.
     $`\mathit{send}(s_{j-1}, \rho_b) = (\mathit{Ok}(m_j, s_j, k_j), \rho')` for some message $`m_j`
     and generator $`\rho'`;
   * if $`i_j = \mathtt{recv}(m)`, then $`\mathit{recv}(s_{j-1}, m) = \mathit{Ok}(s_j, k_j)`.
-* A *run on inputs* $`\sigma \Rightarrow^{*}_{ins, ks} \sigma'` of $`\mathit{AbstractBraid}_P` is
+* A *run on inputs* $`\sigma \Rightarrow^{*}_{ins, ks} \sigma'` of $`\mathit{BraidModel}_P` is
   a sequence $`\sigma_0 = \sigma, \ldots, \sigma_n = \sigma'` with optional keys
   $`k_1, \ldots, k_n` such that, for each $`j`:
   * if $`i_j = \mathtt{Send}(r)`, then $`\mathit{Send}_P(\sigma_{j-1}, r) = (\sigma_j, m_j, k_j)`
@@ -331,7 +332,7 @@ on $`k` and $`s_0 \to^{*}_{ks} s`, then $`\mathit{ShapeInv}(s)`.
 :::
 
 :::theorem "step_totality" (lean := "spqr.v1.chunked.states.send_ok, spqr.v1.chunked.states.recv_ok, spqr.v1.chunked.states.recv_err") (uses := "shape_inv, calls, abs_maps, refines, abstract_braid, code_agrees, seeded_agrees, seeded_run")
-Let $`s` be a code state and $`\sigma` a state of $`\mathit{AbstractBraid}_P` with
+Let $`s` be a code state and $`\sigma` a state of $`\mathit{BraidModel}_P` with
 $`\mathit{ShapeInv}(s)` and $`\mathit{Refines}(s, \sigma)`. Then the following hold.
 
 1. If $`P` agrees with the code on the buffer, $`|b| = \mathit{sendLen}(s)` and

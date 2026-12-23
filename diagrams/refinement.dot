@@ -1,4 +1,4 @@
-// The refinement of the code's States machine by AbstractBraid_P, the abstract machine of §2.5 and §2.6.
+// The refinement of the code's States machine by BraidModel_P, the abstract machine of §2.5 and §2.6.
 // Top row: a seeded run of the code. Bottom row: the run of the machine that the proof of run_refines_seeded builds.
 // Dashed: Refines. Received messages and keys of the machine are absMsg and absKey of the code's.
 digraph refinement {
