@@ -23,8 +23,9 @@ def styleCss : String := r#"
   font-size: 0.9091em;
 }
 
-/* The node `main_theorem` of chapter 6. */
-[id="--informal-preview-main_theorem--statement"] {
+/* The two main results of chapter 6, `main_theorem` and `seeded_theorem`. */
+[id="--informal-preview-main_theorem--statement"],
+[id="--informal-preview-seeded_theorem--statement"] {
   border: 2px solid #1e6b3a !important;
   border-left-width: 8px !important;
   background: #f1f8f2 !important;

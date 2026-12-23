@@ -72,18 +72,18 @@ The theorems have these limits:
 :::defTitle "recv_of_lt" "Message from an earlier epoch"
 :::
 
-:::theorem "recv_of_lt" (lean := "spqr.v1.chunked.states.recv_of_lt") (uses := "calls, epoch_of")
-Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} < \mathit{epochOf}(s)`, then $`\mathit{recv}(s, m) = \mathit{Ok}(s, \mathit{none})`.
+:::theorem "recv_of_lt" (lean := "spqr.v1.chunked.states.recv_of_lt") (uses := "calls")
+Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} < s.\mathtt{uc}.\mathtt{epoch}`, then $`\mathit{recv}(s, m) = \mathit{Ok}(s, \mathit{none})`.
 :::
 
 :::defTitle "recv_of_gt" "Message from a later epoch"
 :::
 
-:::theorem "recv_of_gt" (lean := "spqr.v1.chunked.states.recv_of_gt") (uses := "calls, epoch_of, recv_next_epoch")
+:::theorem "recv_of_gt" (lean := "spqr.v1.chunked.states.recv_of_gt") (uses := "calls, recv_next_epoch")
 Let $`s` be a state and $`m` a message. Assume:
 
-* $`\mathit{epochOf}(s) < m.\mathit{epoch}`.
-* If $`\mathit{name}(s)` is `Ct2Sampled`, then $`m.\mathit{epoch} \neq \mathit{epochOf}(s) + 1` in $`\mathbb{N}`.
+* $`s.\mathtt{uc}.\mathtt{epoch} < m.\mathit{epoch}`.
+* If $`\mathit{name}(s)` is `Ct2Sampled`, then $`m.\mathit{epoch} \neq s.\mathtt{uc}.\mathtt{epoch} + 1` in $`\mathbb{N}`.
   {uses "recv_next_epoch"}[] covers that case.
 
 Then $`\mathit{recv}(s, m) = \mathit{Err}(\mathit{EpochOutOfRange}(m.\mathit{epoch}))`.
@@ -92,8 +92,8 @@ Then $`\mathit{recv}(s, m) = \mathit{Err}(\mathit{EpochOutOfRange}(m.\mathit{epo
 :::defTitle "recv_next_epoch" "Message from the next epoch in Ct2Sampled"
 :::
 
-:::theorem "recv_next_epoch" (lean := "spqr.v1.chunked.states.recv_Ct2Sampled_next_epoch") (uses := "calls, epoch_of")
-Let $`s` be a state and $`m` a message. If $`\mathit{name}(s)` is `Ct2Sampled` and $`m.\mathit{epoch} = \mathit{epochOf}(s) + 1` in $`\mathbb{N}`, then
+:::theorem "recv_next_epoch" (lean := "spqr.v1.chunked.states.recv_Ct2Sampled_next_epoch") (uses := "calls")
+Let $`s` be a state and $`m` a message. If $`\mathit{name}(s)` is `Ct2Sampled` and $`m.\mathit{epoch} = s.\mathtt{uc}.\mathtt{epoch} + 1` in $`\mathbb{N}`, then
 $`\mathit{recv}(s, m) = \mathit{Ok}(s', \mathit{none})`, where $`s'` is the state `KeysUnsampled`
 at epoch $`m.\mathit{epoch}` with the authenticator of $`s`.
 :::
@@ -168,16 +168,16 @@ the first row below that matches $`(c, p)`. The number in brackets is the transi
 :::defTitle "recv_of_eq_unexpected" "Unexpected payload at the current epoch"
 :::
 
-:::theorem "recv_of_eq_unexpected" (lean := "spqr.v1.chunked.states.recv_of_eq_unexpected") (uses := "calls, epoch_of, expects")
-Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} = \mathit{epochOf}(s)` and not $`\mathit{Expects}(s, m.\mathit{payload})`, then
+:::theorem "recv_of_eq_unexpected" (lean := "spqr.v1.chunked.states.recv_of_eq_unexpected") (uses := "calls, expects")
+Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} = s.\mathtt{uc}.\mathtt{epoch}` and not $`\mathit{Expects}(s, m.\mathit{payload})`, then
 $`\mathit{recv}(s, m) = \mathit{Ok}(s, \mathit{none})`.
 :::
 
 :::defTitle "recv_of_eq_refines" "Receive at the current epoch follows the spec"
 :::
 
-:::theorem "recv_of_eq_refines" (lean := "spqr.v1.chunked.states.recv_of_eq_refines") (uses := "calls, epoch_of, spec_recv_eq")
-Let $`s` be a state and $`m` a message with $`m.\mathit{epoch} = \mathit{epochOf}(s)`. Assume
+:::theorem "recv_of_eq_refines" (lean := "spqr.v1.chunked.states.recv_of_eq_refines") (uses := "calls, spec_recv_eq")
+Let $`s` be a state and $`m` a message with $`m.\mathit{epoch} = s.\mathtt{uc}.\mathtt{epoch}`. Assume
 that $`\mathit{recv}(s, m)` does not panic. Then:
 
 * If $`\mathit{recv}(s, m) = \mathit{Ok}(s', k)`, then

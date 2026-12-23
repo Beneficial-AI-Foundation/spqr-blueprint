@@ -5,6 +5,7 @@ import SpqrBlueprint.Diagram
 import SpqrBlueprint.LeanSource
 import SrcTranslated.Types
 import Spqr.Specs.Braid.StateMachine.EpochDispatch
+import Spqr.Specs.Braid.StateMachine.ConstRng
 
 open Verso.Genre
 open Verso.Genre.Manual
@@ -88,7 +89,7 @@ Alice starts in `KeysUnsampled` and Bob in `NoHeaderReceived`, both at epoch 1 (
 :::defTitle "states" "Code states"
 :::
 
-::::definition "states" (lean := "spqr.v1.chunked.states.States, spqr.v1.chunked.states.SpecState, spqr.v1.chunked.states.States.name")
+::::definition "states" (lean := "spqr.v1.chunked.states.States, spqr.v1.chunked.states.SpecState, spqr.v1.chunked.states.States.name, spqr.v1.chunked.states.States.epochOf")
 Let $`C` be the set of the eleven control states below. A state is a pair $`s = (c, d)` of a
 control state $`c \in C` and data $`d \in D_c`, where $`D_c` is the type of the data that $`c`
 holds. This is the type `States` of
@@ -119,6 +120,17 @@ has these elements, five on the side `send_ek` and six on the side `send_ct`:
   *  
   * `Ct2Sampled`
 :::
+
+For a field $`f` of the data $`d`, $`s.f` denotes $`d.f`. Every $`d` has a field `uc`, the state
+of the unchunked layer (`src/v1/unchunked/`), which holds the epoch `epoch`, a 64-bit unsigned
+integer, the authenticator `auth`, and the byte values among `dk`, `ek`, `hdr`, `es` and `ct1`.
+For $`v \in \{\mathtt{hdr}, \mathtt{ek}, \mathtt{ct1}, \mathtt{ct2}\}`, $`d` can also have an
+encoder `sending_`$`v` and a decoder `receiving_`$`v` for the chunks of $`v`. In Lean,
+$`s.\mathtt{uc}.\mathtt{epoch}` is `States.epochOf s`.
+For a decoder $`\mathit{dec}`, $`\mathit{pts}(\mathit{dec})` is its field `pts_needed`: the
+length of the value that $`\mathit{dec}` decodes, in 2-byte points of the erasure code. This
+value has $`2 \cdot \mathit{pts}(\mathit{dec})` bytes. For a byte vector $`x`, $`|x|` is its
+length.
 ::::
 
 :::defTitle "messages" "Messages"
@@ -145,7 +157,7 @@ This is the type [`Message`](https://github.com/Beneficial-AI-Foundation/SparseP
 :::defTitle "calls" "Results of send and recv"
 :::
 
-:::definition "calls" (lean := "spqr.v1.chunked.states.States.send, spqr.v1.chunked.states.States.recv") (uses := "states, messages")
+:::definition "calls" (lean := "spqr.v1.chunked.states.States.send, spqr.v1.chunked.states.States.recv, spqr.v1.chunked.states.sendLen") (uses := "states, messages")
 For a state $`s` and a message $`m`, $`\mathit{recv}(s, m)` is the result of `States::recv` on
 $`s` and $`m`. For a state $`s` and a random number generator $`\rho`, $`\mathit{send}(s, \rho)`
 is the result of `States::send` on $`s` and $`\rho`. A successful call returns the next state
@@ -155,15 +167,11 @@ $$`\mathit{recv}(s, m) = \begin{cases} \mathit{Ok}(s', k) & \text{if the call re
 $$`\mathit{send}(s, \rho) = \begin{cases} (\mathit{Ok}(m', s', k), \rho') & \text{if the call returns } \mathtt{Ok}, \\ (\mathit{Err}(e), \rho') & \text{if it returns } \mathtt{Err}, \\ \mathit{panic} & \text{otherwise.} \end{cases}`
 A call returns no value if it fails, for example at an integer overflow or an out-of-bounds
 index, or if it does not terminate. We then say that it panics.
-:::
 
-:::defTitle "epoch_of" "Epoch of a state"
-:::
-
-:::definition "epoch_of" (lean := "spqr.v1.chunked.states.States.epochOf")
-For every $`c \in C`, the data $`d \in D_c` contains a state `uc` of the unchunked layer
-(`src/v1/unchunked/`), and `uc` has a field `epoch`, a 64-bit unsigned integer. For a state
-$`s = (c, d)` ({uses "states"}[]), $`\mathit{epochOf}(s) = d.\mathtt{uc}.\mathtt{epoch}`.
+`States::send` on $`s` asks the generator, with `fill_bytes`, for $`\mathit{sendLen}(s)` bytes:
+$$`\mathit{sendLen}(s) = \begin{cases} 64 & \text{if } \mathit{name}(s) = \mathtt{KeysUnsampled}, \\ 32 & \text{if } \mathit{name}(s) = \mathtt{HeaderReceived}, \\ 0 & \text{otherwise.} \end{cases}`
+These are the send calls (1) and (7) of {figRef "state-machine"}[], which make the key pair and
+start the encapsulation. In the other states, `States::send` does not call `fill_bytes`.
 :::
 
 :::leanSources
