@@ -9,6 +9,9 @@ open Informal
 open SpqrBlueprint
 
 #doc (Manual) "Departures from the spec" =>
+%%%
+tag := "departures"
+%%%
 
 The SPQR code departs from ML-KEM Braid in seven places. Each departure has a name, and
 chapters 4 and 6 refer to some of them by name. For each one, the verification project decided that

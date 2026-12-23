@@ -54,6 +54,12 @@ def parse_chapter(name):
     text = (ROOT / "SpqrBlueprint" / "Chapters" / f"{name}.lean").read_text()
     head, body = text.split("=>\n", 1)
     title = re.search(r'#doc \(Manual\) "([^"]*)"', head).group(1)
+    meta = re.match(r"%%%\n(.*?)\n%%%\n", body, re.S)
+    if meta:
+        tag = re.search(r'tag := "([^"]*)"', meta.group(1))
+        if tag:
+            TAGS[tag.group(1)] = name
+        body = body[meta.end():]
     blocks, lines, i = [], body.split("\n"), 0
     while i < len(lines):
         line = lines[i]
@@ -131,7 +137,8 @@ def inline(text, nodes):
     pattern = re.compile(r'\[(?P<ltext>[^\]]*)\]\((?P<url>https?://[^)\s]*)\)|\$`(?P<math>[^`]*)`'
                          r'|`(?P<code>[^`]*)`'
                          r'|\{(?:uses|bpref) "(?P<node>[^"]*)"\}\[(?P<ntext>[^\]]*)\]'
-                         r'|\{figRef "(?P<fig>[^"]*)"\}\[\]|\*(?P<em>[^*`$\s][^*`$]*)\*')
+                         r'|\{figRef "(?P<fig>[^"]*)"\}\[\]'
+                         r'|\{ref "(?P<tag>[^"]*)"\}\[(?P<rtext>[^\]]*)\]|\*(?P<em>[^*`$\s][^*`$]*)\*')
     for m in pattern.finditer(text):
         out.append(html.escape(text[pos:m.start()]))
         g = m.groupdict()
@@ -143,6 +150,8 @@ def inline(text, nodes):
             out.append(f"<code>{html.escape(g['code'])}</code>")
         elif g["fig"] is not None:
             out.append(f'<a href="#{g["fig"]}">Figure {FIGURES[g["fig"]]}</a>')
+        elif g["tag"] is not None:
+            out.append(f'<a href="#{TAGS[g["tag"]]}">{inline(g["rtext"], nodes)}</a>')
         elif g["em"] is not None:
             out.append(f"<strong>{inline(g['em'], nodes)}</strong>")
         else:
@@ -157,6 +166,7 @@ def inline(text, nodes):
 
 LEAN_FILES = None
 FIGURES = {}  # figure label -> number, for example "1.1"
+TAGS = {}  # chapter tag -> chapter name, for `{ref "tag"}[text]`
 
 # A click on a figure shows its diagram bigger, over the whole page. A click or Escape closes it.
 # A copy of the script in `Block.figure` in `SpqrBlueprint/Diagram.lean`.

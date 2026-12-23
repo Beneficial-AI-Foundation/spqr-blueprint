@@ -32,7 +32,7 @@ keys. {figRef "refinement"}[] shows a seeded run.
 :::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of AbstractBraid_P that the proof of the seeded theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P.")
 :::
 
-:::definition "abstract_braid" (lean := "BraidModel.Prims, BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "messages")
+:::definition "abstract_braid" (lean := "BraidModel.Prims, BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run")
 Adapted from ML-KEM Braid §1.2, §2.2, §2.3, §2.5 and §2.6.
 
 A *primitive set* $`P` consists of
@@ -47,17 +47,17 @@ A *primitive set* $`P` consists of
 
 The authenticator of §2.4 is built from these.
 
-Let $`P` be a primitive set. The *abstract Braid machine* $`\mathit{AbstractBraid}_P` is the state
-machine of §2.5 and §2.6 over $`P`, changed at `future-epoch-error`, `ct1ack-accepted` and
-`late-ek-chunk` to follow the code.
+The *abstract Braid machine* $`\mathit{AbstractBraid}_P` is the state
+machine of §2.5 and §2.6 over $`P`, changed to follow the code at three
+{ref "departures"}[departures]: `future-epoch-error`, `ct1ack-accepted` and `late-ek-chunk`.
 
-*States.* A state $`\sigma` is one of the eleven control states of §2.5 with an epoch in
-$`\mathbb{N}` and the other values that §2.5 stores in it. Where §2.5 stores `ek_seed` and `hek`, or only `ek_seed` as in
+*States.* A state $`\sigma` has one of the eleven control states of {uses "states"}[], an epoch
+in $`\mathbb{N}`, and the other values that §2.5 stores in it. Where §2.5 stores `ek_seed` and `hek`, or only `ek_seed` as in
 `EkReceivedCt1Sampled`, $`\sigma` stores the header `ek_seed ‖ hek`. `Encaps2` takes the header,
 as in §1.2.
 
-*Messages.* A message is an epoch in $`\mathbb{N}` and a payload of one of the types of §2.3. `Ct1Ack` carries
-no flag.
+*Messages.* A message has the payload types of {uses "messages"}[], with the chunks of $`P`,
+but its epoch is in $`\mathbb{N}` and `Ct1Ack` carries no flag.
 
 *Initial states.* $`\mathit{InitAlice}_P(k)` is `KeysUnsampled` and $`\mathit{InitBob}_P(k)` is
 `NoHeaderReceived`, both at epoch 1, with the authenticator initialized from the shared key $`k`.
