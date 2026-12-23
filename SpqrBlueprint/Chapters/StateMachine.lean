@@ -131,7 +131,7 @@ encoder `sending_`$`v` and a decoder `receiving_`$`v` for the chunks of $`v`. In
 $`s.\mathtt{uc}.\mathtt{epoch}` is `States.epochOf s`.
 For a decoder $`\mathit{dec}`, $`\mathit{pts}(\mathit{dec})` is its field `pts_needed`: the
 length of the value that $`\mathit{dec}` decodes, in 2-byte points of the erasure code. This
-value has $`2 \cdot \mathit{pts}(\mathit{dec})` bytes. For a byte vector $`x`, $`|x|` is its
+value has $`2 \cdot \mathit{pts}(\mathit{dec})` bytes. For a byte vector, byte slice or list $`x`, $`|x|` is its
 length.
 ::::
 

@@ -12,7 +12,7 @@ digraph refinement {
   s1 [fillcolor="#eef2fa", label="s₁"];
   s2 [fillcolor="#eef2fa", label="s₂"];
 
-  mi [fillcolor="#ffffff", label="InitAlice(key)\nor InitBob(key)"];
+  mi [fillcolor="#ffffff", label="InitAlice(bytes(key))\nor InitBob(bytes(key))"];
   m0 [fillcolor="#e8f4ea", label="σ₀"];
   m1 [fillcolor="#e8f4ea", label="σ₁"];
   m2 [fillcolor="#e8f4ea", label="σ₂"];
