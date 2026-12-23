@@ -69,8 +69,14 @@ The theorems have these limits:
   `recv_of_eq_refines` also holds for a run in which the decoder never completes and none of
   these transitions occurs.
 
+:::defTitle "recv_of_lt" "Message from an earlier epoch"
+:::
+
 :::theorem "recv_of_lt" (lean := "spqr.v1.chunked.states.recv_of_lt") (uses := "calls, epoch_of")
 Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} < \mathit{epochOf}(s)`, then $`\mathit{recv}(s, m) = \mathit{Ok}(s, \mathit{none})`.
+:::
+
+:::defTitle "recv_of_gt" "Message from a later epoch"
 :::
 
 :::theorem "recv_of_gt" (lean := "spqr.v1.chunked.states.recv_of_gt") (uses := "calls, epoch_of, recv_next_epoch")
@@ -83,10 +89,16 @@ Let $`s` be a state and $`m` a message. Assume:
 Then $`\mathit{recv}(s, m) = \mathit{Err}(\mathit{EpochOutOfRange}(m.\mathit{epoch}))`.
 :::
 
+:::defTitle "recv_next_epoch" "Message from the next epoch in Ct2Sampled"
+:::
+
 :::theorem "recv_next_epoch" (lean := "spqr.v1.chunked.states.recv_Ct2Sampled_next_epoch") (uses := "calls, epoch_of")
 Let $`s` be a state and $`m` a message. If $`\mathit{name}(s)` is `Ct2Sampled` and $`m.\mathit{epoch} = \mathit{epochOf}(s) + 1` in $`\mathbb{N}`, then
 $`\mathit{recv}(s, m) = \mathit{Ok}(s', \mathit{none})`, where $`s'` is the state `KeysUnsampled`
 at epoch $`m.\mathit{epoch}` with the authenticator of $`s`.
+:::
+
+:::defTitle "expects" "Expected payloads"
 :::
 
 :::definition "expects" (lean := "spqr.v1.chunked.states.States.Expects") (uses := "states, messages")
@@ -99,6 +111,9 @@ $`(c, p)` is one of the eleven pairs below. Here $`x` stands for any chunk.
   `(Ct1Acknowledged, EkCt1Ack(x))`.
 * `(EkReceivedCt1Sampled, Ct1Ack(true))`, from `ct1ack-accepted`, and
   `(Ct1Acknowledged, Ek(x))`, from `late-ek-chunk`.
+:::
+
+:::defTitle "spec_recv_eq" "Receive of the spec at the current epoch"
 :::
 
 :::definition "spec_recv_eq" (lean := "spqr.v1.chunked.states.decodes, spqr.v1.chunked.states.States.Decodes, spqr.v1.chunked.states.States.CheckPasses, spqr.v1.chunked.states.States.Accepts, spqr.v1.chunked.states.States.Rejects, spqr.v1.chunked.states.specRecvEq") (uses := "states, messages")
@@ -150,9 +165,15 @@ the first row below that matches $`(c, p)`. The number in brackets is the transi
 * Every other pair: $`\mathit{some}(c, \mathit{false})`.
 :::
 
+:::defTitle "recv_of_eq_unexpected" "Unexpected payload at the current epoch"
+:::
+
 :::theorem "recv_of_eq_unexpected" (lean := "spqr.v1.chunked.states.recv_of_eq_unexpected") (uses := "calls, epoch_of, expects")
 Let $`s` be a state and $`m` a message. If $`m.\mathit{epoch} = \mathit{epochOf}(s)` and not $`\mathit{Expects}(s, m.\mathit{payload})`, then
 $`\mathit{recv}(s, m) = \mathit{Ok}(s, \mathit{none})`.
+:::
+
+:::defTitle "recv_of_eq_refines" "Receive at the current epoch follows the spec"
 :::
 
 :::theorem "recv_of_eq_refines" (lean := "spqr.v1.chunked.states.recv_of_eq_refines") (uses := "calls, epoch_of, spec_recv_eq")

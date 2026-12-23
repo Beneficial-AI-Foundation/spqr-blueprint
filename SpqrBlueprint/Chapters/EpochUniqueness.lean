@@ -44,6 +44,9 @@ the HMAC of libcrux is opaque. Thus, a party whose key steps always fail also sa
 theorems. But if (5) or (7)
 succeeds, it emits its key.
 
+:::defTitle "run" "Steps and runs"
+:::
+
 :::definition "run" (lean := "spqr.v1.chunked.states.Step, spqr.v1.chunked.states.Run")
 A key $`k` is a value of the type `EpochSecret` and carries an epoch $`\mathit{epoch}(k)`, a
 64-bit unsigned integer. For states $`s` and $`s'` ({uses "states"}[]) and an optional key
@@ -61,6 +64,9 @@ with these two rules:
   list $`\mathit{ks}` with $`k'` added in front.
 :::
 
+:::defTitle "key_floor" "Key floor"
+:::
+
 :::definition "key_floor" (lean := "spqr.v1.chunked.states.keyFloor") (uses := "states, epoch_of")
 For a state $`s = (c, d)`, $`\mathit{keyFloor}(s) \in \mathbb{N}` is:
 
@@ -72,6 +78,9 @@ For a state $`s = (c, d)`, $`\mathit{keyFloor}(s) \in \mathbb{N}` is:
 The sum is in $`\mathbb{N}`, so it does not overflow.
 :::
 
+:::defTitle "epochs_consecutive" "Consecutive key epochs"
+:::
+
 :::lemma_ "epochs_consecutive" (lean := "spqr.v1.chunked.states.epochs_consecutive") (uses := "run, key_floor")
 Let $`s` and $`s'` be states and $`k_1, \dots, k_n` keys with
 $`\mathit{Run}(s, s', [k_1, \dots, k_n])`. Then:
@@ -81,6 +90,9 @@ $`\mathit{Run}(s, s', [k_1, \dots, k_n])`. Then:
 * $`\mathit{keyFloor}(s') = \mathit{keyFloor}(s) + n`.
 
 Epochs are compared as natural numbers, so the sums do not overflow.
+:::
+
+:::defTitle "epochs_nodup" "Distinct key epochs"
 :::
 
 :::theorem "epochs_nodup" (lean := "spqr.v1.chunked.states.epochs_nodup") (uses := "run, epochs_consecutive")

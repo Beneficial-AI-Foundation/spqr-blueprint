@@ -93,6 +93,9 @@ The theorems have these limits:
   its `SignalMessage` covers the exact bytes. This reading is outside the Lean translation and
   is not proved.
 
+:::defTitle "wire_calls" "Calls of the wire format"
+:::
+
 :::definition "wire_calls" (lean := "spqr.v1.chunked.states.serialize.Message.serialize, spqr.msg_preamble, spqr.v1.chunked.states.serialize.Message.deserialize, spqr.recv") (uses := "messages")
 These are the calls of {figRef "wire-roundtrip"}[]. Each has a result as in {uses "calls"}[]:
 `Ok`, `Err` or a panic, except $`\mathit{serialize}`, which has no `Err` case.
@@ -110,6 +113,9 @@ These are the calls of {figRef "wire-roundtrip"}[]. Each has a result as in {use
   $`\mathit{recvBytes}(\sigma, b)` is the result of `spqr::recv`.
 :::
 
+:::defTitle "roundtrip" "Round trip of the wire format"
+:::
+
 :::theorem "roundtrip" (lean := "spqr.v1.chunked.states.serialize.Message.serialize_parse_roundtrip") (uses := "wire_calls")
 Let $`m` be a message with $`m.\mathit{epoch} \neq 0` and $`m.\mathit{payload} \neq`
 `Ct1Ack(false)`, and let $`i` be a 32-bit index. Then there are a byte string $`b` and a
@@ -119,6 +125,9 @@ preamble $`p` such that:
 * $`\mathit{preamble}(b) = \mathit{Ok}(p)`, with $`p.\mathit{version} = 1`,
   $`p.\mathit{epoch} = m.\mathit{epoch}` and $`p.\mathit{index} = i`.
 * $`\mathit{deserialize}(p.\mathit{epoch}, p.\mathit{remaining}) = \mathit{Ok}(m)`.
+:::
+
+:::defTitle "not_injective" "Collisions of the wire format"
 :::
 
 :::theorem "not_injective" (lean := "spqr.v1.chunked.states.serialize.Message.serialize_parse_not_injective, spqr.v1.chunked.states.serialize.Message.serialize_spec") (uses := "wire_calls")
@@ -139,6 +148,9 @@ Thus, $`\mathit{serialize}` is not injective, and $`\mathit{preamble}` is not in
 byte strings that it parses.
 :::
 
+:::defTitle "recv_eq_of_parse_eq" "Equal parses give equal receives"
+:::
+
 :::theorem "recv_eq_of_parse_eq" (lean := "spqr.recv_eq_of_parse_eq") (uses := "wire_calls")
 Let $`b_1` and $`b_2` be byte strings with $`\mathit{preamble}(b_1) = \mathit{Ok}(p_1)` and
 $`\mathit{preamble}(b_2) = \mathit{Ok}(p_2)`. Assume:
@@ -149,6 +161,9 @@ $`\mathit{preamble}(b_2) = \mathit{Ok}(p_2)`. Assume:
 
 Then $`\mathit{recvBytes}(\sigma, b_1) = \mathit{recvBytes}(\sigma, b_2)` for every serialized
 state $`\sigma`.
+:::
+
+:::defTitle "recv_on_witnesses" "Receive on the collisions"
 :::
 
 :::theorem "recv_on_witnesses" (lean := "spqr.recv_on_witnesses_eq") (uses := "recv_eq_of_parse_eq, not_injective")

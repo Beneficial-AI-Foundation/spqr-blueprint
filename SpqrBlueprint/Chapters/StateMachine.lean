@@ -85,6 +85,9 @@ these steps. If a check fails, the spec stops with an error.
 
 Alice starts in `KeysUnsampled` and Bob in `NoHeaderReceived`, both at epoch 1 (§2.6).
 
+:::defTitle "states" "Code states"
+:::
+
 ::::definition "states" (lean := "spqr.v1.chunked.states.States, spqr.v1.chunked.states.SpecState, spqr.v1.chunked.states.States.name")
 Let $`C` be the set of the eleven control states below. A state is a pair $`s = (c, d)` of a
 control state $`c \in C` and data $`d \in D_c`, where $`D_c` is the type of the data that $`c`
@@ -118,6 +121,9 @@ has these elements, five on the side `send_ek` and six on the side `send_ct`:
 :::
 ::::
 
+:::defTitle "messages" "Messages"
+:::
+
 :::definition "messages" (lean := "spqr.v1.chunked.states.Message, spqr.v1.chunked.states.MessagePayload")
 A message is a pair $`m = (e, p)` of an epoch $`e`, a 64-bit unsigned integer, and a payload
 $`p`. We write $`m.\mathit{epoch} = e` and $`m.\mathit{payload} = p`.
@@ -136,21 +142,22 @@ This is the type [`Message`](https://github.com/Beneficial-AI-Foundation/SparseP
 * `Ct2(c)`: $`c` is a chunk of `ct2`, the second part of the ciphertext, with its MAC.
 :::
 
+:::defTitle "calls" "Results of send and recv"
+:::
+
 :::definition "calls" (lean := "spqr.v1.chunked.states.States.send, spqr.v1.chunked.states.States.recv") (uses := "states, messages")
 For a state $`s` and a message $`m`, $`\mathit{recv}(s, m)` is the result of `States::recv` on
-$`s` and $`m`. It is one of these:
+$`s` and $`m`. For a state $`s` and a random number generator $`\rho`, $`\mathit{send}(s, \rho)`
+is the result of `States::send` on $`s` and $`\rho`. A successful call returns the next state
+$`s'` and an optional key $`k`, and `send` also returns a message $`m'`. A failed call returns
+an error $`e`. `send` returns, in both cases, the generator $`\rho'` after the call. Then
+$$`\mathit{recv}(s, m) = \begin{cases} \mathit{Ok}(s', k) & \text{if the call returns } \mathtt{Ok}, \\ \mathit{Err}(e) & \text{if it returns } \mathtt{Err}, \\ \mathit{panic} & \text{otherwise,} \end{cases}`
+$$`\mathit{send}(s, \rho) = \begin{cases} (\mathit{Ok}(m', s', k), \rho') & \text{if the call returns } \mathtt{Ok}, \\ (\mathit{Err}(e), \rho') & \text{if it returns } \mathtt{Err}, \\ \mathit{panic} & \text{otherwise.} \end{cases}`
+A call returns no value if it fails, for example at an integer overflow or an out-of-bounds
+index, or if it does not terminate. We then say that it panics.
+:::
 
-* $`\mathit{Ok}(s', k)`, if the call returns `Ok` with the next state $`s'` and the optional key
-  $`k`.
-* $`\mathit{Err}(e)`, if the call returns `Err` with the error $`e`.
-* A panic, if the call does not return a value: it fails, for example at an integer overflow or
-  an out-of-bounds index, or it does not terminate.
-
-For a state $`s` and a random number generator $`\rho`, $`\mathit{send}(s, \rho)` is the result of
-`States::send` on $`s` and $`\rho`. It is $`(\mathit{Ok}(m, s', k), \rho')` if the call returns
-`Ok` with the message $`m` to send, the next state $`s'` and the optional key $`k`, and otherwise
-$`(\mathit{Err}(e), \rho')` or a panic, as for $`\mathit{recv}`. Here $`\rho'` is the generator
-after the call.
+:::defTitle "epoch_of" "Epoch of a state"
 :::
 
 :::definition "epoch_of" (lean := "spqr.v1.chunked.states.States.epochOf")
