@@ -106,7 +106,7 @@ call takes the current state $`\sigma` and one input, and gives the next state $
 optional key $`k`. $`\mathit{Step}_P(\sigma, \sigma', k)` denotes that such a call exists. This
 is true in two cases:
 
-* Send. For some randomness $`r`, the call $`\mathit{Send}_P(\sigma, r)` returns the triple
+* Send. For some randomness $`r` and some message $`m`, the call $`\mathit{Send}_P(\sigma, r)` returns the triple
   $`(\sigma', m, k)`. The party sends the message $`m` to the other party. The step does not
   record $`m`.
 * Receive. For some message $`m`, the call $`\mathit{Receive}_P(\sigma, m)` returns
@@ -199,8 +199,8 @@ the MAC of the header.
 
 :::theorem "main_theorem" (lean := "spqr.v1.chunked.states.init_refines, spqr.v1.chunked.states.run_refines") (uses := "code_agrees, abs_maps, refines, abstract_braid")
 Let $`P` be a primitive set that agrees with the code, and let $`k` be a byte string. Let
-$`(s_0, \sigma_0)` be either the state of `init_a` on $`k` and $`\mathit{InitAlice}_P(k)`, or the
-state of `init_b` on $`k` and $`\mathit{InitBob}_P(k)`. If $`s_0 \to^{*}_{ks} s`, then
+$`(s_0, \sigma_0)` be either the state of `init_a` on $`k` and $`\mathit{InitAlice}_P(\mathit{bytes}(k))`, or the
+state of `init_b` on $`k` and $`\mathit{InitBob}_P(\mathit{bytes}(k))`. If $`s_0 \to^{*}_{ks} s`, then
 $`\sigma_0 \Rightarrow^{*}_{\overline{ks}} \sigma` for some $`\sigma` with
 $`\mathit{Refines}(s, \sigma)`.
 :::
