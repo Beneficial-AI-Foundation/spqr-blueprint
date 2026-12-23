@@ -117,9 +117,10 @@ The next step of the party starts from $`\sigma'`.
 The pseudocode of §2.5 samples randomness inside `KEM.KeyGen()` and `KEM.Encaps1`.
 $`\mathit{Send}_P` instead takes the randomness $`r` as an input, as `KeyGen` and `Encaps1` do in
 the KEM interface of §1.2. It uses $`r` for `KeyGen` in transition (1) and for `Encaps1` in
-transition (7) of {figRef "state-machine"}[]. Where §2.5 stops with an error, $`\mathit{Receive}_P`
-returns $`\mathit{none}`, with the functions of $`P` in place of those of §2.5. For example,
-$`\mathit{Receive}_P` checks `ek_vector` against the header with the check of $`P`.
+transition (7) of {figRef "state-machine"}[]. Where §2.5, with the functions and sizes of $`P` in
+place of its own, stops with an error, $`\mathit{Receive}_P` returns $`\mathit{none}`. For
+example, $`\mathit{Receive}_P` checks `ek_vector` against the header with the check of $`P`, and
+splits the header from its MAC at the header size of $`P`.
 
 *Runs.* $`\sigma \Rightarrow^{*}_{ks} \sigma'` denotes that there are states
 $`\sigma_0, \ldots, \sigma_n` with $`\sigma_0 = \sigma` and $`\sigma_n = \sigma'`, and optional
