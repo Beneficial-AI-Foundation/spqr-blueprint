@@ -13,6 +13,16 @@ collapsible table of contents and the "Lean" pill. -/
 def styleCss : String := r#"
 :root { --verso-content-max-width: 60rem; }
 
+/* Math at 1.1 times the text size instead of KaTeX's 1.21, and identifiers in math (`\mathtt`)
+   in the font and size of code in the text, so that a name looks the same in both. */
+.katex {
+  font-size: 1.1em;
+}
+.katex .mathtt {
+  font-family: monospace;
+  font-size: 0.9091em;
+}
+
 /* The node `main_theorem` of chapter 6. */
 [id="--informal-preview-main_theorem--statement"] {
   border: 2px solid #1e6b3a !important;
