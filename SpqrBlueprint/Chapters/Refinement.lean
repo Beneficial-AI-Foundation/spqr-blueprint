@@ -24,7 +24,7 @@ result, {bpref "main_theorem"}[], states that if $`P` {bpref "code_agrees"}[agre
 then every finite sequence of successful calls of the code from `init_a` or `init_b` is a run
 of $`\mathit{AbstractBraid}_P` that emits the same keys.
 
-:::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A run of the code (top) and the run of AbstractBraid_P that the proof of the main theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P. The main theorem states only the keys.")
+:::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of AbstractBraid_P that the proof of the seeded theorem builds (bottom). Each send of the code uses the constant generator for a buffer b, and Send uses the same b. A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of AbstractBraid_P. The seeded theorem states the buffers, the received messages and the keys, not the sent messages. The main theorem allows any generator, and its run uses some randomness in each Send that it does not relate to the code's.")
 :::
 
 :::definition "abstract_braid" (lean := "BraidModel.Prims, BraidModel.State, BraidModel.initAlice, BraidModel.initBob, BraidModel.send, BraidModel.receiveEq, BraidModel.receive, BraidModel.Step, BraidModel.Run") (uses := "messages")
@@ -128,6 +128,10 @@ $`(s_0, \sigma_0)` be either the state of `init_a` on $`k` and $`\mathit{InitAli
 state of `init_b` on $`k` and $`\mathit{InitBob}_P(k)`. If $`s_0 \to^{*}_{ks} s`, then
 $`\sigma_0 \Rightarrow^{*}_{\overline{ks}} \sigma` for some $`\sigma` with
 $`\mathit{Refines}(s, \sigma)`.
+
+Each `Send` step of this run uses some randomness $`r`. The theorem does not relate $`r` to the
+bytes that the code's generator returned. For a seeded run, {bpref "seeded_theorem"}[] takes $`r`
+to be the buffer of the constant generator.
 :::
 
 In Lean, `init_refines` relates the initial states, and `run_refines` extends
