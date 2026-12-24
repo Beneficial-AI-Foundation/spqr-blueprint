@@ -9,6 +9,7 @@ import SpqrBlueprint.Chapters.EpochUniqueness
 import SpqrBlueprint.Chapters.EpochDispatch
 import SpqrBlueprint.Chapters.WireFormat
 import SpqrBlueprint.Chapters.Refinement
+import SpqrBlueprint.Chapters.Converse
 
 open Verso.Genre
 open Verso.Genre.Manual
@@ -24,11 +25,15 @@ protocol, such as the Double Ratchet of secure messaging, can use these keys (§
 numbers on these pages refer to the ML-KEM Braid spec.
 
 The [secure-messaging blueprint](https://beneficial-ai-foundation.github.io/secure-messaging/) formalizes the spec and the primitives that it uses
-in Lean. These pages link to it for background definitions. It also proves correctness and
-security bounds for its Lean models of ML-KEM Braid and of SPQR, on its pages
+in Lean. This blueprint links to the secure-messaging blueprint for background definitions.
+The secure-messaging blueprint also proves correctness and security bounds for its own Lean
+models of ML-KEM Braid and of SPQR, on its pages
 [ML-KEM Braid](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/ML-KEM-Braid/)
 and [SPQR](https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/SPQR/).
-These pages prove no security property. No theorem here connects its Lean models to the code.
+This blueprint proves no security property. The
+[SpqrBridge blueprint](https://beneficial-ai-foundation.github.io/spqr-sm-bridge/) transfers the
+correctness bound for the SPQR model of secure-messaging to the Lean translation of the code.
+It does not yet transfer the security bounds.
 
 This Blueprint illustrates properties of the SPQR state machine that are proved in Lean
 against the code at `dd8e6b9`. This commit of the verification project carries SPQR v1.6.0.
@@ -41,10 +46,11 @@ or if no epoch overflows.
 The first chapter introduces the state machine. The second lists the seven places where the
 code departs from the spec, each with a name. Each later chapter starts with a picture of one property,
 then lists the Lean statements, each linked to its Lean definition or theorem. The fifth
-chapter is about how a message is written as bytes and read back. The last chapter shows that,
+chapter is about how a message is written as bytes and read back. The sixth chapter shows that,
 with primitives that agree with the code, every finite sequence of successful calls of the code
-from `init_a` or `init_b` is a run of a Lean model of the state machine of §2.5 and §2.6. On the
-states that the code reaches, it also shows the other direction, under conditions that it states: where the model takes a step,
+from `init_a` or `init_b` is a run of a Lean model of the state machine of §2.5 and §2.6. This
+model follows the code at three of the departures. On the states that the code reaches, the last
+chapter shows the other direction, under conditions that it states: where the model takes a step,
 the code succeeds, and where the model rejects a message, the code returns an error.
 
 {include 0 SpqrBlueprint.Chapters.StateMachine}
@@ -53,6 +59,7 @@ the code succeeds, and where the model rejects a message, the code returns an er
 {include 0 SpqrBlueprint.Chapters.EpochDispatch}
 {include 0 SpqrBlueprint.Chapters.WireFormat}
 {include 0 SpqrBlueprint.Chapters.Refinement}
+{include 0 SpqrBlueprint.Chapters.Converse}
 
 
 {blueprint_graph}

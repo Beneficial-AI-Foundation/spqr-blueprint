@@ -11,8 +11,8 @@ Read it at <https://beneficial-ai-foundation.github.io/spqr-blueprint/>.
 
 All results are proved in Lean, with no `sorry`, at SPQR commit `42bcd44`.
 
-1. The code refines the spec. The project writes the state machine of the spec (§2.5 and §2.6)
-   in Lean. If the model uses primitives that agree with the code, every finite sequence of
+1. The code refines a model of the spec. The project writes the state machine of the spec
+   (§2.5 and §2.6) in Lean, changed to follow the code at three departures. If the model uses primitives that agree with the code, every finite sequence of
    successful calls of the code from `init_a` or `init_b` is a run of the model, with the same
    keys.
 2. Take a state that the code can reach, with an epoch below the 64-bit maximum. Then
@@ -38,7 +38,7 @@ results follow the code. These decisions are provisional until Signal rules on t
 * The proofs are about a Lean translation of the Rust code, made by Aeneas from slightly patched
   code. A review, not a proof, checks the patches. If the Rust code is built without overflow
   checks and an epoch overflows, the results do not apply.
-* The refinement covers successful calls of one party. It does not show that the two parties
+* The refinement and its converse are about one party. They do not show that the two parties
   get the same keys.
 * The refinement takes the primitives as a parameter that agrees with the code. Nothing shows
   that the primitives form a correct KEM.
