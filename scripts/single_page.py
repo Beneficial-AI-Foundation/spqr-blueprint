@@ -27,7 +27,7 @@ KIND_TITLE = {"definition": "Definition", "theorem": "Theorem", "lemma_": "Lemma
 
 STATUS_NOTE = (
     "Snapshot of 2026-12-22, against the SPQR code at <code>dd8e6b9</code> and the Lean proofs "
-    "at <code>42bcd44</code> on <code>main</code>. The theorems of chapters 3 to 6 are on "
+    "at <code>42bcd44</code> on <code>main</code>. The theorems of chapters 3 to 7 are on "
     "<code>main</code> (#574, #663, #753, #755, #781, #816, #830, #831, #844, #846, #847). "
     "All theorems listed here are "
     "proved, with no <code>sorry</code>.")
@@ -452,7 +452,14 @@ protocol, such as the Double Ratchet of secure messaging, can use these keys (§
 numbers on this page refer to the ML-KEM Braid spec.</p>
 <p>The <a href="https://beneficial-ai-foundation.github.io/secure-messaging/">secure-messaging
 blueprint</a> formalizes the spec and the primitives that it uses in Lean. This page links to
-it for background definitions. No theorem here connects its Lean model to the code.</p>
+the secure-messaging blueprint for background definitions. The secure-messaging blueprint also
+proves correctness and security bounds for its own Lean models of ML-KEM Braid and of SPQR, on its pages
+<a href="https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/ML-KEM-Braid/">ML-KEM Braid</a>
+and <a href="https://beneficial-ai-foundation.github.io/secure-messaging/Sparse-Continuous-Key-Agreement/SPQR/">SPQR</a>.
+This page proves no security property. The
+<a href="https://beneficial-ai-foundation.github.io/spqr-sm-bridge/">SpqrBridge blueprint</a> transfers the
+correctness bound for the SPQR model of secure-messaging to the Lean translation of the code.
+It does not yet transfer the security bounds.</p>
 <p>This page illustrates properties of the SPQR state machine that are proved in Lean against
 the Rust code. The Lean statements are about a Lean translation of the Rust code, which the
 tool Aeneas makes. Aeneas reads the code with small patches applied. Each patch claims the same
@@ -466,12 +473,13 @@ properties follow. These decisions are provisional until Signal rules on them. T
 because the theorems here cover them.</p>
 <p>The first chapter introduces the state machine, and the second
 lists the departures. Chapters 3 to 6 each show a property in a picture and list the Lean
-statements. Open "Lean" under
+statements. Chapter 7 has no picture. Open "Lean" under
 a statement to see it. The fifth chapter is about how a message is written as bytes and read
-back. The last chapter shows that, with primitives that agree with the code, every finite
+back. The sixth chapter shows that, with primitives that agree with the code, every finite
 sequence of successful calls of the code from <code>init_a</code> or <code>init_b</code> is a run
-of a Lean model of the state machine of §2.5 and §2.6. On the states that the code reaches, it also shows the other direction,
-under conditions that it states: where the model takes a step, the code succeeds, and where the
+of a Lean model of the state machine of §2.5 and §2.6. This model follows the code at three of the
+departures. On the states that the code reaches, the last chapter shows the other direction for
+single steps, under conditions that it states: where the model takes a step, the code succeeds, and where the
 model rejects a message, the code returns an error.</p>
 <nav><ol>{"".join(toc)}</ol></nav>
 {"".join(body)}
