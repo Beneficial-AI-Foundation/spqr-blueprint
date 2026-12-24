@@ -33,7 +33,7 @@ it.
 The theorems are about one party and one unbroken run. They do not say that Alice's key of
 epoch 1 equals Bob's. They do not cover a state that is saved and restored between calls, a
 party that goes back to an older saved state, or the message keys that the library derives
-from these keys. The chapter "Every step of the code is a step of the spec" shows that a state
+from these keys. The chapter "Reachable states and a step-wise converse of refinement" shows that a state
 reached from `init_a` or `init_b` on a key $`k` with $`|k| + 32 \le 2^{w} - 1`, where $`w` is
 the number of bits of `usize`, comes back unchanged from the conversion to a protobuf message
 and back, but not from the encoding of that message as bytes.
