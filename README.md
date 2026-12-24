@@ -38,7 +38,7 @@ results follow the code. These decisions are provisional until Signal rules on t
 * The proofs are about a Lean translation of the Rust code, made by Aeneas from slightly patched
   code. A review, not a proof, checks the patches. If the Rust code is built without overflow
   checks and an epoch overflows, the results do not apply.
-* The refinement and its converse are about one party. They do not show that the two parties
+* The refinement and its step-wise converse are about one party. They do not show that the two parties
   get the same keys.
 * The refinement takes the primitives as a parameter that agrees with the code. Nothing shows
   that the primitives form a correct KEM.

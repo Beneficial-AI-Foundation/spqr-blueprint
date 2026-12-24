@@ -13,10 +13,10 @@ open Verso.Genre.Manual
 open Informal
 open SpqrBlueprint
 
-#doc (Manual) "Reachable states and the converse of refinement" =>
+#doc (Manual) "Reachable states and a step-wise converse of refinement" =>
 
 The chapter "The code refines a model of the spec" relates each successful call of the code to a
-step of $`\mathit{BraidModel}_P`. This chapter shows the converse on the states that the code
+step of $`\mathit{BraidModel}_P`. This chapter shows a converse for single steps on the states that the code
 reaches from `init_a` or `init_b`. Every such state has the expected shape
 ({bpref "reachable_shape"}[]). Take a state with the expected shape that refines a state of
 $`\mathit{BraidModel}_P`. Where the model takes a step, the code succeeds with the same step, and

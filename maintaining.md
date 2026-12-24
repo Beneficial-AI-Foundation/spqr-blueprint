@@ -20,7 +20,7 @@ of that package:
 | 4. How a party reacts to a message | PROP-30 | `Spqr/Specs/Braid/StateMachine/EpochDispatch.lean` |
 | 5. How a message is written as bytes | PROP-35, STRUCT-02a | `Spqr/Specs/V1/Chunked/States/Serialize/Message/Roundtrip.lean`, `Spqr/Specs/V1/Chunked/States/Serialize/Message/NotInjective.lean`, `Spqr/Specs/Lib/Recv/ParseEq.lean` |
 | 6. The code refines a model of the spec | none | `Spqr/Specs/Braid/StateMachine/Model.lean`, `Spqr/Specs/Braid/StateMachine/Relation.lean`, `Spqr/Specs/Braid/StateMachine/Refinement.lean`, `Spqr/Specs/Braid/Deviations.lean`, `Spqr/Specs/Braid/StateMachine/{SeededRun,SeededPrims,ConstRng}.lean` |
-| 7. Reachable states and the converse of refinement | none | `Spqr/Specs/Braid/StateMachine/{ShapeInvariant,StepTotality,PbRoundtrip}.lean`, `Spqr/Specs/Braid/IncrementalKem/KemRoundTrip.lean` |
+| 7. Reachable states and a step-wise converse of refinement | none | `Spqr/Specs/Braid/StateMachine/{ShapeInvariant,StepTotality,PbRoundtrip}.lean`, `Spqr/Specs/Braid/IncrementalKem/KemRoundTrip.lean` |
 
 `SrcTranslated/` is the Aeneas translation of the Rust code in `src/` of the same repository.
 The Rust code is the same at `dd8e6b9` and at the pinned commit. The PROP numbers come from the
@@ -94,7 +94,7 @@ chapters import, Verso and VersoBlueprint. Run it under a memory cap, for exampl
 | `SpqrBlueprint/Chapters/EpochDispatch.lean` | Chapter 4: how `States::recv` reacts (PROP-30) |
 | `SpqrBlueprint/Chapters/WireFormat.lean` | Chapter 5: how a message is written as bytes (PROP-35, STRUCT-02a) |
 | `SpqrBlueprint/Chapters/Refinement.lean` | Chapter 6: the code refines a Lean model of the §2.5 machine |
-| `SpqrBlueprint/Chapters/Converse.lean` | Chapter 7: reachable states, the converse of refinement, two round trips |
+| `SpqrBlueprint/Chapters/Converse.lean` | Chapter 7: reachable states, a step-wise converse of refinement, two round trips |
 | `SpqrBlueprint/Style.lean` | CSS and JavaScript of the site: Lean pills, node names, table-of-contents toggle |
 | `SpqrBlueprint/LeanSource.lean` | `:::leanSources`: the SPQR source text that the Lean pills show |
 | `SpqrBlueprint/Diagram.lean` | The `svgDiagram` and `defTitle` directives and the `figRef` role |
@@ -208,7 +208,7 @@ script shows it bigger. This script is the only JavaScript on the page.
 * Chapter order: the state machine first, because it defines the words the other chapters use,
   then the departures, then the SCKA-level promise (§1.1), then the detail of `recv` (§2.5),
   then the byte encoding of messages, which the spec does not define, then the refinement of
-  the whole §2.5 machine, then its converse on reachable states.
+  the whole §2.5 machine, then its step-wise converse on reachable states.
 * Chapter 5 is about `spqr::recv` in `src/lib.rs`, which reads bytes. Chapter 4 is about
   `States::recv`, which gets the parsed message. Keep the two names apart.
 * The diagrams are drawn by hand, so nothing checks them against the theorems. If you change
