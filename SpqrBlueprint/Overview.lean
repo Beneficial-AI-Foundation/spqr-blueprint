@@ -44,8 +44,9 @@ overflow. Therefore, the results carry over to the Rust code only if it is built
 or if no epoch overflows.
 
 The first chapter introduces the state machine. The second lists the seven places where the
-code departs from the spec, each with a name. Each later chapter starts with a picture of one property,
-then lists the Lean statements, each linked to its Lean definition or theorem. The fifth
+code departs from the spec, each with a name. Chapters 3 to 6 start with a picture of one property,
+then list the Lean statements, each linked to its Lean definition or theorem. Chapter 7 has no
+picture. The fifth
 chapter is about how a message is written as bytes and read back. The sixth chapter shows that,
 with primitives that agree with the code, every finite sequence of successful calls of the code
 from `init_a` or `init_b` is a run of a Lean model of the state machine of §2.5 and §2.6. This
