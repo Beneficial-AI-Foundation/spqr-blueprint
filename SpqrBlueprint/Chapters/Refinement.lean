@@ -27,7 +27,7 @@ $`P`. In a seeded run, each send of the code gets a buffer $`b` of the length th
 for, empty if it asks for none, through a constant generator. The run of
 $`\mathit{BraidModel}_P` then uses the bytes of $`b` as the randomness of `Send`, receives the code's messages under $`\mathit{absMsg}`, and emits the same
 keys. {figRef "refinement"}[] shows a seeded run. The chapter "Reachable states and the
-converse of refinement" shows the other direction.
+converse of refinement" shows a converse for single steps, under conditions that it states.
 
 :::svgDiagram "refinement.svg" (wide := true) (label := "refinement") (caption := "A seeded run of the code from init_a or init_b (top) and the run of BraidModel_P that the proof of the seeded theorem builds (bottom). A dashed line is the refinement relation Refines. absMsg and absKey map the code's messages and keys to those of BraidModel_P.")
 :::
@@ -301,7 +301,10 @@ for some $`\sigma'` with $`\mathit{Refines}(s', \sigma')`.
 *Limitations.*
 
 * {bpref "main_theorem"}[] and {bpref "seeded_theorem"}[] cover successful calls only. The
-  chapter "Reachable states and the converse of refinement" covers the other direction.
+  chapter "Reachable states and the converse of refinement" shows a converse for single steps,
+  under conditions that it states. No theorem shows that each run of $`\mathit{BraidModel}_P`
+  is a run of the code. For example, a `Send` of $`\mathit{BraidModel}_P` takes randomness of
+  any length, but a seeded run of the code needs a buffer of $`\mathit{sendLen}(s)` bytes.
 * The theorems of this chapter are about one party. They do not show that the two parties derive
   the same keys, and $`P` is not assumed to be a correct KEM.
 * The encoders and decoders are those of the code. The theorems of this chapter do not show
